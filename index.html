@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akshay Tiwari, Data Analyst</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta name="description" content="Data Analyst portfolio of Akshay Tiwari featuring Indian Railway delay prediction, PhonePe financial analytics, OLA ride analytics, and Power BI dashboards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="wordmark" href="#top" aria-label="Akshay Tiwari, home">Akshay Tiwari</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#railway-case">Case study</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Data analysis built for clear decisions.</h1>
+          <p class="lead">Power BI dashboards, SQL pipelines, and delay models across transport and fintech.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="./Resume-AkshayTiwari.pdf" download>Download resume</a>
+            <a class="btn" href="mailto:akshaytiwari55555@gmail.com">Email Akshay</a>
+          </div>
+        </div>
+
+        <aside class="sheet" aria-label="Analytics dataset ledger">
+          <div class="sheet-head">
+            <p class="sheet-title">Analytics ledger</p>
+            <p class="sheet-period">2025 to 2026</p>
+          </div>
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Study</th>
+                <th scope="col" class="col-domain">Domain</th>
+                <th scope="col" class="num">Records</th>
+                <th scope="col" class="num">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-featured">
+                <td><a class="ledger-name" href="#railway-case">Indian Railways</a></td>
+                <td class="ledger-domain col-domain">Transport</td>
+                <td class="num">5.2M+</td>
+                <td class="num">0.843 AUC</td>
+              </tr>
+              <tr>
+                <td><a class="ledger-name" href="#work">PhonePe</a></td>
+                <td class="ledger-domain col-domain">Fintech</td>
+                <td class="num">300K</td>
+                <td class="num">4 lines</td>
+              </tr>
+              <tr>
+                <td><a class="ledger-name" href="#work">OLA Cabs</a></td>
+                <td class="ledger-domain col-domain">Mobility</td>
+                <td class="num">40.5K</td>
+                <td class="num">DAX KPIs</td>
+              </tr>
+              <tr>
+                <td><a class="ledger-name" href="#experience">Ikaai India</a></td>
+                <td class="ledger-domain col-domain">Field research</td>
+                <td class="num">3 studies</td>
+                <td class="num">Live portal</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="sheet-foot">
+            <span>Highlighted row opens the lead prediction case.</span>
+            <span>Ghaziabad, India</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section band--paper-2" id="railway-case" aria-labelledby="case-heading">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="case-heading">Indian Railway delay prediction</h2>
+          <p class="lead">5.2M+ train records across 90 trains and 480 stations.</p>
+        </div>
+
+        <div class="case-switch" data-switch>
+          <div class="seg" role="tablist" aria-label="Railway study views">
+            <button class="seg-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-gap" id="tab-gap">On-time gap</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-roc" id="tab-roc" tabindex="-1">Classification</button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-mae" id="tab-mae" tabindex="-1">Duration</button>
+          </div>
+
+          <div class="sheet case-sheet">
+            <section class="case-panel" role="tabpanel" id="panel-gap" aria-labelledby="tab-gap">
+              <div class="case-panel-grid">
+                <div class="case-copy">
+                  <h3>Punctuality trails global benchmark by 34.6 points.</h3>
+                  <p>National on-time performance stands at 50.4% against an 85.0% benchmark, costing an estimated ₹2,000 crore annually.</p>
+                  <dl class="case-metrics">
+                    <div>
+                      <dt>Records</dt>
+                      <dd class="num">5.2M+</dd>
+                    </div>
+                    <div>
+                      <dt>India rate</dt>
+                      <dd class="num is-accent">50.4%</dd>
+                    </div>
+                    <div>
+                      <dt>Benchmark</dt>
+                      <dd class="num">85.0%</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="chart-wrap">
+                  <svg class="chart" viewBox="0 0 560 260" role="img" aria-label="Comparison chart showing Indian Railways on-time performance at 50.4 percent versus the 85.0 percent global benchmark">
+                    <line class="chart-axis" x1="40" y1="220" x2="520" y2="220"></line>
+                    <line class="chart-grid" x1="40" y1="160" x2="520" y2="160"></line>
+                    <line class="chart-grid" x1="40" y1="100" x2="520" y2="100"></line>
+                    <line class="chart-grid" x1="40" y1="40" x2="520" y2="40"></line>
+                    <text class="chart-tick" x="32" y="224" text-anchor="end">0%</text>
+                    <text class="chart-tick" x="32" y="164" text-anchor="end">33%</text>
+                    <text class="chart-tick" x="32" y="104" text-anchor="end">67%</text>
+                    <text class="chart-tick" x="32" y="44" text-anchor="end">100%</text>
+                    <rect class="chart-bar-accent" x="110" y="129.3" width="120" height="90.7"></rect>
+                    <text class="chart-val-accent" x="170" y="117" text-anchor="middle">50.4%</text>
+                    <text class="chart-label" x="170" y="244" text-anchor="middle">India rate</text>
+                    <rect class="chart-bar-ref" x="310" y="67" width="120" height="153"></rect>
+                    <text class="chart-val" x="370" y="55" text-anchor="middle">85.0%</text>
+                    <text class="chart-label" x="370" y="244" text-anchor="middle">Benchmark</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <section class="case-panel" role="tabpanel" id="panel-roc" aria-labelledby="tab-roc" hidden>
+              <div class="case-panel-grid">
+                <div class="case-copy">
+                  <h3>Delays flagged 24 hours ahead.</h3>
+                  <p>Random Forest classification in Scikit-learn predicts late departures one day in advance for passenger alerts.</p>
+                  <dl class="case-metrics">
+                    <div>
+                      <dt>ROC-AUC score</dt>
+                      <dd class="num is-accent">0.843</dd>
+                    </div>
+                    <div>
+                      <dt>Accuracy</dt>
+                      <dd class="num">81%</dd>
+                    </div>
+                    <div>
+                      <dt>Lead time</dt>
+                      <dd class="num">24 h</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="chart-wrap">
+                  <svg class="chart" viewBox="0 0 560 260" role="img" aria-label="Classification model chart comparing Random Forest 0.843 ROC-AUC and 81 percent accuracy against a 0.500 baseline">
+                    <line class="chart-axis" x1="40" y1="220" x2="520" y2="220"></line>
+                    <line class="chart-grid" x1="40" y1="130" x2="520" y2="130"></line>
+                    <line class="chart-grid" x1="40" y1="40" x2="520" y2="40"></line>
+                    <text class="chart-tick" x="32" y="224" text-anchor="end">0.0</text>
+                    <text class="chart-tick" x="32" y="134" text-anchor="end">0.5</text>
+                    <text class="chart-tick" x="32" y="44" text-anchor="end">1.0</text>
+                    <rect class="chart-bar-accent" x="85" y="68.3" width="105" height="151.7"></rect>
+                    <text class="chart-val-accent" x="137.5" y="56" text-anchor="middle">0.843</text>
+                    <text class="chart-label" x="137.5" y="244" text-anchor="middle">ROC-AUC</text>
+                    <rect class="chart-bar-ref" x="230" y="74.2" width="105" height="145.8"></rect>
+                    <text class="chart-val" x="282.5" y="62" text-anchor="middle">81%</text>
+                    <text class="chart-label" x="282.5" y="244" text-anchor="middle">Accuracy</text>
+                    <rect class="chart-bar-muted" x="375" y="130" width="105" height="90"></rect>
+                    <text class="chart-val" x="427.5" y="118" text-anchor="middle">0.500</text>
+                    <text class="chart-label" x="427.5" y="244" text-anchor="middle">Baseline</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <section class="case-panel" role="tabpanel" id="panel-mae" aria-labelledby="tab-mae" hidden>
+              <div class="case-panel-grid">
+                <div class="case-copy">
+                  <h3>Delay length within 16.3 minutes.</h3>
+                  <p>A regression model estimates exact delay duration for corridor dispatch and freight planning.</p>
+                  <dl class="case-metrics">
+                    <div>
+                      <dt>Mean error</dt>
+                      <dd class="num is-accent">16.3 min</dd>
+                    </div>
+                    <div>
+                      <dt>Stations</dt>
+                      <dd class="num">480</dd>
+                    </div>
+                    <div>
+                      <dt>Trains</dt>
+                      <dd class="num">90</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="chart-wrap">
+                  <svg class="chart" viewBox="0 0 560 260" role="img" aria-label="Duration model chart showing 16.3 minute mean absolute error on a 60 minute scale">
+                    <line class="chart-axis" x1="40" y1="220" x2="520" y2="220"></line>
+                    <line class="chart-grid" x1="40" y1="160" x2="520" y2="160"></line>
+                    <line class="chart-grid" x1="40" y1="100" x2="520" y2="100"></line>
+                    <line class="chart-grid" x1="40" y1="40" x2="520" y2="40"></line>
+                    <text class="chart-tick" x="32" y="224" text-anchor="end">0m</text>
+                    <text class="chart-tick" x="32" y="164" text-anchor="end">20m</text>
+                    <text class="chart-tick" x="32" y="104" text-anchor="end">40m</text>
+                    <text class="chart-tick" x="32" y="44" text-anchor="end">60m</text>
+                    <rect class="chart-bar-accent" x="140" y="171.1" width="120" height="48.9"></rect>
+                    <text class="chart-val-accent" x="200" y="159" text-anchor="middle">16.3 min</text>
+                    <text class="chart-label" x="200" y="244" text-anchor="middle">Regression MAE</text>
+                    <rect class="chart-bar-muted" x="310" y="40" width="120" height="180"></rect>
+                    <text class="chart-val" x="370" y="30" text-anchor="middle">60 min</text>
+                    <text class="chart-label" x="370" y="244" text-anchor="middle">One-hour scale</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="work-heading">Selected analytics work</h2>
+          <p class="lead">Dashboards and data products built on operational datasets.</p>
+        </div>
+
+        <table class="work-table">
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Outcome</th>
+              <th scope="col">Tools</th>
+              <th scope="col" class="num">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Project"><strong>Indian Railway Delay Analysis</strong></td>
+              <td data-label="Outcome">Hotspot analysis over 5.2M+ records with Random Forest and regression models.</td>
+              <td data-label="Tools">Python, SQL, Power BI, Scikit-learn</td>
+              <td data-label="Year" class="num">2026</td>
+            </tr>
+            <tr>
+              <td data-label="Project"><strong>PhonePe Financial Analytics</strong></td>
+              <td data-label="Outcome">Dashboards across 300K transactions covering Insurance, Loans, Transfers, and Bills.</td>
+              <td data-label="Tools">Power BI, SQL, Excel</td>
+              <td data-label="Year" class="num">2026</td>
+            </tr>
+            <tr>
+              <td data-label="Project"><strong>OLA Ride Analytics</strong></td>
+              <td data-label="Outcome">40.5K bookings analysed for cancellations, revenue, and satisfaction.</td>
+              <td data-label="Tools">Power BI, DAX, SQL, Excel</td>
+              <td data-label="Year" class="num">2025</td>
+            </tr>
+            <tr>
+              <td data-label="Project"><strong>Ikaai Onboarding Portal</strong></td>
+              <td data-label="Outcome">Role-based modules, assessment grading, and real-time chat.</td>
+              <td data-label="Tools">HTML5, CSS3, JS, Supabase</td>
+              <td data-label="Year" class="num">2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section band--ink" id="pipeline" aria-labelledby="pipeline-heading">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="pipeline-heading">Tools and working pipeline</h2>
+          <p class="lead">SQL extraction, Python cleaning, DAX modelling, and Power BI reporting.</p>
+        </div>
+
+        <div class="ink-grid">
+          <div class="schema-block">
+            <pre class="code-sample"><span class="code-header">train_id,station,sched_min,delay_min,pred_risk</span>
+12301,NDLS,16:55,0,0.14
+12301,CNB,21:32,28,0.78
+12301,PRYJ,23:43,41,0.86
+12301,DDU,01:50,52,0.91
+12301,HWH,09:55,19,0.62</pre>
+            <p class="schema-caption">Feature table structure from the 24-hour railway delay model.</p>
+          </div>
+
+          <dl class="skill-list">
+            <div>
+              <dt>Visualization</dt>
+              <dd>Power BI, DAX, KPI Dashboards, MI Reporting, Tableau</dd>
+            </div>
+            <div>
+              <dt>Programming</dt>
+              <dd>Python, SQL, MySQL, SQL Server</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>EDA, Cleaning, Statistical Analysis, Data Storytelling</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Excel, Power Query, Pivot Tables, Kobo Toolbox</dd>
+            </div>
+            <div>
+              <dt>AI and Cloud</dt>
+              <dd>Claude AI, Gemini AI, Copilot, IBM Cloud</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="exp-heading">
+      <div class="container rows-layout">
+        <div class="rows-head">
+          <h2 id="exp-heading">Experience and education</h2>
+          <p class="lead">Research internships, BFSI analytics, and business analytics study.</p>
+        </div>
+
+        <ol class="record-list">
+          <li class="record-row">
+            <div class="record-meta">
+              <h3>Ikaai India</h3>
+              <p class="record-role">Data Analytics Intern</p>
+              <p class="record-date num">Oct 2026 to Present</p>
+            </div>
+            <p class="record-desc">Built Kobo Toolbox surveys for ChildFund India, Pratyana, and AKRSP, audited uploads, and shipped the Ikaai Library Portal.</p>
+          </li>
+          <li class="record-row">
+            <div class="record-meta">
+              <h3>Skillfied Mentor</h3>
+              <p class="record-role">Data Analytics Intern</p>
+              <p class="record-date num">Aug to Oct 2025</p>
+            </div>
+            <p class="record-desc">Python EDA, cleaning, and feature engineering on banking and healthcare datasets with Pandas, NumPy, and Seaborn.</p>
+          </li>
+          <li class="record-row">
+            <div class="record-meta">
+              <h3>NMIMS</h3>
+              <p class="record-role">MBA, Business Analytics</p>
+              <p class="record-date num">2026 to Present</p>
+            </div>
+            <p class="record-desc">Narsee Monjee Institute of Management Studies.</p>
+          </li>
+          <li class="record-row">
+            <div class="record-meta">
+              <h3>ABESIT, Ghaziabad</h3>
+              <p class="record-role">B.Tech, CS (Data Science)</p>
+              <p class="record-date num">2022 to 2026</p>
+            </div>
+            <p class="record-desc">CGPA 6.3/10.</p>
+          </li>
+          <li class="record-row">
+            <div class="record-meta">
+              <h3>Certifications</h3>
+              <p class="record-role">Cloud, AI, Excel</p>
+              <p class="record-date num">2025</p>
+            </div>
+            <p class="record-desc">Google Cloud Generative AI, IBM Cloud Computing, Udemy Excel Data Analysis, Simplilearn Data Analytics with GenAI.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section band--paper-2" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="contact-heading">Available for data analyst roles.</h2>
+          <p class="lead">Based in Ghaziabad, India, open to analytics, BI reporting, and data roles.</p>
+        </div>
+
+        <div class="contact-details">
+          <dl class="contact-list">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:akshaytiwari55555@gmail.com">akshaytiwari55555@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd class="num"><a href="tel:+917836924365">+91 7836924365</a></dd>
+            </div>
+            <div>
+              <dt>Profiles</dt>
+              <dd class="contact-links">
+                <a href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="./Resume-AkshayTiwari.pdf" download>Resume PDF</a>
+              </dd>
+            </div>
+          </dl>
+          <div class="contact-actions">
+            <button class="btn" type="button" id="copy-email" data-email="akshaytiwari55555@gmail.com">Copy email address</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-mast">
+      <p class="footer-wordmark">Akshay Tiwari</p>
+      <div class="footer-bar">
+        <ul class="footer-links">
+          <li><a href="#railway-case">Case study</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="./Resume-AkshayTiwari.pdf" download>Resume</a></li>
+        </ul>
+        <p class="footer-meta">Data Analyst, Ghaziabad, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
