@@ -3,1232 +3,1130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akshay Tiwari</title>
+  <title>Akshay Tiwari — Data Analyst</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <meta name="description" content="A point cloud portrait portfolio for Data Analyst Akshay Tiwari, built from 66,000 dots. Move the light.">
+  <meta name="description" content="Data Analyst portfolio of Akshay Tiwari featuring Power BI dashboards, SQL pipelines, and ML models across 5.2M+ railway records, 300K PhonePe transactions, and 40.5K OLA bookings.">
   <meta property="og:title" content="Akshay Tiwari — Data Analyst">
-  <meta property="og:description" content="A point cloud portrait portfolio built from 66,000 dots, showcasing Power BI dashboards, SQL pipelines, and ML models.">
+  <meta property="og:description" content="Turn more than just rows into decisions. Power BI, SQL, Python, and ML analytics portfolio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://akshayportfolio9.github.io/">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    @font-face {
-      font-family: "Geist";
-      src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");
-      font-weight: 100 900;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Geist Mono";
-      src: url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2") format("woff2");
-      font-weight: 100 900;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Instrument Serif";
-      src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-
     :root {
-      --color-night: #0f110d;
-      --color-paper: #f0e5c8;
-      --color-dots: #c9d4b8;
-      --color-tech: #7fa8a3;
-      --color-muted: #7f8a6a;
-      --color-surface: #fff;
-      --color-ink: #111;
-      --color-line: #1111111a;
-      --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --white: #FFFFFF;
+      --dark: #020C13;
+      --blue: #01A2FF;
+      --cyan: #00E0FF;
+      --cobalt: #005CFF;
+      --text-hero: #EAEAEA;
+      --text-muted: #B5BBBF;
+      --text-dim: rgba(255, 255, 255, 0.50);
+      --text-eyebrow: rgba(255, 255, 255, 0.70);
+      --line-nav: rgba(255, 255, 255, 0.16);
+      --line-card: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.20);
+      --cta-grad: linear-gradient(225deg, #005CFF 0%, #00E0FF 100%);
+      --rev-grad: linear-gradient(180deg, #020C13 31%, #1B4D7D 133%);
+      --srv-grad: linear-gradient(180deg, #020C13 58.6%, #2973B5 100%);
+      --glow-line: linear-gradient(90deg, rgba(1, 156, 254, 0) 0%, #019CFE 50%, rgba(1, 156, 254, 0) 100%);
+      --font-display: 'Inter Tight', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
     }
 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: var(--color-night); }
-    body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--white); scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: var(--font-body);
+      color: var(--dark);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
 
-    .page {
-      position: fixed;
-      inset: 0;
+    /* Outer framed layout matching Expand Marketing */
+    .frame-pad {
+      padding: 10px 14px;
+    }
+    .dark-frame {
+      background: var(--dark);
+      color: var(--white);
+      border-radius: 24px;
+      position: relative;
       overflow: hidden;
-      background: var(--color-night);
-      color: var(--color-paper);
-      cursor: crosshair;
-      touch-action: none;
     }
-    .page[data-phase="ready"] { cursor: none; }
-    .page[data-drawer="open"] { cursor: auto; }
+    .dark-frame--reviews { background: var(--rev-grad); }
+    .dark-frame--services { background: var(--srv-grad); }
 
-    .page::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-      filter: invert(1);
-      opacity: 0.05;
-      z-index: 6;
-    }
-
-    .stage { position: absolute; inset: 0; }
-    .stage canvas { width: 100%; height: 100%; display: block; }
-
-    /* Loader */
-    .loader {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      transition: opacity 0.5s ease 0.15s;
-      z-index: 3;
-    }
-    .page[data-phase="ready"] .loader { opacity: 0; }
-
-    .loader-ring {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      overflow: visible;
-    }
-    .loader-ring circle {
-      fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
-      r: 1.6px;
-      transition: fill 0.25s ease, r 0.25s ease;
-    }
-    .loader-ring circle[data-on] {
-      fill: var(--color-paper);
-      r: 2.2px;
-    }
-
-    .loader-counter {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -60%);
-      font-family: var(--font-mono);
-      font-size: 34px;
-      letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--color-paper);
-      white-space: nowrap;
-    }
-
-    .loader-label {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, 26px);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      opacity: 0.5;
-      color: var(--color-paper);
-      white-space: nowrap;
-    }
-
-    /* Hero text */
-    .logo, .name, .tagline, .hint {
-      position: absolute;
-      margin: 0;
-      opacity: 0;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 4;
-    }
-
-    .logo {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 400;
-      color: inherit;
-      text-decoration: none;
-      top: 20px;
-      left: clamp(20px, 4vw, 64px);
-    }
-    .page[data-phase="ready"] .logo { opacity: 0.9; }
-    .logo:hover, .logo:focus-visible {
-      opacity: 1 !important;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .name, .tagline {
-      font-family: var(--font-sans);
-      font-weight: 400;
-      font-size: clamp(17px, 1.6vw, 24px);
-      letter-spacing: -0.01em;
-      top: 50%;
-      translate: 0 calc(10px - 50%);
-      pointer-events: none;
-    }
-    .name { left: clamp(20px, 4vw, 64px); color: var(--color-paper); }
-    .tagline {
-      right: clamp(20px, 4vw, 64px);
-      color: var(--color-muted);
-      transition-delay: 0.12s;
-    }
-    .page[data-phase="ready"] .name,
-    .page[data-phase="ready"] .tagline {
-      opacity: 1;
-      translate: 0 -50%;
-    }
-
-    .hint {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      white-space: nowrap;
-      bottom: 22px;
-      left: 50%;
-      translate: -50% 10px;
-      transition-delay: 0.5s;
-      pointer-events: none;
-    }
-    .page[data-phase="ready"] .hint {
-      opacity: 0.45;
-      translate: -50% 0;
-    }
-
-    /* Pill */
-    .pill {
+    /* Floating Glassmorphic Nav */
+    .nav-wrap {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 7;
-      background: var(--color-surface);
-      color: var(--color-ink);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      padding: 8px 12px;
-      border-radius: 6px;
-      text-decoration: none;
-      border: 0;
-      cursor: pointer;
-      box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px #0006;
-      animation: pill-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4s both;
+      top: 22px;
+      left: 26px;
+      right: 26px;
+      z-index: 100;
+      pointer-events: none;
     }
-    .pill:hover { opacity: 0.92; }
-    .pill:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 3px; }
-    @keyframes pill-in {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Portfolio Drawer (opens on clicking the pill) */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      background: rgba(15, 17, 13, 0.72);
-      backdrop-filter: blur(8px);
-      display: flex;
-      justify-content: flex-end;
-      cursor: auto;
-    }
-    .drawer-backdrop[hidden] { display: none; }
-    .drawer {
-      width: min(720px, 100vw);
-      height: 100%;
-      overflow-y: auto;
-      background: #141711;
-      color: var(--color-paper);
-      border-left: 1px solid rgba(240, 229, 200, 0.14);
-      padding: 36px clamp(20px, 4vw, 44px) 56px;
-      cursor: auto;
-    }
-    .drawer-head {
+    .nav {
+      max-width: 1397px;
+      height: 74px;
+      margin: 0 auto;
+      padding: 0 22px 0 26px;
+      border-radius: 24px;
+      background: rgba(2, 12, 19, 0.58);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 0.8px solid var(--line-nav);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(240, 229, 200, 0.14);
+      gap: 24px;
+      pointer-events: auto;
     }
-    .drawer-brand { font-family: var(--font-serif); font-size: 28px; color: var(--color-paper); margin: 0; }
-    .drawer-close {
-      background: transparent;
-      color: var(--color-paper);
-      border: 1px solid rgba(240, 229, 200, 0.28);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .drawer-close:hover { background: var(--color-paper); color: var(--color-night); }
-
-    .d-sec { padding: 28px 0; border-bottom: 1px solid rgba(240, 229, 200, 0.1); }
-    .d-sec:last-child { border-bottom: 0; }
-    .d-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-tech);
-      margin: 0 0 12px;
-    }
-    .d-lead { font-size: 16px; line-height: 1.6; color: var(--color-dots); margin: 0 0 18px; }
-    .d-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .d-btn {
+    .brand {
       display: inline-flex;
       align-items: center;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      gap: 10px;
+      color: var(--white);
       text-decoration: none;
-      border: 1px solid rgba(240, 229, 200, 0.26);
-      color: var(--color-paper);
-      background: transparent;
-      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
-    .d-btn--primary { background: var(--color-paper); color: var(--color-night); border-color: var(--color-paper); }
-    .d-btn:hover { opacity: 0.88; }
+    .brand svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--white); }
 
-    .d-kpis {
+    /* Gradient CTA Button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 14px;
+      background: var(--cta-grad);
+      border: 0.8px solid rgba(255, 255, 255, 0.30);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .cta-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .cta-btn:focus-visible,
+    a:focus-visible,
+    button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    /* Hero */
+    .hero {
+      min-height: 920px;
+      padding: 156px 0 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(1, 162, 255, 0.16) 0%, rgba(2, 12, 19, 0) 70%),
+        var(--dark);
+    }
+    .hero-inner {
+      max-width: 920px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      border-radius: 100px;
+      background: rgba(1, 162, 255, 0.08);
+      border: 0.8px solid var(--line-strong);
+      color: var(--text-eyebrow);
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.2vw, 76px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--text-hero);
+    }
+    .hero h1 em,
+    .sec-title em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    /* Hero 2-Row Counter-Scrolling KPI & Project Marquee */
+    .marquee-stack {
+      width: 100%;
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .marquee-row {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: scroll-left 38s linear infinite;
+    }
+    .marquee-row--rev {
+      animation: scroll-right 42s linear infinite;
+    }
+    .marquee-stack:hover .marquee-row { animation-play-state: paused; }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scroll-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .thumb-card {
+      width: 210px;
+      height: 168px;
+      border-radius: 10px;
+      padding: 18px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(1, 162, 255, 0.07) 100%);
+      border: 0.8px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .thumb-card--accent {
+      background: linear-gradient(155deg, rgba(0, 92, 255, 0.24) 0%, rgba(0, 224, 255, 0.08) 100%);
+      border-color: rgba(1, 162, 255, 0.35);
+    }
+    .thumb-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .thumb-val {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+    .thumb-card--accent .thumb-val { color: var(--cyan); }
+    .thumb-desc {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--text-muted);
+    }
+
+    /* Light Bands (Featured Work & Tools) */
+    .light-band {
+      padding: 104px 24px;
+      text-align: center;
+      background: var(--white);
+    }
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(2, 12, 19, 0.55);
+      margin-bottom: 14px;
+    }
+    .eyebrow--dark { color: var(--text-eyebrow); }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 3.6vw, 52px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--dark);
+      margin-bottom: 44px;
+    }
+    .sec-title--lg {
+      font-size: clamp(38px, 4.4vw, 64px);
+      color: var(--white);
+    }
+
+    /* Featured Work Interactive Showcase (Showreel Slot) */
+    .showcase-box {
+      max-width: 1120px;
+      margin: 0 auto;
+      border-radius: 24px;
+      background:
+        radial-gradient(70% 60% at 85% 15%, rgba(1, 162, 255, 0.16) 0%, rgba(2, 12, 19, 0) 65%),
+        var(--dark);
+      color: var(--white);
+      padding: 36px 40px 40px;
+      text-align: left;
+      border: 0.8px solid rgba(2, 12, 19, 0.12);
+    }
+    .showcase-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 0.8px solid var(--line-nav);
+      margin-bottom: 32px;
+    }
+    .showcase-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .showcase-sub { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 100px;
+      border: 0.8px solid var(--line-strong);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .tab:hover { color: var(--white); border-color: var(--white); }
+    .tab[aria-selected="true"] {
+      background: var(--cta-grad);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: var(--white);
+    }
+    .case-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .case-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.2vw, 32px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .case-copy p {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+    .case-copy strong { color: var(--white); font-weight: 500; }
+    .case-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 0.8px solid var(--line-nav);
+    }
+    .case-stats dt { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+    .case-stats dd {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--white);
+    }
+    .case-stats dd.hi { color: var(--blue); }
+    .chart { width: 100%; height: auto; display: block; }
+    .c-axis { stroke: rgba(255, 255, 255, 0.25); stroke-width: 1.2; }
+    .c-grid { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1; }
+    .c-tick { fill: rgba(255, 255, 255, 0.45); font-size: 12px; font-family: var(--font-body); }
+    .c-val { fill: #FFFFFF; font-size: 13px; font-weight: 500; font-family: var(--font-body); }
+    .c-val-hi { fill: #00E0FF; font-size: 13px; font-weight: 600; font-family: var(--font-body); }
+    .c-lbl { fill: #B5BBBF; font-size: 13px; font-family: var(--font-display); }
+
+    /* Highlights — 3-Column Sticky-Center Layout (Expand Reviews pattern) */
+    .reviews-sec {
+      padding: 108px 40px;
+    }
+    .reviews-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .reviews-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .reviews-center {
+      position: sticky;
+      top: 160px;
+      text-align: center;
+      padding: 40px 12px;
+    }
+    .rev-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 0.8px solid var(--line-card);
+      overflow: hidden;
+    }
+    .rev-card::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--glow-line);
+    }
+    .rev-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    .rev-body {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+    .rev-body strong { color: var(--white); font-weight: 500; }
+    .rev-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin: 0 0 20px;
+      padding-top: 14px;
+      border-top: 0.8px solid var(--line-card);
     }
-    .d-kpi {
-      padding: 14px;
-      border: 1px solid rgba(240, 229, 200, 0.12);
-      border-radius: 6px;
-      background: rgba(15, 17, 13, 0.55);
-    }
-    .d-kpi b { display: block; font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--color-paper); }
-    .d-kpi span { font-size: 12px; color: var(--color-muted); }
-
-    .d-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
-    .d-item { padding-bottom: 16px; border-bottom: 1px solid rgba(240, 229, 200, 0.08); }
-    .d-item:last-child { padding-bottom: 0; border-bottom: 0; }
-    .d-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .d-item h3 { margin: 0; font-size: 16px; font-weight: 500; color: var(--color-paper); }
-    .d-item time { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-tech); white-space: nowrap; }
-    .d-item p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--color-dots); }
-    .d-tools { margin-top: 6px; font-family: var(--font-mono); font-size: 11.5px; color: var(--color-muted); }
-
-    .d-skills { margin: 0; display: grid; gap: 10px; }
-    .d-skills > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; font-size: 14px; }
-    .d-skills dt { font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); }
-    .d-skills dd { margin: 0; color: var(--color-dots); }
-
-    .d-contact { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 12.5px; }
-    .d-contact a { color: var(--color-paper); text-underline-offset: 4px; }
-
-    @media (max-width: 700px) {
-      .name, .tagline {
-        font-size: 16px;
-        top: 72px;
-        translate: 0 10px;
-      }
-      .page[data-phase="ready"] .name,
-      .page[data-phase="ready"] .tagline {
-        translate: 0 0;
-      }
-      .hint { bottom: 60px; }
-      .d-kpis { grid-template-columns: minmax(0, 1fr); }
-      .d-skills > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .rev-name { font-size: 14px; font-weight: 500; color: var(--white); }
+    .rev-meta { font-size: 12.5px; color: var(--text-dim); margin-top: 2px; }
+    .rev-stat {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    @media (max-width: 600px) {
-      .pill {
-        padding: 6px 9px;
-        font-size: 11px;
-        bottom: 12px;
-        left: auto;
-        right: 12px;
-      }
+    /* Tools & Tech Logo Marquee (Expand Companies band) */
+    .logo-marquee-wrap {
+      max-width: 1200px;
+      margin: 0 auto 44px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    .logo-marquee {
+      display: flex;
+      width: max-content;
+      gap: 48px;
+      align-items: center;
+      animation: scroll-left 30s linear infinite;
+    }
+    .logo-item {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: rgba(2, 12, 19, 0.42);
+      white-space: nowrap;
     }
 
+    /* Capabilities — 4 Full-Width Stacked Showcase Cards (Expand Services pattern) */
+    .services-sec {
+      padding: 108px 40px 88px;
+      text-align: center;
+    }
+    .service-stack {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      text-align: left;
+    }
+    .srv-card {
+      min-height: 290px;
+      border-radius: 24px;
+      border: 0.8px solid var(--line-strong);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(55% 85% at 82% 20%, rgba(1, 162, 255, 0.24) 0%, rgba(2, 12, 19, 0) 70%),
+        linear-gradient(135deg, rgba(2, 12, 19, 0.88) 0%, rgba(12, 34, 58, 0.72) 100%);
+    }
+    .srv-card--2 {
+      background:
+        radial-gradient(55% 85% at 18% 85%, rgba(0, 224, 255, 0.20) 0%, rgba(2, 12, 19, 0) 70%),
+        linear-gradient(135deg, rgba(2, 12, 19, 0.90) 0%, rgba(16, 42, 72, 0.72) 100%);
+    }
+    .srv-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .srv-card h3 {
+      font-family: var(--font-body);
+      font-size: clamp(30px, 3.3vw, 48px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .srv-sub {
+      max-width: 44ch;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+    .srv-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .srv-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-left: auto;
+      justify-content: flex-end;
+    }
+    .srv-tag {
+      padding: 8px 18px;
+      border-radius: 100px;
+      border: 0.8px solid rgba(255, 255, 255, 0.78);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    /* Footer — Sweeping White-to-Cobalt-to-Dark Horizon Glow */
+    .footer-horizon {
+      padding: 132px 24px 48px;
+      text-align: center;
+      color: var(--white);
+      background:
+        radial-gradient(120% 70% at 50% 0%, #FFFFFF 0%, rgba(1, 162, 255, 0.42) 24%, rgba(0, 92, 255, 0.28) 44%, #020C13 72%),
+        var(--dark);
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 26px;
+    }
+    .footer-brand svg { width: 48px; height: 48px; }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+      margin-bottom: 30px;
+    }
+    .footer-nav a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 14px;
+      border: 0.8px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--white);
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { background: rgba(255, 255, 255, 0.10); }
+    .footer-bar {
+      max-width: 1200px;
+      margin: 48px auto 0;
+      padding-top: 24px;
+      border-top: 0.8px solid var(--line-card);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .footer-bar a { color: var(--text-muted); text-decoration: none; }
+    .footer-bar a:hover { color: var(--white); }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 1024px) {
+      .reviews-grid { grid-template-columns: minmax(0, 1fr); }
+      .reviews-center { position: static; order: -1; padding: 0 0 16px; }
+      .case-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav-wrap { top: 12px; left: 12px; right: 12px; }
+      .nav { height: 62px; padding: 0 14px 0 18px; border-radius: 18px; }
+      .nav-links { display: none; }
+      .cta-btn { height: 40px; padding: 0 16px; font-size: 13.5px; }
+      .frame-pad { padding: 8px 10px; }
+      .hero { min-height: 760px; padding: 120px 0 36px; }
+      .showcase-box { padding: 24px 20px; }
+      .case-stats { grid-template-columns: minmax(0, 1fr); }
+      .reviews-sec, .services-sec { padding: 68px 18px; }
+      .srv-card { padding: 26px 22px; min-height: auto; }
+      .srv-tags { margin-left: 0; justify-content: flex-start; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .loader, .logo, .name, .tagline, .hint, .loader-ring circle {
-        transition: none !important;
-      }
-      .pill { animation: none !important; }
+      .marquee-row, .marquee-row--rev, .logo-marquee { animation: none; }
+      .cta-btn { transition: none; }
     }
   </style>
 </head>
 <body>
-  <main class="page" id="page" data-phase="loading">
-    <div class="stage" id="stage" aria-hidden="true"></div>
-
-    <div class="loader" id="loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <svg class="loader-ring" id="ring" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
-      <span class="loader-counter" id="counter">000</span>
-      <span class="loader-label" id="loader-label">66,000 dots</span>
-    </div>
-
-    <a class="logo" href="./">Akshay.</a>
-    <h1 class="name">Akshay Tiwari</h1>
-    <p class="tagline">Turns raw data into decisions</p>
-    <p class="hint">Move the light</p>
-    <a class="pill" id="open-portfolio" href="#portfolio">Explore portfolio →</a>
-  </main>
-
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden>
-    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <div class="drawer-head">
-        <h2 class="drawer-brand" id="drawer-title">Akshay Tiwari</h2>
-        <button class="drawer-close" id="close-portfolio" type="button">Close ×</button>
-      </div>
-
-      <section class="d-sec">
-        <p class="d-label">Data Analyst · Ghaziabad, India</p>
-        <p class="d-lead">B.Tech CS (Data Science) graduate and NMIMS MBA (Business Analytics) candidate building Power BI dashboards, SQL pipelines, and ML models across transport, fintech, and BFSI.</p>
-        <div class="d-kpis">
-          <div class="d-kpi"><b>5.2M+</b><span>Railway records</span></div>
-          <div class="d-kpi"><b>0.843</b><span>ROC-AUC (81% acc)</span></div>
-          <div class="d-kpi"><b>300K</b><span>PhonePe txns</span></div>
-        </div>
-        <div class="d-actions">
-          <a class="d-btn d-btn--primary" href="./Resume-AkshayTiwari.pdf" download>Download Resume PDF</a>
-          <a class="d-btn" href="mailto:akshaytiwari55555@gmail.com">Email Akshay</a>
-          <a class="d-btn" href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="d-btn" href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </section>
-
-      <section class="d-sec">
-        <p class="d-label">Key Projects</p>
-        <ul class="d-list">
-          <li class="d-item">
-            <div class="d-item-top"><h3>Indian Railway Delay Pattern Analysis &amp; Punctuality Prediction</h3><time>2026</time></div>
-            <p>Analysed 5.2M+ real train records across 90 trains and 480 stations (50.4% national on-time rate vs 85% benchmark, est. ₹2,000 crore annual cost). Built Random Forest (0.843 ROC-AUC, 81% accuracy) for 24h alerts plus a 16.3-min MAE duration regressor.</p>
-            <p class="d-tools">Python · SQL · Power BI · Scikit-learn</p>
-          </li>
-          <li class="d-item">
-            <div class="d-item-top"><h3>PhonePe Financial Analytics Report</h3><time>2026</time></div>
-            <p>End-to-end financial analytics dashboards across 300K transactions covering Insurance, Loans, Money Transfers, and Recharge &amp; Bills, uncovering failure reasons and revenue trends.</p>
-            <p class="d-tools">Power BI · SQL · Excel</p>
-          </li>
-          <li class="d-item">
-            <div class="d-item-top"><h3>OLA Ride Analytics Report</h3><time>Aug–Oct 2025</time></div>
-            <p>Analysed 40.5K ride bookings across vehicle categories and payment methods using Power BI, DAX, and SQL to diagnose cancellations, revenue, and customer satisfaction.</p>
-            <p class="d-tools">Power BI · DAX · SQL · Excel</p>
-          </li>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="Akshay Tiwari, home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#00E0FF"/>
+              <stop offset="100%" stop-color="#005CFF"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 8L56 54H42L32 34L22 54H8L32 8Z" fill="url(#brandGrad)"/>
+        </svg>
+        <span>Akshay</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#highlights">Highlights</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-      </section>
-
-      <section class="d-sec">
-        <p class="d-label">Experience &amp; Education</p>
-        <ul class="d-list">
-          <li class="d-item">
-            <div class="d-item-top"><h3>Data Analytics Intern · Ikaai India</h3><time>Oct 2026–Present</time></div>
-            <p>Built Kobo Toolbox survey instruments for ChildFund India, Pratyana, and AKRSP; audited field data; built the Ikaai Library Portal with HTML5, CSS3, JS, Supabase, and GitHub Pages.</p>
-          </li>
-          <li class="d-item">
-            <div class="d-item-top"><h3>Data Analytics Intern · Skillfied Mentor</h3><time>Aug–Oct 2025</time></div>
-            <p>Performed Python EDA, preprocessing, and feature engineering on banking and healthcare datasets with Pandas, NumPy, Matplotlib, and Seaborn.</p>
-          </li>
-          <li class="d-item">
-            <div class="d-item-top"><h3>MBA – Business Analytics · NMIMS</h3><time>2026–Present</time></div>
-            <p>Narsee Monjee Institute of Management Studies.</p>
-          </li>
-          <li class="d-item">
-            <div class="d-item-top"><h3>B.Tech – CS (Data Science) · ABESIT, Ghaziabad</h3><time>2022–2026</time></div>
-            <p>CGPA 6.3/10 · Certifications: Google Cloud Generative AI, IBM Cloud Computing, Udemy Excel Data Analysis, Simplilearn Data Analytics with GenAI.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section class="d-sec">
-        <p class="d-label">Technical Skills</p>
-        <dl class="d-skills">
-          <div><dt>Visualization</dt><dd>Power BI, DAX, KPI Dashboards, MI Reporting, Tableau</dd></div>
-          <div><dt>Programming</dt><dd>Python, SQL, MySQL, SQL Server</dd></div>
-          <div><dt>Data</dt><dd>EDA, Data Cleaning, Transformation, Statistical Analysis, Data Storytelling</dd></div>
-          <div><dt>Tools</dt><dd>Microsoft Excel, Power Query, Pivot Tables, Kobo Toolbox</dd></div>
-          <div><dt>AI &amp; Cloud</dt><dd>Claude AI, Gemini AI, Microsoft Copilot, IBM Cloud</dd></div>
-        </dl>
-      </section>
-
-      <section class="d-sec">
-        <p class="d-label">Direct Contact</p>
-        <div class="d-contact">
-          <a href="mailto:akshaytiwari55555@gmail.com">akshaytiwari55555@gmail.com</a>
-          <a href="tel:+917836924365">+91 7836924365</a>
-        </div>
-      </section>
-    </aside>
+      </nav>
+      <a class="cta-btn" href="./Resume-AkshayTiwari.pdf" download>Download Resume</a>
+    </header>
   </div>
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+  <main id="top">
+    <!-- 1. Hero (Dark Rounded Container) -->
+    <div class="frame-pad">
+      <section class="dark-frame hero" aria-label="Introduction">
+        <div class="hero-inner">
+          <span class="eyebrow-pill">Data Analytics That Actually Works</span>
+          <h1>Turn more than just rows,<br>into <em>decisions</em></h1>
+          <a class="cta-btn" href="#work">Explore Case Studies</a>
+        </div>
 
-    const GLB_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261115_071021_742152ba-5554-4270-9dc5-286bcff36a1a.glb';
-    const TOTAL_DOTS = 66000;
-    const CANDIDATES = TOTAL_DOTS * 5;
-    const RING_COUNT = 96;
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        <div class="marquee-stack" aria-label="Key analytics metrics">
+          <div class="marquee-row">
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">Indian Railways</span><span class="thumb-val">5.2M+</span><span class="thumb-desc">Real train records analysed across 480 stations</span></div>
+            <div class="thumb-card"><span class="thumb-tag">ML Classification</span><span class="thumb-val">0.843</span><span class="thumb-desc">Random Forest ROC-AUC predicting 24h delays</span></div>
+            <div class="thumb-card"><span class="thumb-tag">PhonePe Fintech</span><span class="thumb-val">300K</span><span class="thumb-desc">Transactions across Insurance, Loans &amp; Bills</span></div>
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">OLA Mobility</span><span class="thumb-val">40.5K</span><span class="thumb-desc">Ride bookings tracked via Power BI &amp; DAX</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Duration Model</span><span class="thumb-val">16.3m</span><span class="thumb-desc">Regression MAE for exact delay duration</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Ikaai India</span><span class="thumb-val">3 Live</span><span class="thumb-desc">Kobo research workflows &amp; Supabase portal</span></div>
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">Indian Railways</span><span class="thumb-val">5.2M+</span><span class="thumb-desc">Real train records analysed across 480 stations</span></div>
+            <div class="thumb-card"><span class="thumb-tag">ML Classification</span><span class="thumb-val">0.843</span><span class="thumb-desc">Random Forest ROC-AUC predicting 24h delays</span></div>
+            <div class="thumb-card"><span class="thumb-tag">PhonePe Fintech</span><span class="thumb-val">300K</span><span class="thumb-desc">Transactions across Insurance, Loans &amp; Bills</span></div>
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">OLA Mobility</span><span class="thumb-val">40.5K</span><span class="thumb-desc">Ride bookings tracked via Power BI &amp; DAX</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Duration Model</span><span class="thumb-val">16.3m</span><span class="thumb-desc">Regression MAE for exact delay duration</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Ikaai India</span><span class="thumb-val">3 Live</span><span class="thumb-desc">Kobo research workflows &amp; Supabase portal</span></div>
+          </div>
 
-    const pageEl = document.getElementById('page');
-    const stageEl = document.getElementById('stage');
-    const loaderEl = document.getElementById('loader');
-    const ringEl = document.getElementById('ring');
-    const counterEl = document.getElementById('counter');
-    const labelEl = document.getElementById('loader-label');
+          <div class="marquee-row marquee-row--rev">
+            <div class="thumb-card"><span class="thumb-tag">Model Accuracy</span><span class="thumb-val">81%</span><span class="thumb-desc">Proactive passenger &amp; freight delay alerts</span></div>
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">Punctuality Gap</span><span class="thumb-val">50.4%</span><span class="thumb-desc">India on-time rate vs 85% global benchmark</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Annual Impact</span><span class="thumb-val">₹2,000Cr</span><span class="thumb-desc">Estimated yearly economic cost of delays</span></div>
+            <div class="thumb-card"><span class="thumb-tag">NMIMS</span><span class="thumb-val">MBA</span><span class="thumb-desc">Business Analytics candidate (2026–Present)</span></div>
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">ABESIT</span><span class="thumb-val">B.Tech</span><span class="thumb-desc">Computer Science — Data Science Spec.</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Certifications</span><span class="thumb-val">4×</span><span class="thumb-desc">Google Cloud, IBM Cloud, Udemy &amp; Simplilearn</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Model Accuracy</span><span class="thumb-val">81%</span><span class="thumb-desc">Proactive passenger &amp; freight delay alerts</span></div>
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">Punctuality Gap</span><span class="thumb-val">50.4%</span><span class="thumb-desc">India on-time rate vs 85% global benchmark</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Annual Impact</span><span class="thumb-val">₹2,000Cr</span><span class="thumb-desc">Estimated yearly economic cost of delays</span></div>
+            <div class="thumb-card"><span class="thumb-tag">NMIMS</span><span class="thumb-val">MBA</span><span class="thumb-desc">Business Analytics candidate (2026–Present)</span></div>
+            <div class="thumb-card thumb-card--accent"><span class="thumb-tag">ABESIT</span><span class="thumb-val">B.Tech</span><span class="thumb-desc">Computer Science — Data Science Spec.</span></div>
+            <div class="thumb-card"><span class="thumb-tag">Certifications</span><span class="thumb-val">4×</span><span class="thumb-desc">Google Cloud, IBM Cloud, Udemy &amp; Simplilearn</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
 
-    // Build 96 SVG loader ring circles clockwise from 12 o'clock
-    const ringCircles = [];
-    for (let i = 0; i < RING_COUNT; i++) {
-      const angle = (i / RING_COUNT) * Math.PI * 2 - Math.PI / 2;
-      const cx = (92 * Math.cos(angle)).toFixed(2);
-      const cy = (92 * Math.sin(angle)).toFixed(2);
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('cx', cx);
-      c.setAttribute('cy', cy);
-      c.setAttribute('r', '1.6');
-      ringEl.appendChild(c);
-      ringCircles.push(c);
-    }
+    <!-- 2. Featured Case Study (White Band) -->
+    <section class="light-band" id="work" aria-labelledby="work-heading">
+      <p class="eyebrow">Featured Work</p>
+      <h2 class="sec-title" id="work-heading">From transport to fintech,<br><em>built for clarity</em></h2>
 
-    function setProgress(p) {
-      const clamped = Math.max(0, Math.min(1, p));
-      const pct = Math.round(clamped * 100);
-      counterEl.textContent = String(pct).padStart(3, '0');
-      loaderEl.setAttribute('aria-valuenow', String(pct));
-      for (let i = 0; i < RING_COUNT; i++) {
-        if (i / RING_COUNT < clamped) ringCircles[i].setAttribute('data-on', '');
-        else ringCircles[i].removeAttribute('data-on');
-      }
-    }
+      <div class="showcase-box" data-switch>
+        <div class="showcase-top">
+          <div>
+            <p class="showcase-name">Indian Railway Delay Pattern Analysis &amp; Prediction</p>
+            <p class="showcase-sub">Python · SQL · Power BI · Scikit-learn · 5.2M+ Records</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Railway study views">
+            <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-gap" id="tab-gap">On-time gap</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-roc" id="tab-roc" tabindex="-1">Classification</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-mae" id="tab-mae" tabindex="-1">Duration</button>
+          </div>
+        </div>
 
-    // Drawer controls
-    const openBtn = document.getElementById('open-portfolio');
-    const closeBtn = document.getElementById('close-portfolio');
-    const backdrop = document.getElementById('drawer-backdrop');
-    let drawerOpen = false;
-    const setDrawer = (open) => {
-      drawerOpen = open;
-      backdrop.hidden = !open;
-      pageEl.dataset.drawer = open ? 'open' : 'closed';
-      if (open) closeBtn.focus();
-      else openBtn.focus();
-    };
-    openBtn.addEventListener('click', (e) => { e.preventDefault(); setDrawer(true); });
-    closeBtn.addEventListener('click', () => setDrawer(false));
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) setDrawer(false); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawerOpen) setDrawer(false); });
+        <section role="tabpanel" id="panel-gap" aria-labelledby="tab-gap">
+          <div class="case-grid">
+            <div class="case-copy">
+              <h3>Punctuality trails global benchmark by 34.6 points.</h3>
+              <p>Analysed <strong>5.2M+ real train records</strong> across 90 trains and 480 stations to isolate India's worst delay hotspots — finding national on-time performance at <strong>50.4% vs 85%</strong> globally, an estimated <strong>₹2,000 crore</strong> annual cost.</p>
+              <dl class="case-stats">
+                <div><dt>Records</dt><dd>5.2M+</dd></div>
+                <div><dt>India OTP</dt><dd class="hi">50.4%</dd></div>
+                <div><dt>Benchmark</dt><dd>85.0%</dd></div>
+              </dl>
+            </div>
+            <svg class="chart" viewBox="0 0 560 250" role="img" aria-label="India on-time rate 50.4 percent vs 85.0 percent benchmark">
+              <defs>
+                <linearGradient id="barBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#00E0FF"/>
+                  <stop offset="100%" stop-color="#005CFF"/>
+                </linearGradient>
+              </defs>
+              <line class="c-axis" x1="44" y1="210" x2="520" y2="210"/>
+              <line class="c-grid" x1="44" y1="150" x2="520" y2="150"/>
+              <line class="c-grid" x1="44" y1="90" x2="520" y2="90"/>
+              <line class="c-grid" x1="44" y1="30" x2="520" y2="30"/>
+              <text class="c-tick" x="36" y="214" text-anchor="end">0%</text>
+              <text class="c-tick" x="36" y="154" text-anchor="end">33%</text>
+              <text class="c-tick" x="36" y="94" text-anchor="end">67%</text>
+              <text class="c-tick" x="36" y="34" text-anchor="end">100%</text>
+              <rect fill="url(#barBlue)" rx="8" x="118" y="119.3" width="116" height="90.7"/>
+              <text class="c-val-hi" x="176" y="108" text-anchor="middle">50.4%</text>
+              <text class="c-lbl" x="176" y="236" text-anchor="middle">India national rate</text>
+              <rect fill="rgba(255,255,255,0.22)" rx="8" x="316" y="57" width="116" height="153"/>
+              <text class="c-val" x="374" y="46" text-anchor="middle">85.0%</text>
+              <text class="c-lbl" x="374" y="236" text-anchor="middle">Global benchmark</text>
+            </svg>
+          </div>
+        </section>
 
-    async function fetchGLBWithProgress(url) {
-      const res = await fetch(url, { mode: 'cors' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const lenHeader = res.headers.get('content-length');
-      const total = lenHeader ? parseInt(lenHeader, 10) : 0;
-      if (!res.body) {
-        const buf = await res.arrayBuffer();
-        setProgress(0.95);
-        return buf;
-      }
-      const reader = res.body.getReader();
-      const chunks = [];
-      let received = 0;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        received += value.byteLength;
-        const prog = total > 0 ? Math.min(0.99, received / total) : Math.min(0.95, received / 1500000);
-        setProgress(prog);
-      }
-      const out = new Uint8Array(received);
-      let offset = 0;
-      for (const ch of chunks) { out.set(ch, offset); offset += ch.byteLength; }
-      return out.buffer;
-    }
+        <section role="tabpanel" id="panel-roc" aria-labelledby="tab-roc" hidden>
+          <div class="case-grid">
+            <div class="case-copy">
+              <h3>Delays flagged 24 hours before departure.</h3>
+              <p>Built a <strong>Random Forest classifier</strong> in Scikit-learn reaching <strong>0.843 ROC-AUC</strong> and <strong>81% accuracy</strong> to predict late runs a full day in advance for proactive passenger alerts.</p>
+              <dl class="case-stats">
+                <div><dt>ROC-AUC</dt><dd class="hi">0.843</dd></div>
+                <div><dt>Accuracy</dt><dd>81%</dd></div>
+                <div><dt>Lead time</dt><dd>24 h</dd></div>
+              </dl>
+            </div>
+            <svg class="chart" viewBox="0 0 560 250" role="img" aria-label="Random Forest 0.843 ROC-AUC and 81 percent accuracy vs 0.500 baseline">
+              <defs>
+                <linearGradient id="barBlue2" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#00E0FF"/>
+                  <stop offset="100%" stop-color="#005CFF"/>
+                </linearGradient>
+              </defs>
+              <line class="c-axis" x1="44" y1="210" x2="520" y2="210"/>
+              <line class="c-grid" x1="44" y1="120" x2="520" y2="120"/>
+              <line class="c-grid" x1="44" y1="30" x2="520" y2="30"/>
+              <text class="c-tick" x="36" y="214" text-anchor="end">0.0</text>
+              <text class="c-tick" x="36" y="124" text-anchor="end">0.5</text>
+              <text class="c-tick" x="36" y="34" text-anchor="end">1.0</text>
+              <rect fill="url(#barBlue2)" rx="8" x="92" y="58.3" width="102" height="151.7"/>
+              <text class="c-val-hi" x="143" y="46" text-anchor="middle">0.843</text>
+              <text class="c-lbl" x="143" y="236" text-anchor="middle">ROC-AUC</text>
+              <rect fill="rgba(255,255,255,0.65)" rx="8" x="234" y="64.2" width="102" height="145.8"/>
+              <text class="c-val" x="285" y="52" text-anchor="middle">81%</text>
+              <text class="c-lbl" x="285" y="236" text-anchor="middle">Accuracy</text>
+              <rect fill="rgba(255,255,255,0.18)" rx="8" x="376" y="120" width="102" height="90"/>
+              <text class="c-val" x="427" y="108" text-anchor="middle">0.500</text>
+              <text class="c-lbl" x="427" y="236" text-anchor="middle">Baseline</text>
+            </svg>
+          </div>
+        </section>
 
-    function buildPointCloudData(geometry) {
-      const sampler = new MeshSurfaceSampler(new THREE.Mesh(geometry)).build();
-      const candPos = new Float32Array(CANDIDATES * 3);
-      const candNor = new Float32Array(CANDIDATES * 3);
-      const p = new THREE.Vector3();
-      const n = new THREE.Vector3();
+        <section role="tabpanel" id="panel-mae" aria-labelledby="tab-mae" hidden>
+          <div class="case-grid">
+            <div class="case-copy">
+              <h3>Exact delay duration within 16.3 minutes.</h3>
+              <p>A companion <strong>regression model</strong> estimates delay length with <strong>16.3-minute MAE</strong> across 480 stations so dispatch and freight planners can anticipate corridor congestion.</p>
+              <dl class="case-stats">
+                <div><dt>MAE</dt><dd class="hi">16.3m</dd></div>
+                <div><dt>Stations</dt><dd>480</dd></div>
+                <div><dt>Trains</dt><dd>90</dd></div>
+              </dl>
+            </div>
+            <svg class="chart" viewBox="0 0 560 250" role="img" aria-label="Regression MAE 16.3 minutes on a 60 minute scale">
+              <defs>
+                <linearGradient id="barBlue3" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#00E0FF"/>
+                  <stop offset="100%" stop-color="#005CFF"/>
+                </linearGradient>
+              </defs>
+              <line class="c-axis" x1="44" y1="210" x2="520" y2="210"/>
+              <line class="c-grid" x1="44" y1="150" x2="520" y2="150"/>
+              <line class="c-grid" x1="44" y1="90" x2="520" y2="90"/>
+              <line class="c-grid" x1="44" y1="30" x2="520" y2="30"/>
+              <text class="c-tick" x="36" y="214" text-anchor="end">0m</text>
+              <text class="c-tick" x="36" y="154" text-anchor="end">20m</text>
+              <text class="c-tick" x="36" y="94" text-anchor="end">40m</text>
+              <text class="c-tick" x="36" y="34" text-anchor="end">60m</text>
+              <rect fill="url(#barBlue3)" rx="8" x="140" y="161.1" width="116" height="48.9"/>
+              <text class="c-val-hi" x="198" y="149" text-anchor="middle">16.3 min</text>
+              <text class="c-lbl" x="198" y="236" text-anchor="middle">Regression MAE</text>
+              <rect fill="rgba(255,255,255,0.18)" rx="8" x="312" y="30" width="116" height="180"/>
+              <text class="c-val" x="370" y="20" text-anchor="middle">60 min</text>
+              <text class="c-lbl" x="370" y="236" text-anchor="middle">One-hour scale</text>
+            </svg>
+          </div>
+        </section>
+      </div>
+    </section>
 
-      for (let i = 0; i < CANDIDATES; i++) {
-        sampler.sample(p, n);
-        const o = i * 3;
-        candPos[o] = p.x; candPos[o + 1] = p.y; candPos[o + 2] = p.z;
-        candNor[o] = n.x; candNor[o + 1] = n.y; candNor[o + 2] = n.z;
-      }
+    <!-- 3. Highlights — 3-Column Sticky-Center Layout (Dark Navy→Blue Rounded Card) -->
+    <div class="frame-pad">
+      <section class="dark-frame dark-frame--reviews reviews-sec" id="highlights" aria-labelledby="highlights-heading">
+        <div class="reviews-grid">
+          <div class="reviews-col">
+            <article class="rev-card">
+              <span class="rev-badge">Fintech Project · 2026</span>
+              <p class="rev-body">Designed an end-to-end financial analytics suite across <strong>300K PhonePe transactions</strong> covering Insurance, Loans, Money Transfers, and Recharge &amp; Bills, uncovering <strong>payment failure drivers and monthly revenue patterns</strong>.</p>
+              <div class="rev-foot">
+                <div><p class="rev-name">PhonePe Financial Analytics</p><p class="rev-meta">Power BI · SQL · Excel</p></div>
+                <span class="rev-stat">300K</span>
+              </div>
+            </article>
 
-      // 1. Face front height map for visor
-      const CELL = 0.01;
-      const faceMap = new Map();
-      const fKey = (ix, iy) => `${ix},${iy}`;
-      for (let i = 0; i < CANDIDATES; i++) {
-        const o = i * 3;
-        const x = candPos[o], y = candPos[o + 1], z = candPos[o + 2], nz = candNor[o + 2];
-        if (nz >= 0.2 && x >= -0.32 && x <= 0.32 && y >= 0.2 && y <= 0.45) {
-          const ix = Math.floor(x / CELL), iy = Math.floor(y / CELL);
-          const k = fKey(ix, iy);
-          const prev = faceMap.get(k);
-          if (prev === undefined || z > prev) faceMap.set(k, z);
-        }
-      }
-      function faceHeight(x, y) {
-        const ix = Math.floor(x / CELL), iy = Math.floor(y / CELL);
-        let best = -Infinity;
-        for (let dx = -1; dx <= 1; dx++) {
-          for (let dy = -1; dy <= 1; dy++) {
-            const v = faceMap.get(fKey(ix + dx, iy + dy));
-            if (v !== undefined && v > best) best = v;
-          }
-        }
-        return best;
-      }
+            <article class="rev-card">
+              <span class="rev-badge">Mobility Project · 2025</span>
+              <p class="rev-body">Built an end-to-end ride analytics report over <strong>40.5K OLA bookings</strong> across vehicle categories and payment methods using <strong>Power BI, DAX, and SQL</strong> to diagnose cancellations and customer satisfaction.</p>
+              <div class="rev-foot">
+                <div><p class="rev-name">OLA Ride Analytics Report</p><p class="rev-meta">Power BI · DAX · SQL</p></div>
+                <span class="rev-stat">40.5K</span>
+              </div>
+            </article>
 
-      const W = 0.215, clearance = 0.028;
-      const topEdge = (x) => 0.378 - 0.022 * ((x / W) ** 2);
-      const lowEdge = (x) => 0.282 + 0.032 * Math.exp(-((x / 0.034) ** 2)) + 0.026 * ((x / W) ** 4);
+            <article class="rev-card">
+              <span class="rev-badge">Transport ML · 2026</span>
+              <p class="rev-body">Analysed <strong>5.2M+ railway records</strong> across 90 trains and 480 stations, training a <strong>0.843 ROC-AUC classifier</strong> and <strong>16.3-min MAE regressor</strong> for proactive delay alerts.</p>
+              <div class="rev-foot">
+                <div><p class="rev-name">Indian Railway Punctuality</p><p class="rev-meta">Python · SQL · Scikit-learn</p></div>
+                <span class="rev-stat">0.843</span>
+              </div>
+            </article>
+          </div>
 
-      let maxFront = -Infinity;
-      for (let x = -0.06; x <= 0.0601; x += 0.01) {
-        for (let y = 0.30; y <= 0.3601; y += 0.01) {
-          const fh = faceHeight(x, y);
-          if (fh > maxFront) maxFront = fh;
-        }
-      }
-      const front = (Number.isFinite(maxFront) ? maxFront : 0.24) + clearance;
+          <div class="reviews-center">
+            <p class="eyebrow eyebrow--dark">Proof &amp; Experience</p>
+            <h2 class="sec-title sec-title--lg" id="highlights-heading">Results in<br><em>every dataset</em></h2>
+          </div>
 
-      let wrap = Infinity;
-      for (let x = -W; x <= W + 0.0001; x += 0.01) {
-        if (Math.abs(x) < 0.05) continue;
-        const lo = lowEdge(x), hi = topEdge(x);
-        let need = -Infinity;
-        for (let y = lo; y <= hi + 0.0001; y += 0.01) {
-          const fh = faceHeight(x, y);
-          if (fh > need) need = fh;
-        }
-        if (Number.isFinite(need)) {
-          const candWrap = (front - need - 0.7 * clearance) / (x * x);
-          if (candWrap > 0 && candWrap < wrap) wrap = candWrap;
-        }
-      }
-      if (!Number.isFinite(wrap) || wrap <= 0.2 || wrap > 12) wrap = 2.4;
+          <div class="reviews-col">
+            <article class="rev-card">
+              <span class="rev-badge">Internship · Oct 2026–Present</span>
+              <p class="rev-body">Built Kobo Toolbox digital surveys for <strong>ChildFund India, Pratyana, and AKRSP</strong>, audited live field data, and shipped the <strong>Ikaai Library Portal</strong> with role-based modules, grading, and real-time chat on Supabase.</p>
+              <div class="rev-foot">
+                <div><p class="rev-name">Ikaai India</p><p class="rev-meta">Data Analytics Intern</p></div>
+                <span class="rev-stat">Live</span>
+              </div>
+            </article>
 
-      const visorDots = [];
-      const pushVisor = (x, y, z, part) => {
-        const nx = 2 * wrap * x, ny = 0, nz = 1;
-        const inv = 1 / Math.hypot(nx, ny, nz);
-        visorDots.push(x, y, z, nx * inv, ny * inv, nz * inv, part);
+            <article class="rev-card">
+              <span class="rev-badge">Internship · Aug–Oct 2025</span>
+              <p class="rev-body">Performed <strong>data cleaning, EDA, and feature engineering</strong> on real-world <strong>banking and healthcare datasets</strong> using Python, Pandas, NumPy, Matplotlib, and Seaborn to surface actionable trends.</p>
+              <div class="rev-foot">
+                <div><p class="rev-name">Skillfied Mentor</p><p class="rev-meta">Data Analytics Intern</p></div>
+                <span class="rev-stat">BFSI</span>
+              </div>
+            </article>
+
+            <article class="rev-card">
+              <span class="rev-badge">Education &amp; Certifications</span>
+              <p class="rev-body">Pursuing <strong>MBA in Business Analytics at NMIMS</strong> following <strong>B.Tech CS (Data Science) at ABESIT</strong>, backed by certifications from <strong>Google Cloud, IBM, Udemy, and Simplilearn</strong>.</p>
+              <div class="rev-foot">
+                <div><p class="rev-name">NMIMS &amp; ABESIT</p><p class="rev-meta">MBA + B.Tech Data Science</p></div>
+                <span class="rev-stat">4 Certs</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Tools Marquee (White Band — Expand Companies pattern) -->
+    <section class="light-band" aria-label="Technical stack">
+      <h2 class="sec-title">Hands-on experience across<br><em>modern analytics &amp; BI tools</em></h2>
+
+      <div class="logo-marquee-wrap">
+        <div class="logo-marquee">
+          <span class="logo-item">Power BI</span>
+          <span class="logo-item">DAX</span>
+          <span class="logo-item">Python</span>
+          <span class="logo-item">SQL Server</span>
+          <span class="logo-item">MySQL</span>
+          <span class="logo-item">Tableau</span>
+          <span class="logo-item">Scikit-learn</span>
+          <span class="logo-item">Pandas</span>
+          <span class="logo-item">Power Query</span>
+          <span class="logo-item">Excel</span>
+          <span class="logo-item">Supabase</span>
+          <span class="logo-item">Kobo Toolbox</span>
+          <span class="logo-item">Google Cloud</span>
+          <span class="logo-item">IBM Cloud</span>
+          <span class="logo-item">Power BI</span>
+          <span class="logo-item">DAX</span>
+          <span class="logo-item">Python</span>
+          <span class="logo-item">SQL Server</span>
+          <span class="logo-item">MySQL</span>
+          <span class="logo-item">Tableau</span>
+          <span class="logo-item">Scikit-learn</span>
+          <span class="logo-item">Pandas</span>
+          <span class="logo-item">Power Query</span>
+          <span class="logo-item">Excel</span>
+          <span class="logo-item">Supabase</span>
+          <span class="logo-item">Kobo Toolbox</span>
+          <span class="logo-item">Google Cloud</span>
+          <span class="logo-item">IBM Cloud</span>
+        </div>
+      </div>
+
+      <a class="cta-btn" href="./Resume-AkshayTiwari.pdf" download>Download Full Resume</a>
+    </section>
+
+    <!-- 5. Capabilities — 4 Full-Width Stacked Showcase Cards (Dark Navy→Blue Rounded Card) -->
+    <div class="frame-pad">
+      <section class="dark-frame dark-frame--services services-sec" id="capabilities" aria-labelledby="cap-heading">
+        <p class="eyebrow eyebrow--dark">Capabilities</p>
+        <h2 class="sec-title sec-title--lg" id="cap-heading">Everything needed to<br><em>turn data into insight</em></h2>
+
+        <div class="service-stack">
+          <article class="srv-card">
+            <div class="srv-top">
+              <div>
+                <h3>BI &amp; Executive Dashboards</h3>
+                <p class="srv-sub">Interactive KPI reporting built for stakeholders across transport, fintech, and BFSI operations.</p>
+              </div>
+              <a class="cta-btn" href="#contact">Discuss a Role</a>
+            </div>
+            <div class="srv-bottom">
+              <div class="srv-tags">
+                <span class="srv-tag">Power BI</span>
+                <span class="srv-tag">DAX</span>
+                <span class="srv-tag">KPI Dashboards</span>
+                <span class="srv-tag">MI Reporting</span>
+                <span class="srv-tag">Tableau</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="srv-card srv-card--2">
+            <div class="srv-top">
+              <div>
+                <h3>SQL &amp; Data Preparation</h3>
+                <p class="srv-sub">Clean extraction, transformation, and schema design across millions of operational records.</p>
+              </div>
+            </div>
+            <div class="srv-bottom">
+              <div class="srv-tags">
+                <span class="srv-tag">SQL</span>
+                <span class="srv-tag">MySQL</span>
+                <span class="srv-tag">SQL Server</span>
+                <span class="srv-tag">Power Query</span>
+                <span class="srv-tag">Microsoft Excel</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="srv-card">
+            <div class="srv-top">
+              <div>
+                <h3>Predictive ML &amp; EDA</h3>
+                <p class="srv-sub">Statistical analysis, feature engineering, classification, and regression models that forecast risk ahead of time.</p>
+              </div>
+            </div>
+            <div class="srv-bottom">
+              <div class="srv-tags">
+                <span class="srv-tag">Python</span>
+                <span class="srv-tag">Scikit-learn</span>
+                <span class="srv-tag">Pandas &amp; NumPy</span>
+                <span class="srv-tag">Statistical Analysis</span>
+                <span class="srv-tag">Data Storytelling</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="srv-card srv-card--2">
+            <div class="srv-top">
+              <div>
+                <h3>Field Research &amp; Data Portals</h3>
+                <p class="srv-sub">Live survey pipelines in Kobo Toolbox and full-stack internal portals backed by PostgreSQL.</p>
+              </div>
+            </div>
+            <div class="srv-bottom">
+              <div class="srv-tags">
+                <span class="srv-tag">Kobo Toolbox</span>
+                <span class="srv-tag">Supabase</span>
+                <span class="srv-tag">HTML5 &amp; CSS3</span>
+                <span class="srv-tag">JavaScript</span>
+                <span class="srv-tag">AI &amp; Cloud</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 6. Footer — Horizon Glow Transition -->
+  <footer class="footer-horizon" id="contact">
+    <div class="footer-brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 8L56 54H42L32 34L22 54H8L32 8Z" fill="url(#brandGrad)"/>
+      </svg>
+      <span>Akshay Tiwari</span>
+    </div>
+
+    <ul class="footer-nav">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+
+    <div class="footer-ctas">
+      <a class="cta-btn" href="mailto:akshaytiwari55555@gmail.com">Email Akshay</a>
+      <a class="ghost-btn" href="./Resume-AkshayTiwari.pdf" download>Download Resume PDF</a>
+      <button class="ghost-btn" type="button" id="copy-email" data-email="akshaytiwari55555@gmail.com">Copy Email</button>
+    </div>
+
+    <div class="footer-bar">
+      <span>Data Analyst · Ghaziabad, India</span>
+      <span>
+        <a href="mailto:akshaytiwari55555@gmail.com">akshaytiwari55555@gmail.com</a>
+        &nbsp;/&nbsp;
+        <a href="tel:+917836924365">+91 7836924365</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Accessible tabs for featured case study
+    document.querySelectorAll('[data-switch]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+      const activate = (idx) => {
+        tabs.forEach((t, i) => {
+          const on = i === idx;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (panels[i]) panels[i].hidden = !on;
+        });
       };
-      const vz = (x) => front - wrap * x * x;
-
-      // 950 top bar (part 3)
-      for (let i = 0; i < 950; i++) {
-        const x = (Math.random() * 2 - 1) * W;
-        const y = topEdge(x) - (Math.random() ** 2) * 0.016 + (Math.random() - 0.5) * 0.002;
-        pushVisor(x, y, vz(x) + 0.004 + (Math.random() - 0.5) * 0.002, 3);
-      }
-      // 380 lower edge (part 3)
-      for (let i = 0; i < 380; i++) {
-        const x = (Math.random() * 2 - 1) * W;
-        const y = lowEdge(x) + (Math.random() - 0.5) * 0.003;
-        pushVisor(x, y, vz(x) + 0.002 + (Math.random() - 0.5) * 0.002, 3);
-      }
-      // 70 at each end (part 3)
-      for (const side of [-1, 1]) {
-        const ex = side * W;
-        const lo = lowEdge(ex), hi = topEdge(ex);
-        for (let i = 0; i < 70; i++) {
-          const x = ex + (Math.random() - 0.5) * 0.004;
-          const y = lo + Math.random() * (hi - lo);
-          pushVisor(x, y, vz(ex) + 0.002 + (Math.random() - 0.5) * 0.002, 3);
-        }
-      }
-      // 1,500 lens dots (part 4)
-      for (let i = 0; i < 1500; i++) {
-        const x = (Math.random() * 2 - 1) * W;
-        const lo = lowEdge(x), hi = topEdge(x);
-        const y = lo + Math.random() * (hi - lo);
-        pushVisor(x, y, vz(x) + (Math.random() - 0.5) * 0.002, 4);
-      }
-      // 70 per side for arms (part 3)
-      for (const side of [-1, 1]) {
-        const ex = side * W;
-        const ey = topEdge(ex) - 0.008;
-        const ez = vz(ex);
-        for (let i = 0; i < 70; i++) {
-          const t = Math.random();
-          const x = ex + side * t * 0.03 + (Math.random() - 0.5) * 0.003;
-          const y = ey + (Math.random() - 0.5) * 0.004;
-          const z = ez - t * 0.15 + (Math.random() - 0.5) * 0.003;
-          visorDots.push(x, y, z, side, 0, 0, 3);
-        }
-      }
-      const visorCount = visorDots.length / 7;
-
-      // 2. Partition candidates into leaves (part 2) and bust voxels (part 1)
-      const leafIdx = [];
-      const voxelMap = new Map();
-      const VOX = 0.022;
-      for (let i = 0; i < CANDIDATES; i++) {
-        const o = i * 3;
-        const x = candPos[o], y = candPos[o + 1], z = candPos[o + 2];
-        if (x > 0.13 && y > 0.6 && ((x - 0.02) ** 2 + (z + 0.06) ** 2) > 0.035) {
-          leafIdx.push(i);
-        } else {
-          const vx = Math.floor(x / VOX), vy = Math.floor(y / VOX), vzv = Math.floor(z / VOX);
-          const vk = `${vx},${vy},${vzv}`;
-          let arr = voxelMap.get(vk);
-          if (!arr) { arr = []; voxelMap.set(vk, arr); }
-          arr.push(i);
-        }
-      }
-
-      const keptLeafCount = Math.floor(leafIdx.length * 0.6);
-      const bustNeeded = Math.max(0, TOTAL_DOTS - visorCount - keptLeafCount);
-      const targetPool = Math.ceil(bustNeeded * 1.8);
-
-      const voxelLists = Array.from(voxelMap.values());
-      let loCap = 1, hiCap = 0;
-      for (const arr of voxelLists) if (arr.length > hiCap) hiCap = arr.length;
-      while (loCap < hiCap) {
-        const mid = (loCap + hiCap) >> 1;
-        let sum = 0;
-        for (const arr of voxelLists) sum += arr.length < mid ? arr.length : mid;
-        if (sum >= targetPool) hiCap = mid;
-        else loCap = mid + 1;
-      }
-      const cap = loCap;
-      const bustPool = [];
-      for (const arr of voxelLists) {
-        const lim = Math.min(arr.length, cap);
-        for (let k = 0; k < lim; k++) bustPool.push(arr[k]);
-      }
-      for (let i = bustPool.length - 1; i > 0; i--) {
-        const j = (Math.random() * (i + 1)) | 0;
-        const tmp = bustPool[i]; bustPool[i] = bustPool[j]; bustPool[j] = tmp;
-      }
-
-      // Assemble exactly 66,000 dots in model units first
-      const modelPos = new Float32Array(TOTAL_DOTS * 3);
-      const normals = new Float32Array(TOTAL_DOTS * 3);
-      const parts = new Float32Array(TOTAL_DOTS);
-      const rands = new Float32Array(TOTAL_DOTS);
-      let cursor = 0;
-
-      for (let i = 0; i < visorCount && cursor < TOTAL_DOTS; i++) {
-        const s = i * 7, d = cursor * 3;
-        modelPos[d] = visorDots[s]; modelPos[d + 1] = visorDots[s + 1]; modelPos[d + 2] = visorDots[s + 2];
-        normals[d] = visorDots[s + 3]; normals[d + 1] = visorDots[s + 4]; normals[d + 2] = visorDots[s + 5];
-        parts[cursor] = visorDots[s + 6];
-        rands[cursor] = Math.random();
-        cursor++;
-      }
-      for (let i = 0; i < keptLeafCount && cursor < TOTAL_DOTS; i++) {
-        const s = leafIdx[i] * 3, d = cursor * 3;
-        modelPos[d] = candPos[s]; modelPos[d + 1] = candPos[s + 1]; modelPos[d + 2] = candPos[s + 2];
-        normals[d] = candNor[s]; normals[d + 1] = candNor[s + 1]; normals[d + 2] = candNor[s + 2];
-        parts[cursor] = 2;
-        rands[cursor] = Math.random();
-        cursor++;
-      }
-      for (let i = 0; i < bustPool.length && cursor < TOTAL_DOTS; i++) {
-        const s = bustPool[i] * 3, d = cursor * 3;
-        modelPos[d] = candPos[s]; modelPos[d + 1] = candPos[s + 1]; modelPos[d + 2] = candPos[s + 2];
-        normals[d] = candNor[s]; normals[d + 1] = candNor[s + 1]; normals[d + 2] = candNor[s + 2];
-        parts[cursor] = 1;
-        rands[cursor] = Math.random();
-        cursor++;
-      }
-
-      // 3. Depth values (aShade: ridge, thin) via hash grid of first half of candidates
-      const R = 0.03, R2 = R * R;
-      const halfCand = CANDIDATES >> 1;
-      const grid = new Map();
-      const gKey = (ix, iy, iz) => ((ix + 512) << 20) | ((iy + 512) << 10) | (iz + 512);
-      for (let i = 0; i < halfCand; i++) {
-        const o = i * 3;
-        const k = gKey(Math.floor(candPos[o] / R), Math.floor(candPos[o + 1] / R), Math.floor(candPos[o + 2] / R));
-        let arr = grid.get(k);
-        if (!arr) { arr = []; grid.set(k, arr); }
-        arr.push(i);
-      }
-
-      const rawRidge = new Float32Array(TOTAL_DOTS);
-      const absRidge = new Float32Array(TOTAL_DOTS);
-      const counts = new Float32Array(TOTAL_DOTS);
-      const sortedCounts = new Float32Array(TOTAL_DOTS);
-
-      for (let i = 0; i < TOTAL_DOTS; i++) {
-        const o = i * 3;
-        const x = modelPos[o], y = modelPos[o + 1], z = modelPos[o + 2];
-        const nx = normals[o], ny = normals[o + 1], nz = normals[o + 2];
-        const ix = Math.floor(x / R), iy = Math.floor(y / R), iz = Math.floor(z / R);
-        let sx = 0, sy = 0, sz = 0, cnt = 0;
-        for (let dx = -1; dx <= 1; dx++) {
-          for (let dy = -1; dy <= 1; dy++) {
-            for (let dz = -1; dz <= 1; dz++) {
-              const bucket = grid.get(gKey(ix + dx, iy + dy, iz + dz));
-              if (!bucket) continue;
-              for (let b = 0; b < bucket.length; b++) {
-                const co = bucket[b] * 3;
-                const ddx = candPos[co] - x, ddy = candPos[co + 1] - y, ddz = candPos[co + 2] - z;
-                if (ddx * ddx + ddy * ddy + ddz * ddz <= R2) {
-                  sx += ddx; sy += ddy; sz += ddz; cnt++;
-                }
-              }
-            }
-          }
-        }
-        counts[i] = cnt;
-        sortedCounts[i] = cnt;
-        if (cnt > 0) {
-          const rVal = -((sx / cnt) * nx + (sy / cnt) * ny + (sz / cnt) * nz) / R;
-          rawRidge[i] = rVal;
-          absRidge[i] = Math.abs(rVal);
-        }
-      }
-
-      absRidge.sort();
-      sortedCounts.sort();
-      const p90Ridge = absRidge[Math.floor(TOTAL_DOTS * 0.9)] || 1;
-      const medianCount = sortedCounts[TOTAL_DOTS >> 1] || 1;
-
-      const worldPos = new Float32Array(TOTAL_DOTS * 3);
-      const shades = new Float32Array(TOTAL_DOTS * 2);
-      let minNonBustX = Infinity, maxNonBustX = -Infinity;
-
-      for (let i = 0; i < TOTAL_DOTS; i++) {
-        const o = i * 3;
-        const wx = modelPos[o] * 2.8;
-        const wy = modelPos[o + 1] * 2.8 - 0.68;
-        const wz = modelPos[o + 2] * 2.8;
-        worldPos[o] = wx; worldPos[o + 1] = wy; worldPos[o + 2] = wz;
-        if (parts[i] >= 2) {
-          if (wx < minNonBustX) minNonBustX = wx;
-          if (wx > maxNonBustX) maxNonBustX = wx;
-        }
-        const ridge = Math.max(-1, Math.min(1, rawRidge[i] / p90Ridge));
-        const thin = Math.max(0, Math.min(1, 1 - counts[i] / (0.55 * medianCount)));
-        shades[i * 2] = ridge;
-        shades[i * 2 + 1] = thin;
-      }
-
-      return { worldPos, normals, parts, rands, shades, minNonBustX, maxNonBustX };
-    }
-
-    async function init() {
-      let buffer;
-      try {
-        buffer = await fetchGLBWithProgress(GLB_URL);
-      } catch (err) {
-        counterEl.textContent = 'Could not load';
-        labelEl.textContent = 'Refresh to try again';
-        return;
-      }
-
-      const gltfLoader = new GLTFLoader();
-      let gltf;
-      try {
-        gltf = await new Promise((resolve, reject) => gltfLoader.parse(buffer, '', resolve, reject));
-      } catch (err) {
-        counterEl.textContent = 'Could not load';
-        labelEl.textContent = 'Refresh to try again';
-        return;
-      }
-
-      let mesh = null;
-      gltf.scene.updateMatrixWorld(true);
-      gltf.scene.traverse((obj) => { if (!mesh && obj.isMesh) mesh = obj; });
-      if (!mesh) {
-        counterEl.textContent = 'Could not load';
-        labelEl.textContent = 'Refresh to try again';
-        return;
-      }
-
-      const geoClone = mesh.geometry.clone();
-      geoClone.applyMatrix4(mesh.matrixWorld);
-      if (!geoClone.attributes.normal) geoClone.computeVertexNormals();
-
-      const data = buildPointCloudData(geoClone);
-      geoClone.dispose();
-
-      setProgress(1);
-      if (!reducedMotion) {
-        await new Promise((r) => setTimeout(r, 380));
-      }
-
-      // Scene, camera, renderer
-      const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-      let dpr = Math.min(devicePixelRatio || 1, 2);
-      renderer.setPixelRatio(dpr);
-      renderer.setClearColor(0x0f110d, 1);
-      stageEl.appendChild(renderer.domElement);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-      const target = new THREE.Vector3(0, -0.15, 0);
-
-      // 1. Bust points
-      const bustGeo = new THREE.BufferGeometry();
-      bustGeo.setAttribute('position', new THREE.BufferAttribute(data.worldPos, 3));
-      bustGeo.setAttribute('normal', new THREE.BufferAttribute(data.normals, 3));
-      bustGeo.setAttribute('aPart', new THREE.BufferAttribute(data.parts, 1));
-      bustGeo.setAttribute('aRand', new THREE.BufferAttribute(data.rands, 1));
-      bustGeo.setAttribute('aShade', new THREE.BufferAttribute(data.shades, 2));
-
-      const bustUniforms = {
-        uTime: { value: 0 },
-        uAssemble: { value: reducedMotion ? 1 : 0 },
-        uSize: { value: 26 * dpr },
-        uGlint: { value: -9 },
-        uShine: { value: 99 },
-        uHead: { value: new THREE.Vector2(0, 0) },
-        uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) },
-        uRingCenter: { value: new THREE.Vector3(0, -0.15, 0) },
-        uRingRadius: { value: 0.6 },
-        uInk: { value: new THREE.Color('#c9d4b8') },
-        uBlue: { value: new THREE.Color('#7fa8a3') },
-        uCream: { value: new THREE.Color('#f0e5c8') },
-      };
-
-      const bustVS = /* glsl */ `
-        attribute float aPart;
-        attribute float aRand;
-        attribute vec2 aShade;
-        uniform float uTime, uAssemble, uSize, uGlint, uShine, uRingRadius;
-        uniform vec2 uHead;
-        uniform vec3 uLight, uRingCenter;
-        varying float vBright, vAlpha, vPart, vGlint, vShine;
-
-        mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c,0.0,s, 0.0,1.0,0.0, -s,0.0,c); }
-        mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1.0,0.0,0.0, 0.0,c,-s, 0.0,s,c); }
-
-        void main() {
-          vec3 homePos = position;
-          vec3 n = normalize(normal);
-
-          // 1. Head turn
-          float head = smoothstep(-1.3, -0.6, homePos.y);
-          mat3 rot = rotY(uHead.x * (0.25 + 0.75 * head)) * rotX(uHead.y * head);
-          vec3 pivot = vec3(0.0, -1.0, 0.0);
-          vec3 turned = rot * (homePos - pivot) + pivot;
-          n = normalize(rot * n);
-
-          // 2. Breathing
-          vec3 home = turned + n * (sin(uTime * 1.4 + aRand * 60.0) * 0.006);
-
-          // 3. Entrance
-          float r2 = fract(sin(aRand * 91.7) * 43758.5453);
-          float t = clamp((uAssemble - aRand * 0.45) / 0.55, 0.0, 1.0);
-          float e = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) * 0.5;
-          float ang = aRand * 6.2831853 - 1.5707963;
-          float rad = uRingRadius * (1.0 + (r2 - 0.5) * 0.06);
-          vec3 start = uRingCenter + vec3(cos(ang) * rad, -sin(ang) * rad, 0.0);
-          vec3 arc = vec3(sin(aRand * 40.0 + uTime * 0.3), cos(aRand * 31.0), 0.9 + r2 * 1.4) * sin(e * 3.14159265) * 0.45;
-          vec3 world = mix(start, home, e) + arc;
-
-          // 4. Light terms
-          vec3 toLight = uLight - world;
-          float dist2 = dot(toLight, toLight);
-          float lit = max(dot(n, normalize(toLight)), 0.0) / (1.0 + dist2 * 0.32);
-          float key = max(dot(n, normalize(vec3(-0.5, 0.6, 0.7))), 0.0);
-          vec3 vn = normalize(normalMatrix * n);
-          float facing = vn.z;
-          float rim = pow(1.0 - abs(facing), 3.0);
-
-          // 5. Brightness
-          float b = 0.3 + key * 0.22 + lit * 1.5 + rim * 0.14;
-          b *= mix(0.55, 1.0, smoothstep(-0.3, 0.25, facing));
-
-          // 6. Depth
-          float ridge = aShade.x;
-          float thin = aShade.y;
-          b *= ridge > 0.0 ? (1.0 + ridge * 0.7) : (1.0 + ridge * 0.5);
-          b += thin * (0.26 + key * 0.3);
-
-          // 7. Parts
-          if (aPart > 1.5 && aPart < 2.5) b *= 0.9;
-          if (aPart > 2.5) b *= 0.78;
-          if (aPart > 3.5) b *= 0.7;
-          b *= (0.7 + r2 * 0.5);
-
-          // 8. Glint
-          float glint = aPart > 1.5 ? smoothstep(0.09, 0.0, abs(homePos.x - uGlint)) : 0.0;
-          b += glint * 1.2;
-
-          // 9. Shine
-          float band = turned.y - turned.x * 0.5 - uShine;
-          float shine = exp(-band * band * 4.0);
-          b += shine * 1.3;
-
-          vec4 mv = modelViewMatrix * vec4(world, 1.0);
-          gl_Position = projectionMatrix * mv;
-          float depth = max(0.1, -mv.z);
-          gl_PointSize = uSize * (0.45 + r2 * r2 * 1.3) * (1.0 + shine * 0.6) / depth;
-
-          vBright = b;
-          vAlpha = mix(0.75, 1.0, e);
-          vPart = aPart;
-          vGlint = glint;
-          vShine = shine;
-        }
-      `;
-
-      const bustFS = /* glsl */ `
-        uniform vec3 uInk, uBlue, uCream;
-        varying float vBright, vAlpha, vPart, vGlint, vShine;
-        void main() {
-          vec2 uv = gl_PointCoord - 0.5;
-          float r = length(uv);
-          if (r > 0.5) discard;
-          float a = exp(-16.0 * r * r) * vAlpha;
-          vec3 ink = mix(uInk, uCream, vShine * 0.6);
-          if (vPart > 3.5) ink = mix(ink, uBlue, 0.6);
-          ink = mix(ink, uBlue, vGlint * 0.7);
-          gl_FragColor = vec4(ink * vBright * a, a);
-        }
-      `;
-
-      const bustMat = new THREE.ShaderMaterial({
-        vertexShader: bustVS,
-        fragmentShader: bustFS,
-        uniforms: bustUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
+      tabs.forEach((t, idx) => {
+        t.addEventListener('click', () => activate(idx));
+        t.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); const n = (idx + 1) % tabs.length; activate(n); tabs[n].focus(); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); const n = (idx - 1 + tabs.length) % tabs.length; activate(n); tabs[n].focus(); }
+        });
       });
-      const bustPoints = new THREE.Points(bustGeo, bustMat);
-      bustPoints.frustumCulled = false;
-      scene.add(bustPoints);
+    });
 
-      // 2. Cursor light sprite
-      const lightGeo = new THREE.BufferGeometry();
-      lightGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3));
-      const lightUniforms = {
-        uPos: { value: bustUniforms.uLight.value.clone() },
-        uDpr: { value: dpr },
-        uOn: { value: reducedMotion ? 1 : 0 },
-      };
-      const lightMat = new THREE.ShaderMaterial({
-        vertexShader: /* glsl */ `
-          uniform vec3 uPos;
-          uniform float uDpr, uOn;
-          void main() {
-            vec4 mv = modelViewMatrix * vec4(uPos, 1.0);
-            gl_Position = projectionMatrix * mv;
-            gl_PointSize = 240.0 * uDpr * uOn / max(0.1, -mv.z);
-          }
-        `,
-        fragmentShader: /* glsl */ `
-          void main() {
-            float r = length(gl_PointCoord - 0.5) * 2.0;
-            if (r > 1.0) discard;
-            float core = smoothstep(0.14, 0.08, r);
-            float glow = exp(-4.0 * r) * 0.45 + exp(-12.0 * r) * 0.7;
-            float v = core + glow;
-            gl_FragColor = vec4(vec3(v), v);
-          }
-        `,
-        uniforms: lightUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
+    // Copy email button
+    const copyBtn = document.getElementById('copy-email');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.email);
+          copyBtn.textContent = 'Email Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2400);
+        } catch {
+          copyBtn.textContent = copyBtn.dataset.email;
+        }
       });
-      const lightPoint = new THREE.Points(lightGeo, lightMat);
-      lightPoint.frustumCulled = false;
-      scene.add(lightPoint);
-
-      // 3. Dust (900 points)
-      const DUST_N = 900;
-      const dustPos = new Float32Array(DUST_N * 3);
-      const dustRand = new Float32Array(DUST_N);
-      for (let i = 0; i < DUST_N; i++) {
-        dustPos[i * 3] = (Math.random() * 2 - 1) * 9;
-        dustPos[i * 3 + 1] = (Math.random() * 2 - 1) * 6;
-        dustPos[i * 3 + 2] = -6 + Math.random() * 8;
-        dustRand[i] = Math.random();
-      }
-      const dustGeo = new THREE.BufferGeometry();
-      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-      dustGeo.setAttribute('aRand', new THREE.BufferAttribute(dustRand, 1));
-      const dustUniforms = {
-        uTime: { value: 0 },
-        uDpr: { value: dpr },
-        uOn: { value: reducedMotion ? 1 : 0 },
-        uInk: { value: new THREE.Color('#c9d4b8') },
-      };
-      const dustMat = new THREE.ShaderMaterial({
-        vertexShader: /* glsl */ `
-          attribute float aRand;
-          uniform float uTime, uDpr, uOn;
-          varying float vBright;
-          void main() {
-            vec3 p = position;
-            p.y = mod(p.y + 6.0 + uTime * (0.03 + aRand * 0.05), 12.0) - 6.0;
-            p.x += sin(uTime * 0.2 + aRand * 40.0) * 0.15;
-            vec4 mv = modelViewMatrix * vec4(p, 1.0);
-            gl_Position = projectionMatrix * mv;
-            gl_PointSize = 22.0 * uDpr * (0.5 + aRand) / max(0.1, -mv.z);
-            vBright = (0.1 + aRand * 0.18) * uOn;
-          }
-        `,
-        fragmentShader: /* glsl */ `
-          uniform vec3 uInk;
-          varying float vBright;
-          void main() {
-            float r = length(gl_PointCoord - 0.5);
-            if (r > 0.5) discard;
-            float a = exp(-16.0 * r * r);
-            gl_FragColor = vec4(uInk * vBright * a, a * vBright);
-          }
-        `,
-        uniforms: dustUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-      });
-      const dustPoints = new THREE.Points(dustGeo, dustMat);
-      dustPoints.frustumCulled = false;
-      scene.add(dustPoints);
-
-      // Resize & camera fit
-      const tan15 = Math.tan(THREE.MathUtils.degToRad(15));
-      function resize() {
-        const w = innerWidth, h = innerHeight, aspect = w / h;
-        dpr = Math.min(devicePixelRatio || 1, 2);
-        renderer.setPixelRatio(dpr);
-        renderer.setSize(w, h, false);
-        camera.aspect = aspect;
-        const dist = Math.max(2.35 / tan15, 1.7 / (tan15 * aspect));
-        camera.position.set(0, -0.15, dist);
-        camera.lookAt(target);
-        camera.updateProjectionMatrix();
-        const worldPerPx = (2 * dist * tan15) / h;
-        bustUniforms.uRingRadius.value = 92 * worldPerPx;
-        bustUniforms.uRingCenter.value.set(0, -0.15, 0);
-        bustUniforms.uSize.value = 26 * dpr;
-        lightUniforms.uDpr.value = dpr;
-        dustUniforms.uDpr.value = dpr;
-      }
-      addEventListener('resize', resize);
-      resize();
-
-      // Pointer & autonomous light orbit
-      const raycaster = new THREE.Raycaster();
-      const lightPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.6);
-      const pointerNDC = new THREE.Vector2();
-      const lightTarget = new THREE.Vector3(-1.4, 1.2, 1.6);
-      const headCurrent = new THREE.Vector2(0, 0);
-      const headTarget = new THREE.Vector2(0, 0);
-      let hasPointer = false;
-      let lastTouchTime = -999;
-
-      function updatePointer(e) {
-        if (drawerOpen) return;
-        pointerNDC.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-        raycaster.setFromCamera(pointerNDC, camera);
-        const hit = new THREE.Vector3();
-        if (raycaster.ray.intersectPlane(lightPlane, hit)) {
-          lightTarget.copy(hit);
-        }
-        headTarget.set(0.5 * pointerNDC.x, 0.18 * pointerNDC.y);
-        hasPointer = true;
-        if (e.pointerType === 'touch') lastTouchTime = performance.now();
-      }
-      addEventListener('pointermove', updatePointer, { passive: true });
-      addEventListener('pointerdown', updatePointer, { passive: true });
-      document.addEventListener('pointerleave', () => { hasPointer = false; });
-
-      if (reducedMotion) {
-        pageEl.dataset.phase = 'ready';
-      }
-
-      const startTime = performance.now();
-      let prevTime = startTime;
-      let readySet = reducedMotion;
-
-      function animate(now) {
-        const dt = Math.min(0.05, (now - prevTime) / 1000);
-        prevTime = now;
-        const t = (now - startTime) / 1000;
-
-        if (!reducedMotion) {
-          bustUniforms.uTime.value = t;
-          dustUniforms.uTime.value = t;
-          const assemble = Math.min(1, t / 2.6);
-          bustUniforms.uAssemble.value = assemble;
-
-          if (!readySet && assemble > 0.55) {
-            readySet = true;
-            pageEl.dataset.phase = 'ready';
-          }
-
-          lightUniforms.uOn.value += (Math.min(1, 1.6 * assemble) - lightUniforms.uOn.value) * (1 - Math.exp(-dt * 4));
-          dustUniforms.uOn.value += (1 - dustUniforms.uOn.value) * (1 - Math.exp(-dt * 0.8));
-
-          // Shine: 2.34s -> 4.54s
-          if (t >= 2.34 && t <= 4.54) {
-            const s = (t - 2.34) / 2.2;
-            bustUniforms.uShine.value = 2.8 - (1 - (1 - s) ** 2) * 7.4;
-          } else {
-            bustUniforms.uShine.value = 99;
-          }
-
-          // Glint: starts at 4.6s, repeats every 4.2s over 0.9s
-          if (t >= 4.6) {
-            const cycle = (t - 4.6) % 4.2;
-            if (cycle <= 0.9) {
-              const g = cycle / 0.9;
-              bustUniforms.uGlint.value = THREE.MathUtils.lerp(data.minNonBustX - 0.15, data.maxNonBustX + 0.15, g);
-            } else {
-              bustUniforms.uGlint.value = -9;
-            }
-          }
-        }
-
-        const touchExpired = lastTouchTime > 0 && (now - lastTouchTime) > 1500;
-        const activePointer = hasPointer && !touchExpired && !drawerOpen;
-
-        if (activePointer) {
-          if (reducedMotion) {
-            bustUniforms.uLight.value.copy(lightTarget);
-          } else {
-            bustUniforms.uLight.value.lerp(lightTarget, 1 - Math.exp(-dt * 5));
-            headCurrent.lerp(headTarget, 1 - Math.exp(-dt * 3));
-          }
-        } else if (!reducedMotion) {
-          lightTarget.set(1.9 * Math.sin(0.45 * t), 0.5 + 0.8 * Math.cos(0.33 * t), 2.6);
-          headTarget.set(0.35 * Math.sin(0.45 * t), 0.12 * Math.cos(0.33 * t));
-          bustUniforms.uLight.value.lerp(lightTarget, 1 - Math.exp(-dt * 5));
-          headCurrent.lerp(headTarget, 1 - Math.exp(-dt * 1.5));
-        }
-
-        lightUniforms.uPos.value.copy(bustUniforms.uLight.value);
-        bustUniforms.uHead.value.set(headCurrent.x, -headCurrent.y);
-
-        renderer.render(scene, camera);
-        requestAnimationFrame(animate);
-      }
-      requestAnimationFrame(animate);
     }
-
-    init();
   </script>
 </body>
 </html>
