@@ -6,9 +6,13 @@
   <title>Akshay Tiwari, Data Analyst</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta name="description" content="Data Analyst portfolio of Akshay Tiwari featuring Indian Railway delay prediction, PhonePe financial analytics, OLA ride analytics, and Power BI dashboards.">
+  <meta property="og:title" content="Akshay Tiwari, Data Analyst">
+  <meta property="og:description" content="Power BI dashboards, SQL pipelines, and delay models across 5.2M+ railway records, 300K PhonePe transactions, and 40.5K OLA bookings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akshayportfolio9.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -90,7 +94,7 @@
       </div>
     </section>
 
-    <section class="section band--paper-2" id="railway-case" aria-labelledby="case-heading">
+    <section class="section band--surface" id="railway-case" aria-labelledby="case-heading">
       <div class="container">
         <div class="section-head section-head--split">
           <h2 id="case-heading">Indian Railway delay prediction</h2>
@@ -279,22 +283,52 @@
       </div>
     </section>
 
-    <section class="section band--ink" id="pipeline" aria-labelledby="pipeline-heading">
+    <section class="section band--surface" id="pipeline" aria-labelledby="pipeline-heading">
       <div class="container">
         <div class="section-head section-head--split">
           <h2 id="pipeline-heading">Tools and working pipeline</h2>
-          <p class="lead">SQL extraction, Python cleaning, DAX modelling, and Power BI reporting.</p>
+          <p class="lead">SQL extraction, Python modelling, DAX measures, and Power BI reporting.</p>
         </div>
 
-        <div class="ink-grid">
-          <div class="schema-block">
-            <pre class="code-sample"><span class="code-header">train_id,station,sched_min,delay_min,pred_risk</span>
-12301,NDLS,16:55,0,0.14
-12301,CNB,21:32,28,0.78
-12301,PRYJ,23:43,41,0.86
-12301,DDU,01:50,52,0.91
-12301,HWH,09:55,19,0.62</pre>
-            <p class="schema-caption">Feature table structure from the 24-hour railway delay model.</p>
+        <div class="pipeline-grid">
+          <div class="code-panel" data-switch>
+            <div class="seg seg--compact" role="tablist" aria-label="Pipeline code views">
+              <button class="seg-tab" type="button" role="tab" aria-selected="true" aria-controls="code-sql" id="tab-sql">SQL query</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="code-dax" id="tab-dax" tabindex="-1">DAX measure</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="code-py" id="tab-py" tabindex="-1">Python model</button>
+            </div>
+
+            <div class="code-box">
+              <div role="tabpanel" id="code-sql" aria-labelledby="tab-sql">
+                <pre class="code-sample"><span class="code-header">railway_punctuality.sql</span>
+SELECT station_code,
+       COUNT(*) AS total_runs,
+       ROUND(AVG(delay_min), 1) AS avg_delay,
+       ROUND(100.0 * AVG(on_time_flag), 1) AS otp_pct
+FROM train_schedule_logs
+GROUP BY station_code
+ORDER BY avg_delay DESC;</pre>
+              </div>
+              <div role="tabpanel" id="code-dax" aria-labelledby="tab-dax" hidden>
+                <pre class="code-sample"><span class="code-header">ola_cancellation_rate.dax</span>
+Cancellation Rate =
+DIVIDE(
+  CALCULATE(COUNTROWS(Bookings),
+    Bookings[Status] = "Cancelled"),
+  COUNTROWS(Bookings),
+  0
+)</pre>
+              </div>
+              <div role="tabpanel" id="code-py" aria-labelledby="tab-py" hidden>
+                <pre class="code-sample"><span class="code-header">delay_classifier.py</span>
+model = RandomForestClassifier(
+  n_estimators=200, random_state=42
+)
+model.fit(X_train, y_train)
+auc = roc_auc_score(y_test, model.predict_proba(X_test)[:, 1])
+# Result: 0.843 ROC-AUC, 81% accuracy</pre>
+              </div>
+            </div>
           </div>
 
           <dl class="skill-list">
@@ -375,11 +409,11 @@
       </div>
     </section>
 
-    <section class="section band--paper-2" id="contact" aria-labelledby="contact-heading">
+    <section class="section band--surface" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-grid">
         <div>
           <h2 id="contact-heading">Available for data analyst roles.</h2>
-          <p class="lead">Based in Ghaziabad, India, open to analytics, BI reporting, and data roles.</p>
+          <p class="lead">Open to data analyst and BI roles, Ghaziabad.</p>
         </div>
 
         <div class="contact-details">
