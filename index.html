@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     :root {
       --white: #FFFFFF;
@@ -641,6 +642,69 @@
 
     [hidden] { display: none !important; }
 
+    /* ---------- Expand-Style Opening & Scroll Animations ---------- */
+    @keyframes hero-nav-in {
+      0% { opacity: 0; transform: translateY(-18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blur-rise {
+      0% { opacity: 0; filter: blur(12px); transform: translateY(24px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+    @keyframes cta-pop {
+      0% { opacity: 0; filter: blur(6px); transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+    }
+    @keyframes marquee-in {
+      0% { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bar-grow {
+      0% { transform: scaleY(0); opacity: 0.4; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .nav { animation: hero-nav-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .hero .eyebrow-pill { animation: blur-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .hero-line { display: inline-block; animation: blur-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    .hero-line--2 { animation-delay: 0.36s; }
+    .hero .cta-btn { animation: cta-pop 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both; }
+    .marquee-stack { animation: marquee-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both; }
+
+    /* Scroll-triggered blur-to-sharp & card reveals */
+    .js [data-reveal] {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(28px) scale(0.985);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0ms);
+    }
+    .js [data-reveal].is-in {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+
+    /* Interactive hover polish */
+    .thumb-card,
+    .rev-card,
+    .srv-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .thumb-card:hover { transform: translateY(-3px); border-color: rgba(1, 162, 255, 0.45); }
+    .rev-card:hover { transform: translateY(-4px); border-color: rgba(1, 162, 255, 0.32); }
+    .srv-card:hover { transform: translateY(-3px); border-color: rgba(1, 162, 255, 0.45); }
+
+    /* Chart bar grow animation on tab switch */
+    .chart rect {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: bar-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     @media (max-width: 1024px) {
       .reviews-grid { grid-template-columns: minmax(0, 1fr); }
       .reviews-center { position: static; order: -1; padding: 0 0 16px; }
@@ -660,8 +724,17 @@
       .srv-tags { margin-left: 0; justify-content: flex-start; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .marquee-row, .marquee-row--rev, .logo-marquee { animation: none; }
-      .cta-btn { transition: none; }
+      .marquee-row, .marquee-row--rev, .logo-marquee,
+      .nav, .hero .eyebrow-pill, .hero-line, .hero .cta-btn, .marquee-stack, .chart rect {
+        animation: none !important;
+      }
+      .js [data-reveal] {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .cta-btn, .thumb-card, .rev-card, .srv-card { transition: none !important; }
     }
   </style>
 </head>
@@ -698,7 +771,7 @@
       <section class="dark-frame hero" aria-label="Introduction">
         <div class="hero-inner">
           <span class="eyebrow-pill">Data Analytics That Actually Works</span>
-          <h1>Turn more than just rows,<br>into <em>decisions</em></h1>
+          <h1><span class="hero-line">Turn more than just rows,</span><br><span class="hero-line hero-line--2">into <em>decisions</em></span></h1>
           <a class="cta-btn" href="#work">Explore Case Studies</a>
         </div>
 
@@ -738,10 +811,10 @@
 
     <!-- 2. Featured Case Study (White Band) -->
     <section class="light-band" id="work" aria-labelledby="work-heading">
-      <p class="eyebrow">Featured Work</p>
-      <h2 class="sec-title" id="work-heading">From transport to fintech,<br><em>built for clarity</em></h2>
+      <p class="eyebrow" data-reveal>Featured Work</p>
+      <h2 class="sec-title" id="work-heading" data-reveal style="--d:90ms">From transport to fintech,<br><em>built for clarity</em></h2>
 
-      <div class="showcase-box" data-switch>
+      <div class="showcase-box" data-switch data-reveal style="--d:160ms">
         <div class="showcase-top">
           <div>
             <p class="showcase-name">Indian Railway Delay Pattern Analysis &amp; Prediction</p>
@@ -870,7 +943,7 @@
       <section class="dark-frame dark-frame--reviews reviews-sec" id="highlights" aria-labelledby="highlights-heading">
         <div class="reviews-grid">
           <div class="reviews-col">
-            <article class="rev-card">
+            <article class="rev-card" data-reveal>
               <span class="rev-badge">Fintech Project · 2026</span>
               <p class="rev-body">Designed an end-to-end financial analytics suite across <strong>300K PhonePe transactions</strong> covering Insurance, Loans, Money Transfers, and Recharge &amp; Bills, uncovering <strong>payment failure drivers and monthly revenue patterns</strong>.</p>
               <div class="rev-foot">
@@ -879,7 +952,7 @@
               </div>
             </article>
 
-            <article class="rev-card">
+            <article class="rev-card" data-reveal style="--d:100ms">
               <span class="rev-badge">Mobility Project · 2025</span>
               <p class="rev-body">Built an end-to-end ride analytics report over <strong>40.5K OLA bookings</strong> across vehicle categories and payment methods using <strong>Power BI, DAX, and SQL</strong> to diagnose cancellations and customer satisfaction.</p>
               <div class="rev-foot">
@@ -888,7 +961,7 @@
               </div>
             </article>
 
-            <article class="rev-card">
+            <article class="rev-card" data-reveal style="--d:180ms">
               <span class="rev-badge">Transport ML · 2026</span>
               <p class="rev-body">Analysed <strong>5.2M+ railway records</strong> across 90 trains and 480 stations, training a <strong>0.843 ROC-AUC classifier</strong> and <strong>16.3-min MAE regressor</strong> for proactive delay alerts.</p>
               <div class="rev-foot">
@@ -898,13 +971,13 @@
             </article>
           </div>
 
-          <div class="reviews-center">
+          <div class="reviews-center" data-reveal style="--d:60ms">
             <p class="eyebrow eyebrow--dark">Proof &amp; Experience</p>
             <h2 class="sec-title sec-title--lg" id="highlights-heading">Results in<br><em>every dataset</em></h2>
           </div>
 
           <div class="reviews-col">
-            <article class="rev-card">
+            <article class="rev-card" data-reveal style="--d:80ms">
               <span class="rev-badge">Internship · Oct 2026–Present</span>
               <p class="rev-body">Built Kobo Toolbox digital surveys for <strong>ChildFund India, Pratyana, and AKRSP</strong>, audited live field data, and shipped the <strong>Ikaai Library Portal</strong> with role-based modules, grading, and real-time chat on Supabase.</p>
               <div class="rev-foot">
@@ -913,7 +986,7 @@
               </div>
             </article>
 
-            <article class="rev-card">
+            <article class="rev-card" data-reveal style="--d:160ms">
               <span class="rev-badge">Internship · Aug–Oct 2025</span>
               <p class="rev-body">Performed <strong>data cleaning, EDA, and feature engineering</strong> on real-world <strong>banking and healthcare datasets</strong> using Python, Pandas, NumPy, Matplotlib, and Seaborn to surface actionable trends.</p>
               <div class="rev-foot">
@@ -922,7 +995,7 @@
               </div>
             </article>
 
-            <article class="rev-card">
+            <article class="rev-card" data-reveal style="--d:240ms">
               <span class="rev-badge">Education &amp; Certifications</span>
               <p class="rev-body">Pursuing <strong>MBA in Business Analytics at NMIMS</strong> following <strong>B.Tech CS (Data Science) at ABESIT</strong>, backed by certifications from <strong>Google Cloud, IBM, Udemy, and Simplilearn</strong>.</p>
               <div class="rev-foot">
@@ -937,7 +1010,7 @@
 
     <!-- 4. Tools Marquee (White Band — Expand Companies pattern) -->
     <section class="light-band" aria-label="Technical stack">
-      <h2 class="sec-title">Hands-on experience across<br><em>modern analytics &amp; BI tools</em></h2>
+      <h2 class="sec-title" data-reveal>Hands-on experience across<br><em>modern analytics &amp; BI tools</em></h2>
 
       <div class="logo-marquee-wrap">
         <div class="logo-marquee">
@@ -978,11 +1051,11 @@
     <!-- 5. Capabilities — 4 Full-Width Stacked Showcase Cards (Dark Navy→Blue Rounded Card) -->
     <div class="frame-pad">
       <section class="dark-frame dark-frame--services services-sec" id="capabilities" aria-labelledby="cap-heading">
-        <p class="eyebrow eyebrow--dark">Capabilities</p>
-        <h2 class="sec-title sec-title--lg" id="cap-heading">Everything needed to<br><em>turn data into insight</em></h2>
+        <p class="eyebrow eyebrow--dark" data-reveal>Capabilities</p>
+        <h2 class="sec-title sec-title--lg" id="cap-heading" data-reveal style="--d:90ms">Everything needed to<br><em>turn data into insight</em></h2>
 
         <div class="service-stack">
-          <article class="srv-card">
+          <article class="srv-card" data-reveal>
             <div class="srv-top">
               <div>
                 <h3>BI &amp; Executive Dashboards</h3>
@@ -1001,7 +1074,7 @@
             </div>
           </article>
 
-          <article class="srv-card srv-card--2">
+          <article class="srv-card srv-card--2" data-reveal style="--d:80ms">
             <div class="srv-top">
               <div>
                 <h3>SQL &amp; Data Preparation</h3>
@@ -1019,7 +1092,7 @@
             </div>
           </article>
 
-          <article class="srv-card">
+          <article class="srv-card" data-reveal style="--d:120ms">
             <div class="srv-top">
               <div>
                 <h3>Predictive ML &amp; EDA</h3>
@@ -1037,7 +1110,7 @@
             </div>
           </article>
 
-          <article class="srv-card srv-card--2">
+          <article class="srv-card srv-card--2" data-reveal style="--d:160ms">
             <div class="srv-top">
               <div>
                 <h3>Field Research &amp; Data Portals</h3>
@@ -1093,6 +1166,22 @@
   </footer>
 
   <script>
+    // Scroll-triggered blur-to-sharp reveals (Expand Marketing style)
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-in'));
+    }
+
     // Accessible tabs for featured case study
     document.querySelectorAll('[data-switch]').forEach((root) => {
       const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
