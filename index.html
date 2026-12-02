@@ -140,6 +140,34 @@
       direction: ltr;
       vertical-align: middle;
     }
+
+    /* Subtle Swiss mechanical motion */
+    @keyframes swiss-enter {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes planet-drift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.8deg); }
+    }
+    .hero-anim-1 { animation: swiss-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+    .hero-anim-2 { animation: swiss-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+    .hero-anim-3 { animation: swiss-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
+    .hero-anim-4 { animation: swiss-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
+    .planet-svg { animation: planet-drift 8s ease-in-out infinite; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    .nav-link.is-active {
+      color: var(--c-primary);
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -166,16 +194,30 @@
           <span class="hidden lg:inline-block font-label text-label-micro text-on-surface-muted uppercase tracking-widest">
             POWER BI · SQL · PYTHON · ML
           </span>
-          <nav aria-label="Primary Navigation" class="flex items-center gap-md md:gap-lg">
-            <a href="#work" class="hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">WORK</a>
-            <a href="#experience" class="hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">EXPERIENCE</a>
-            <a href="#skills" class="hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">SKILLS</a>
-            <a href="#contact" class="hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">CONTACT</a>
+          <nav aria-label="Primary Navigation" class="flex items-center gap-sm md:gap-lg">
+            <a href="#work" data-nav="work" class="nav-link hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">WORK</a>
+            <a href="#experience" data-nav="experience" class="nav-link hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">EXPERIENCE</a>
+            <a href="#skills" data-nav="skills" class="nav-link hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">SKILLS</a>
+            <a href="#contact" data-nav="contact" class="nav-link hidden sm:inline-block font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">CONTACT</a>
             <button type="button" id="themeToggle" onclick="toggleTheme()" aria-label="Switch color theme" aria-pressed="false" class="inline-flex items-center gap-xs border border-outline bg-surface px-sm py-xs rounded-none font-label text-label-micro text-on-surface uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-primary">
               <span id="themeIcon" class="material-symbols-outlined text-[14px]" aria-hidden="true">light_mode</span>
               <span id="themeLabel">LIGHT</span>
             </button>
+            <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobileNav" class="sm:hidden inline-flex items-center gap-xs border border-outline bg-surface px-sm py-xs rounded-none font-label text-label-micro text-on-surface uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-primary">
+              <span id="mobileMenuIcon" class="material-symbols-outlined text-[14px]" aria-hidden="true">menu</span>
+              <span>MENU</span>
+            </button>
           </nav>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileNav" class="hidden sm:hidden border-t border-outline bg-surface px-6 py-md" aria-label="Mobile Navigation">
+        <div class="flex flex-col gap-md">
+          <a href="#work" data-nav="work" onclick="closeMobileMenu()" class="nav-link font-label text-label-mono text-on-surface uppercase py-xs border-b border-outline hover:text-primary">01 / WORK</a>
+          <a href="#experience" data-nav="experience" onclick="closeMobileMenu()" class="nav-link font-label text-label-mono text-on-surface uppercase py-xs border-b border-outline hover:text-primary">02 / EXPERIENCE</a>
+          <a href="#skills" data-nav="skills" onclick="closeMobileMenu()" class="nav-link font-label text-label-mono text-on-surface uppercase py-xs border-b border-outline hover:text-primary">03 / SKILLS</a>
+          <a href="#contact" data-nav="contact" onclick="closeMobileMenu()" class="nav-link font-label text-label-mono text-on-surface uppercase py-xs hover:text-primary">04 / CONTACT</a>
         </div>
       </div>
     </header>
@@ -192,7 +234,7 @@
           <span class="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
 
           <!-- Hero Viewfinder Micro-Labels -->
-          <div class="w-full flex flex-wrap items-center justify-between gap-sm mb-8 md:mb-10">
+          <div class="w-full flex flex-wrap items-center justify-between gap-sm mb-8 md:mb-10 hero-anim-1">
             <span class="font-label text-label-micro text-on-surface-muted uppercase tracking-widest">
               <span class="text-primary" aria-hidden="true">●</span> OPEN TO DATA ANALYST ROLES
             </span>
@@ -202,12 +244,12 @@
           </div>
 
           <!-- Monumental Headline + Overlapping Monochrome Planet -->
-          <div class="relative w-full flex items-center justify-center select-none my-2 md:my-4">
+          <div class="relative w-full flex items-center justify-center select-none my-2 md:my-4 hero-anim-2">
             <h1 class="relative z-10 font-display text-display-hero-mobile sm:text-display-lg md:text-display-hero text-on-surface uppercase tracking-wider md:tracking-tight leading-none text-center">AKSHAY</h1>
 
-            <!-- Minimal Monochrome Textured Planet with Fine Orbital Rings -->
-            <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-80 md:opacity-100" aria-hidden="true">
-              <svg viewBox="0 0 320 240" class="w-32 sm:w-44 md:w-64 h-auto overflow-visible">
+            <!-- Minimal Monochrome Textured Planet with Theme-Aware Orbital Rings -->
+            <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-85 md:opacity-100" aria-hidden="true">
+              <svg viewBox="0 0 320 240" class="planet-svg w-32 sm:w-44 md:w-64 h-auto overflow-visible">
                 <defs>
                   <radialGradient id="planetShade" cx="38%" cy="32%" r="68%">
                     <stop offset="0%" stop-color="#D4D2CE"></stop>
@@ -231,32 +273,32 @@
 
                 <!-- Back half of orbital rings -->
                 <g transform="rotate(-18 160 120)" clip-path="url(#backRingClip)">
-                  <ellipse cx="160" cy="120" rx="132" ry="30" fill="none" stroke="#ADABAA" stroke-width="0.9" stroke-opacity="0.55"></ellipse>
-                  <ellipse cx="160" cy="120" rx="118" ry="25" fill="none" stroke="#ADABAA" stroke-width="0.6" stroke-opacity="0.35"></ellipse>
-                  <ellipse cx="160" cy="120" rx="142" ry="34" fill="none" stroke="#F7EFDC" stroke-width="0.5" stroke-opacity="0.25"></ellipse>
+                  <ellipse cx="160" cy="120" rx="132" ry="30" fill="none" stroke="var(--c-outline-bright)" stroke-width="1" stroke-opacity="0.7"></ellipse>
+                  <ellipse cx="160" cy="120" rx="118" ry="25" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.7" stroke-opacity="0.45"></ellipse>
+                  <ellipse cx="160" cy="120" rx="142" ry="34" fill="none" stroke="var(--c-on-surface)" stroke-width="0.6" stroke-opacity="0.35"></ellipse>
                 </g>
 
                 <!-- Monochrome Textured Planet Sphere -->
                 <circle cx="160" cy="120" r="64" fill="url(#planetShade)" filter="url(#planetTexture)"></circle>
-                <circle cx="160" cy="120" r="64" fill="none" stroke="#5F5E5E" stroke-width="0.6" stroke-opacity="0.5"></circle>
+                <circle cx="160" cy="120" r="64" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.8" stroke-opacity="0.65"></circle>
 
                 <!-- Front half of orbital rings -->
                 <g transform="rotate(-18 160 120)" clip-path="url(#frontRingClip)">
-                  <ellipse cx="160" cy="120" rx="132" ry="30" fill="none" stroke="#F7EFDC" stroke-width="1" stroke-opacity="0.65"></ellipse>
-                  <ellipse cx="160" cy="120" rx="118" ry="25" fill="none" stroke="#ADABAA" stroke-width="0.7" stroke-opacity="0.45"></ellipse>
-                  <ellipse cx="160" cy="120" rx="142" ry="34" fill="none" stroke="#F7EFDC" stroke-width="0.5" stroke-opacity="0.3"></ellipse>
+                  <ellipse cx="160" cy="120" rx="132" ry="30" fill="none" stroke="var(--c-on-surface)" stroke-width="1.1" stroke-opacity="0.78"></ellipse>
+                  <ellipse cx="160" cy="120" rx="118" ry="25" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.8" stroke-opacity="0.55"></ellipse>
+                  <ellipse cx="160" cy="120" rx="142" ry="34" fill="none" stroke="var(--c-on-surface)" stroke-width="0.6" stroke-opacity="0.4"></ellipse>
                 </g>
               </svg>
             </div>
           </div>
 
           <!-- Concise 1-Line Positioning Subtitle -->
-          <p class="font-body text-body-md text-on-surface-muted text-center max-w-2xl mt-md text-pretty">
+          <p class="font-body text-body-md text-on-surface-muted text-center max-w-2xl mt-md text-pretty hero-anim-3">
             Transforming multi-million-row operational datasets into predictive ML models and executive Power BI systems.
           </p>
 
           <!-- Centered Primary CTA with Viewfinder Brackets -->
-          <div class="relative p-2.5 mt-6 md:mt-8">
+          <div class="relative p-2.5 mt-6 md:mt-8 hero-anim-3">
             <span class="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
             <span class="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
             <span class="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
@@ -270,7 +312,7 @@
       </section>
 
       <!-- 3. IMPACT KPI STRIP (4-COLUMN CLICKABLE GRID) -->
-      <section aria-label="Impact Metrics" class="max-w-[1360px] mx-auto px-6 md:px-10 pb-2xl">
+      <section aria-label="Impact Metrics" class="max-w-[1360px] mx-auto px-6 md:px-10 pb-2xl hero-anim-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
 
           <article role="button" tabindex="0" onclick="openCaseModal('01')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('01');}" class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
@@ -317,7 +359,7 @@
       </section>
 
       <!-- 4. FEATURED CASE STUDIES SECTION ("SELECTED WORK" WITH FILTER BAR + 2x2 GRID) -->
-      <section id="work" class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl border-t border-outline">
+      <section id="work" class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl border-t border-outline reveal">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
           <div>
             <span class="font-label text-label-mono text-primary uppercase block mb-sm">01 / PORTFOLIO ARCHIVE</span>
@@ -520,7 +562,7 @@
       </section>
 
       <!-- 5. EXPERIENCE & CAPABILITIES SECTION -->
-      <section id="experience" class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl border-t border-outline">
+      <section id="experience" class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl border-t border-outline reveal">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
 
           <!-- Left Column: Internships & Education -->
@@ -607,7 +649,7 @@
       </section>
 
       <!-- 6. TECH STACK STRIP -->
-      <section id="skills" class="max-w-[1360px] mx-auto px-6 md:px-10 py-2xl border-t border-outline">
+      <section id="skills" class="max-w-[1360px] mx-auto px-6 md:px-10 py-2xl border-t border-outline reveal">
         <div class="flex items-center justify-between mb-xl">
           <span class="font-label text-label-mono text-primary uppercase">03 / CORE TOOLKIT</span>
           <span class="font-label text-label-micro text-on-surface-muted uppercase">6 PRIMARY SYSTEMS</span>
@@ -882,6 +924,56 @@
     }
 
     syncThemeUI();
+
+    // Mobile navigation drawer
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      const btn = document.getElementById('mobileMenuBtn');
+      const icon = document.getElementById('mobileMenuIcon');
+      const isOpen = nav.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(isOpen));
+      icon.textContent = isOpen ? 'close' : 'menu';
+    }
+    function closeMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      const btn = document.getElementById('mobileMenuBtn');
+      const icon = document.getElementById('mobileMenuIcon');
+      if (!nav.classList.contains('hidden')) {
+        nav.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        icon.textContent = 'menu';
+      }
+    }
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
+
+    // Scroll-spy active nav indicator
+    const spySections = ['work', 'experience', 'skills', 'contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const activeId = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('is-active', link.dataset.nav === activeId);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+    spySections.forEach(sec => spyObserver.observe(sec));
+
+    // Mechanical scroll reveals
+    const revealEls = document.querySelectorAll('.reveal');
+    const revObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => revObserver.observe(el));
   </script>
 </body>
 </html>
