@@ -344,20 +344,6 @@
     .status-dot {
       animation: status-pulse 2s ease-in-out infinite;
     }
-    .contact-input {
-      background: var(--c-surface);
-      border: 1px solid var(--c-outline);
-      color: var(--c-on-surface);
-      transition: border-color 150ms ease-out, background-color 150ms ease-out;
-    }
-    .contact-input::placeholder {
-      color: var(--c-on-surface-muted);
-      opacity: 0.7;
-    }
-    .contact-input:focus {
-      outline: none;
-      border-color: var(--c-primary);
-    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -940,119 +926,79 @@
             </span>
           </div>
 
-          <!-- 2-Column Editorial Split -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+          <!-- Headline & Primary CTA Row -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-xl mb-2xl">
+            <div>
+              <h2 class="font-display text-display-lg-mobile md:text-[60px] md:leading-[0.98] text-on-surface uppercase tracking-tight">
+                LET'S TURN DATA INTO <span class="text-primary">DECISIONS.</span>
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-muted max-w-2xl mt-md text-pretty">
+                Available for full-time Data Analyst, BI Developer, and Analytics roles across India &amp; remote teams.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm shrink-0">
+              <button type="button" onclick="copyEmail()" class="inline-flex items-center justify-center border border-outline bg-surface text-on-surface px-xl py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-primary">
+                COPY EMAIL
+              </button>
+              <a href="mailto:akshaytiwari55555@gmail.com" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary px-xl py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change hover:bg-on-surface">
+                <span>GET IN TOUCH</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
 
-            <!-- Left Column: Statement & Direct Channels -->
-            <div class="lg:col-span-7 flex flex-col gap-xl">
-              <div>
-                <h2 class="font-display text-display-lg-mobile md:text-[56px] md:leading-[0.98] text-on-surface uppercase tracking-tight">
-                  LET'S TURN DATA INTO <span class="text-primary">DECISIONS.</span>
-                </h2>
-                <p class="font-body text-body-lg text-on-surface-muted max-w-xl mt-md text-pretty">
-                  Available for full-time Data Analyst, BI Developer, and Analytics roles across India &amp; remote teams. Reach out directly or dispatch a quick brief.
-                </p>
+          <!-- 4 Direct Channel Tiles (4-Column Swiss Grid matching KPI Strip) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+            <!-- 01 Email Tile -->
+            <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-micro text-primary uppercase">01 // DIRECT EMAIL</span>
+                <button type="button" onclick="copyEmail()" class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs hover:border-primary hover:text-primary transition-colors duration-state-change">
+                  COPY
+                </button>
               </div>
+              <a href="mailto:akshaytiwari55555@gmail.com" class="font-title text-body-md font-semibold text-on-surface hover:text-primary transition-colors duration-state-change break-all">
+                akshaytiwari55555@gmail.com
+              </a>
+            </div>
 
-              <!-- 4 Direct Channel Tiles (Symmetric 2x2 Swiss Grid) -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-                <!-- 01 Email Tile -->
-                <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
-                  <div class="flex items-center justify-between gap-sm">
-                    <span class="font-label text-label-micro text-primary uppercase">01 // DIRECT EMAIL</span>
-                    <button type="button" onclick="copyEmail()" class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs hover:border-primary hover:text-primary transition-colors duration-state-change">
-                      COPY
-                    </button>
-                  </div>
-                  <a href="mailto:akshaytiwari55555@gmail.com" class="font-title text-body-md font-semibold text-on-surface hover:text-primary transition-colors duration-state-change break-all">
-                    akshaytiwari55555@gmail.com
-                  </a>
-                </div>
+            <!-- 02 Phone / Call Tile -->
+            <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-micro text-primary uppercase">02 // PHONE / CALL</span>
+                <button type="button" onclick="copyPhone()" class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs hover:border-primary hover:text-primary transition-colors duration-state-change">
+                  COPY
+                </button>
+              </div>
+              <a href="tel:+917836924365" class="font-title text-body-md font-semibold text-on-surface hover:text-primary transition-colors duration-state-change tabular-nums">
+                +91 7836924365
+              </a>
+            </div>
 
-                <!-- 02 Phone / Call Tile -->
-                <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
-                  <div class="flex items-center justify-between gap-sm">
-                    <span class="font-label text-label-micro text-primary uppercase">02 // PHONE / CALL</span>
-                    <button type="button" onclick="copyPhone()" class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs hover:border-primary hover:text-primary transition-colors duration-state-change">
-                      COPY
-                    </button>
-                  </div>
-                  <a href="tel:+917836924365" class="font-title text-body-md font-semibold text-on-surface hover:text-primary transition-colors duration-state-change tabular-nums">
-                    +91 7836924365
-                  </a>
-                </div>
-
-                <!-- 03 Location & Relocation Tile -->
-                <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
-                  <span class="font-label text-label-micro text-primary uppercase">03 // LOCATION</span>
-                  <div>
-                    <p class="font-title text-body-md font-semibold text-on-surface">Ghaziabad, India</p>
-                    <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">OPEN TO RELOCATION &amp; REMOTE</p>
-                  </div>
-                </div>
-
-                <!-- 04 Profiles & Resume Tile -->
-                <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
-                  <span class="font-label text-label-micro text-primary uppercase">04 // PROFILES &amp; RESUME</span>
-                  <div class="flex flex-wrap items-center gap-xs">
-                    <a href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-primary transition-colors duration-state-change">
-                      LINKEDIN ↗
-                    </a>
-                    <a href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-primary transition-colors duration-state-change">
-                      GITHUB ↗
-                    </a>
-                    <a href="./Resume-AkshayTiwari.pdf" download onclick="showToast('READY', 'Resume-AkshayTiwari.pdf')" class="inline-flex items-center justify-center bg-primary text-on-primary px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:bg-on-surface transition-colors duration-state-change">
-                      RESUME PDF ↗
-                    </a>
-                  </div>
-                </div>
+            <!-- 03 Location & Relocation Tile -->
+            <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
+              <span class="font-label text-label-micro text-primary uppercase">03 // LOCATION</span>
+              <div>
+                <p class="font-title text-body-md font-semibold text-on-surface">Ghaziabad, India</p>
+                <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">OPEN TO RELOCATION &amp; REMOTE</p>
               </div>
             </div>
 
-            <!-- Right Column: Quick Dispatch Composer -->
-            <form id="contactForm" onsubmit="sendContactMail(event)" class="lg:col-span-5 border border-outline bg-surface p-xl flex flex-col gap-md">
-              <div class="flex items-center justify-between border-b border-outline pb-md">
-                <span class="font-label text-label-mono text-primary uppercase">DIRECT DISPATCH</span>
-                <span class="font-label text-label-micro text-on-surface-muted uppercase">AVG REPLY &lt; 24H</span>
+            <!-- 04 Profiles & Resume Tile -->
+            <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
+              <span class="font-label text-label-micro text-primary uppercase">04 // PROFILES &amp; RESUME</span>
+              <div class="flex flex-wrap items-center gap-xs">
+                <a href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-primary transition-colors duration-state-change">
+                  LINKEDIN ↗
+                </a>
+                <a href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-primary transition-colors duration-state-change">
+                  GITHUB ↗
+                </a>
+                <a href="./Resume-AkshayTiwari.pdf" download onclick="showToast('READY', 'Resume-AkshayTiwari.pdf')" class="inline-flex items-center justify-center bg-primary text-on-primary px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:bg-on-surface transition-colors duration-state-change">
+                  RESUME PDF ↗
+                </a>
               </div>
-
-              <!-- Topic Selector -->
-              <div>
-                <span class="font-label text-label-micro text-on-surface-muted uppercase block mb-xs">INQUIRY TYPE</span>
-                <div class="flex flex-wrap gap-xs" role="group" aria-label="Inquiry topic">
-                  <button type="button" onclick="selectTopic(this)" data-topic="Full-Time Data Analyst Role" class="topic-pill bg-primary text-on-primary border border-primary px-sm py-xs font-label text-label-micro uppercase tracking-wider transition-colors duration-state-change">FULL-TIME ROLE</button>
-                  <button type="button" onclick="selectTopic(this)" data-topic="Analytics Internship" class="topic-pill bg-surface-container text-on-surface-muted border border-outline px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-on-surface transition-colors duration-state-change">INTERNSHIP</button>
-                  <button type="button" onclick="selectTopic(this)" data-topic="BI / Data Project" class="topic-pill bg-surface-container text-on-surface-muted border border-outline px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-on-surface transition-colors duration-state-change">PROJECT</button>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
-                <label class="flex flex-col gap-xs">
-                  <span class="font-label text-label-micro text-on-surface-muted uppercase">YOUR NAME</span>
-                  <input id="contactName" type="text" required placeholder="e.g. Priya Sharma" class="contact-input px-md py-sm rounded-none font-body text-body-md w-full" />
-                </label>
-                <label class="flex flex-col gap-xs">
-                  <span class="font-label text-label-micro text-on-surface-muted uppercase">COMPANY / ORG</span>
-                  <input id="contactOrg" type="text" placeholder="e.g. Swiggy / Startup" class="contact-input px-md py-sm rounded-none font-body text-body-md w-full" />
-                </label>
-              </div>
-
-              <label class="flex flex-col gap-xs">
-                <span class="font-label text-label-micro text-on-surface-muted uppercase">BRIEF MESSAGE</span>
-                <textarea id="contactMsg" rows="3" required placeholder="Role details, team, or analytics challenge..." class="contact-input px-md py-sm rounded-none font-body text-body-md w-full resize-none"></textarea>
-              </label>
-
-              <div class="flex flex-wrap items-center gap-sm pt-xs">
-                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-xs bg-primary text-on-primary px-lg py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change hover:bg-on-surface">
-                  <span>SEND EMAIL</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-                <button type="button" onclick="copyContactDraft()" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-md py-md rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-primary">
-                  COPY DRAFT
-                </button>
-              </div>
-            </form>
-
+            </div>
           </div>
         </div>
 
@@ -1265,50 +1211,6 @@
         );
       } else {
         showToast('PHONE', phone);
-      }
-    }
-
-    let selectedTopic = 'Full-Time Data Analyst Role';
-    function selectTopic(btn) {
-      selectedTopic = btn.getAttribute('data-topic') || 'Data Analyst Inquiry';
-      document.querySelectorAll('.topic-pill').forEach(p => {
-        p.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
-        p.classList.add('bg-surface-container', 'text-on-surface-muted', 'border-outline');
-      });
-      btn.classList.remove('bg-surface-container', 'text-on-surface-muted', 'border-outline');
-      btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
-    }
-
-    function buildContactPayload() {
-      const name = (document.getElementById('contactName')?.value || '').trim();
-      const org = (document.getElementById('contactOrg')?.value || '').trim();
-      const msg = (document.getElementById('contactMsg')?.value || '').trim();
-      const subject = '[' + selectedTopic + '] ' + (name || 'Portfolio Inquiry') + (org ? ' — ' + org : '');
-      const body =
-        'Hi Akshay,\n\n' +
-        (msg || 'I saw your Data Analyst portfolio and would love to connect.') +
-        '\n\n— ' + (name || 'Recruiter') + (org ? ' (' + org + ')' : '');
-      return { subject, body };
-    }
-
-    function sendContactMail(e) {
-      e.preventDefault();
-      const { subject, body } = buildContactPayload();
-      const href = 'mailto:akshaytiwari55555@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      window.location.href = href;
-      showToast('DISPATCH', 'Opening email client...');
-    }
-
-    function copyContactDraft() {
-      const { subject, body } = buildContactPayload();
-      const text = 'To: akshaytiwari55555@gmail.com\nSubject: ' + subject + '\n\n' + body;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => showToast('COPIED', 'Message draft copied'),
-          () => showToast('READY', 'akshaytiwari55555@gmail.com')
-        );
-      } else {
-        showToast('READY', 'akshaytiwari55555@gmail.com');
       }
     }
 
