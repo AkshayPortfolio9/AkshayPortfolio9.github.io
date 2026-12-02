@@ -1,1292 +1,720 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AKSHAY — Data Analyst</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKSHAY TIWARI — Data Analyst Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <meta name="description" content="Orbita-inspired cosmic editorial Data Analyst portfolio of Akshay Tiwari — Power BI, DAX, SQL, Python, and ML across 5.2M+ railway records, 300K PhonePe transactions, and 40.5K OLA bookings.">
-  <meta property="og:title" content="AKSHAY — Data Analyst">
-  <meta property="og:description" content="Power BI dashboards, SQL pipelines, and predictive delay models across transport and fintech.">
+  <meta name="description" content="Swiss editorial dark-mode Data Analyst portfolio of Akshay Tiwari — Power BI, DAX, SQL, Python, and ML across 5.2M+ railway records, 300K PhonePe transactions, and 40.5K OLA bookings.">
+  <meta property="og:title" content="AKSHAY TIWARI — Data Analyst">
+  <meta property="og:description" content="5.2M+ railway records, 0.843 ROC-AUC delay classifier, 300K PhonePe transactions, 40.5K OLA bookings.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://akshayportfolio9.github.io/">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'background': '#1D1D1D',
+            'surface': '#1D1D1D',
+            'surface-container': '#242424',
+            'surface-container-high': '#2B2B2B',
+            'on-surface': '#F7EFDC',
+            'on-surface-muted': '#ADABAA',
+            'primary': '#FF819E',
+            'on-primary': '#1D1D1D',
+            'outline': '#333333',
+            'outline-bright': '#5F5E5E',
+            'charcoal': '#1D1D1D',
+            'cream': '#F7EFDC',
+            'coral': '#FF819E',
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '0px',
+            'DEFAULT': '0px',
+            'md': '0px',
+            'lg': '0px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            '3xl': '64px',
+            'section': '96px',
+          },
+          fontFamily: {
+            'display': ['"Anton"', 'sans-serif'],
+            'headline': ['"Anton"', 'sans-serif'],
+            'title': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Space Grotesk"', 'sans-serif'],
+            'label': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg-mobile': ['38px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '1.6px', fontWeight: '500' }],
+            'label-micro': ['11px', { lineHeight: '14px', letterSpacing: '1.8px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'link-shift': '180ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'link-shift': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    :root {
-      --dark: #1D1D1D;
-      --cream: #F7EFDC;
-      --popover: #FFFCF4;
-      --black: #000000;
-      --charcoal: #2B2B2B;
-      --pink: #FF819E;
-      --white: #FFFFFF;
-      --muted-cream: rgba(247, 239, 220, 0.48);
-      --hair-dark: rgba(255, 255, 255, 0.16);
-      --hair-light: rgba(29, 29, 29, 0.18);
-      --font-display: 'Anton', Impact, sans-serif;
-      --font-body: 'Inter Tight', system-ui, sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--dark); scroll-behavior: smooth; overflow-x: clip; }
-    body {
-      background: var(--dark);
-      color: var(--white);
-      font-family: var(--font-body);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-
-    /* Fixed Global Starfield Overlay */
-    .stars-wrapper {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
       overflow: hidden;
-    }
-    .stars-layer {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: transparent;
-      box-shadow:
-        12vw 14vh rgba(247,239,220,.45), 28vw 8vh rgba(162,162,162,.6), 44vw 22vh rgba(247,239,220,.35),
-        67vw 11vh rgba(162,162,162,.7), 85vw 19vh rgba(247,239,220,.5), 92vw 35vh rgba(162,162,162,.4),
-        7vw 48vh rgba(247,239,220,.35), 21vw 62vh rgba(162,162,162,.65), 39vw 74vh rgba(247,239,220,.45),
-        58vw 56vh rgba(162,162,162,.5), 76vw 68vh rgba(247,239,220,.4), 91vw 82vh rgba(162,162,162,.6),
-        15vw 88vh rgba(247,239,220,.5), 48vw 91vh rgba(162,162,162,.45), 73vw 94vh rgba(247,239,220,.35),
-        33vw 37vh rgba(255,129,158,.5), 81vw 44vh rgba(255,129,158,.4);
-      animation: star-drift 28s linear infinite alternate;
-    }
-    @keyframes star-drift {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-18px, -24px, 0); }
-    }
-
-    /* Sharp 0px Orbita Buttons */
-    .btn-pink {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 48px;
-      padding: 0 36px;
-      min-width: 220px;
-      border-radius: 0;
-      background: var(--pink);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-    .btn-pink:hover { background: #ff6b8d; transform: translateY(-1px); }
-    .btn-white {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 48px;
-      padding: 0 36px;
-      min-width: 220px;
-      border-radius: 0;
-      background: var(--white);
-      color: var(--dark);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-    .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
-    .btn-pink:focus-visible, .btn-white:focus-visible, button:focus-visible, a:focus-visible {
-      outline: 2px solid var(--pink);
-      outline-offset: 3px;
-    }
-
-    /* Viewfinder Corner Brackets ┌ ┐ └ ┘ */
-    .reticle-box {
-      position: relative;
-      padding: 24px;
-    }
-    .reticle-box::before,
-    .reticle-box::after,
-    .reticle-inner::before,
-    .reticle-inner::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      pointer-events: none;
-    }
-    .reticle-box::before { top: 0; left: 0; border-top: 1px solid rgba(247, 239, 220, 0.55); border-left: 1px solid rgba(247, 239, 220, 0.55); }
-    .reticle-box::after { top: 0; right: 0; border-top: 1px solid rgba(247, 239, 220, 0.55); border-right: 1px solid rgba(247, 239, 220, 0.55); }
-    .reticle-inner::before { bottom: 0; left: 0; border-bottom: 1px solid rgba(247, 239, 220, 0.55); border-left: 1px solid rgba(247, 239, 220, 0.55); }
-    .reticle-inner::after { bottom: 0; right: 0; border-bottom: 1px solid rgba(247, 239, 220, 0.55); border-right: 1px solid rgba(247, 239, 220, 0.55); }
-
-    /* Pink Target Reticle Node [ • ] */
-    .pin-dot {
-      display: inline-grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      position: relative;
-      flex: 0 0 auto;
-    }
-    .pin-dot::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
-    .pin-dot::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(255, 129, 158, 0.7);
-      clip-path: polygon(0 0, 30% 0, 30% 100%, 0 100%, 0 0, 100% 0, 100% 30%, 0 30%, 0 70%, 100% 70%, 100% 100%, 70% 100%, 70% 0, 100% 0);
-    }
-
-    /* Dropdown Cream Nav Card (#FFFCF4) */
-    .nav-popover {
-      position: fixed;
-      top: 72px;
-      right: 28px;
-      width: 196px;
-      background: var(--popover);
-      color: var(--dark);
-      z-index: 120;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translateY(-10px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-    .nav-popover.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .nav-popover ul {
-      list-style: none;
-      padding: 18px 20px 14px;
-      display: grid;
-      gap: 12px;
-    }
-    .nav-popover a {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--dark);
-      display: block;
-      transition: color 0.15s;
-    }
-    .nav-popover a:hover { color: var(--pink); }
-    .nav-popover-foot {
-      background: var(--cream);
-      padding: 10px 20px;
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      color: rgba(29, 29, 29, 0.65);
-      text-transform: lowercase;
-    }
-
-    /* 1. HERO SECTION — Day/Night Crossfade + Rotating Halftone Planet */
-    .hero {
-      position: relative;
-      height: 100vh;
-      height: 100svh;
-      min-height: 760px;
-      overflow: hidden;
-      background: var(--dark);
-      color: var(--white);
-      z-index: 6;
-    }
-    .hero-day-bg {
-      position: absolute;
-      inset: 0;
-      background: var(--cream);
-      pointer-events: none;
-      animation: day-night 10s linear infinite;
-    }
-    @keyframes day-night {
-      0%, 44% { opacity: 1; }
-      50%, 94% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    .hero.is-night .hero-day-bg { animation: none; opacity: 0; }
-    .hero.is-day .hero-day-bg { animation: none; opacity: 1; }
-
-    /* Top 3-Zone Editorial Bar */
-    .hero-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 24px 36px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      z-index: 30;
-      mix-blend-mode: difference;
-      color: var(--white);
-    }
-    .bar-left { font-size: 11px; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; }
-    .bar-logo { display: grid; place-items: center; }
-    .bar-logo svg { width: 40px; height: 24px; }
-    .bar-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 24px;
-      text-align: right;
-      font-size: 11px;
-      line-height: 1.3;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .burger {
-      width: 28px;
-      height: 20px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-    }
-    .burger span {
-      display: block;
-      width: 28px;
-      height: 1.5px;
-      background: currentColor;
-      transition: transform 0.25s ease;
-    }
-    .burger[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(38deg); }
-    .burger[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-38deg); }
-
-    /* Monumental Wordmark behind planet */
-    .hero-wordmark {
-      position: absolute;
-      left: 50%;
-      top: 15%;
-      transform: translateX(-50%);
-      font-family: var(--font-display);
-      font-size: clamp(120px, 24vw, 350px);
-      line-height: 0.85;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
       white-space: nowrap;
-      user-select: none;
-      pointer-events: none;
-      z-index: 8;
-      mix-blend-mode: difference;
-      color: var(--white);
+      vertical-align: middle;
     }
-
-    /* Concentric Orbital Rings */
-    .orbit-rings {
-      position: absolute;
-      left: 50%;
-      bottom: -360px;
-      width: 1160px;
-      height: 1160px;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 9;
+    .hero-monument {
+      font-size: clamp(84px, 19.5vw, 250px);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
     }
-    .orbit-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px solid rgba(140, 140, 140, 0.28);
+    @keyframes planet-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
     }
-    .orbit-ring--2 { inset: 85px; border-style: dashed; animation: spin-ccw 80s linear infinite; }
-    .orbit-ring--3 { inset: 170px; }
-    .orbit-ring--4 { inset: 250px; border-color: rgba(255, 129, 158, 0.35); }
-
-    /* Rotating Monochrome Halftone Planet */
-    .planet {
-      position: absolute;
-      left: 50%;
-      bottom: -410px;
-      width: 780px;
-      height: 780px;
-      margin-left: -390px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.16) 0%, rgba(43, 43, 43, 0.92) 48%, #000000 84%),
-        repeating-radial-gradient(circle at 50% 50%, rgba(247, 239, 220, 0.08) 0 1px, transparent 1px 6px);
-      border: 1px solid rgba(247, 239, 220, 0.22);
-      z-index: 12;
-      animation: spin-ccw 55s linear infinite;
-      pointer-events: none;
+    .planet-svg {
+      animation: planet-float 7s ease-in-out infinite;
     }
-    .planet::after {
-      content: "";
-      position: absolute;
-      inset: 14%;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 26% 32%, rgba(247, 239, 220, 0.18) 0 9%, transparent 10%),
-        radial-gradient(circle at 72% 42%, rgba(0, 0, 0, 0.65) 0 13%, transparent 14%),
-        radial-gradient(circle at 46% 68%, rgba(247, 239, 220, 0.12) 0 7%, transparent 8%);
+    @keyframes fade-up {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
-    @keyframes spin-ccw {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(-360deg); }
-    }
-
-    /* Hero Orbital Callouts */
-    .hero-callout {
-      position: absolute;
-      z-index: 18;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      mix-blend-mode: difference;
-      color: var(--white);
-      animation: orbit-float 9s ease-in-out infinite alternate;
-    }
-    .hero-callout--l { left: 7%; top: 58%; }
-    .hero-callout--r { right: 7%; top: 54%; animation-delay: -4s; }
-    @keyframes orbit-float {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(14px, -18px, 0); }
-    }
-
-    /* Foreground Center Stack over Planet */
-    .hero-center {
-      position: absolute;
-      left: 50%;
-      bottom: 64px;
-      transform: translateX(-50%);
-      z-index: 20;
-      width: min(440px, calc(100% - 36px));
-      text-align: center;
-      color: var(--white);
-    }
-    .hero-phase {
-      position: relative;
-      height: 66px;
-      margin-bottom: 20px;
-    }
-    .phase-copy {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .phase-copy--day { animation: day-night 10s linear infinite; }
-    .phase-copy--night { animation: night-day 10s linear infinite; }
-    @keyframes night-day {
-      0%, 44% { opacity: 0; }
-      50%, 94% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    .phase-kicker { font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-    .phase-sub { font-size: 14px; color: rgba(247, 239, 220, 0.78); }
-    .hero-cta-full { width: 100%; }
-
-    /* Shared Section Wrapper */
-    .sec {
-      position: relative;
-      z-index: 6;
-      padding: 120px 36px;
-      background: var(--dark);
-    }
-    .wrap { max-width: 1360px; margin: 0 auto; }
-    .display-h2 {
-      font-family: var(--font-display);
-      font-size: clamp(54px, 8.2vw, 120px);
-      line-height: 0.9;
-      text-transform: uppercase;
-      color: var(--cream);
-      letter-spacing: 0.01em;
-    }
-    .display-h2 .pink { color: var(--pink); }
-    .display-h2 .dim { color: var(--muted-cream); }
-
-    /* Scroll Reveal */
+    .hero-enter { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-enter-2 { animation: fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+    .hero-enter-3 { animation: fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.in { opacity: 1; transform: none; }
-
-    /* 2. PROJECTS POSTER GRID (Orbita Events Grid) */
-    .poster-grid {
-      margin-top: 56px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-    }
-    .poster-card {
-      background: #161616;
-      border: 1px solid var(--hair-dark);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 360px;
-      transition: border-color 0.2s ease, transform 0.25s ease;
-    }
-    .poster-card:hover { border-color: var(--pink); transform: translateY(-4px); }
-    .poster-stat {
-      font-family: var(--font-display);
-      font-size: 56px;
-      line-height: 0.9;
-      color: var(--pink);
-      margin-bottom: 14px;
-    }
-    .poster-meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-cream); margin-bottom: 12px; }
-    .poster-title { font-size: 20px; font-weight: 600; text-transform: uppercase; line-height: 1.15; color: var(--cream); margin-bottom: 10px; }
-    .poster-desc { font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
-    .poster-foot {
-      margin-top: 24px;
-      padding-top: 14px;
-      border-top: 1px solid var(--hair-dark);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cream);
-    }
-
-    /* 3. MANIFESTO / CREATIVE CLUSTER */
-    .manifesto {
-      padding: 120px 36px 96px;
-      border-top: 1px solid var(--hair-dark);
-    }
-    .manifesto-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 56px;
-    }
-    .m-line {
-      font-family: var(--font-display);
-      font-size: clamp(50px, 7.8vw, 112px);
-      line-height: 0.92;
-      text-transform: uppercase;
-      color: var(--cream);
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .m-line:nth-child(2) { padding-left: 8%; }
-    .m-line:nth-child(3) { padding-left: 16%; }
-    .m-line:nth-child(4) { padding-left: 4%; }
-    .m-tag {
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--pink);
-      border: 1px solid rgba(255, 129, 158, 0.45);
-      padding: 4px 10px;
-      animation: rock 4.8s ease-in-out infinite;
-    }
-    @keyframes rock {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(4deg); }
-      75% { transform: rotate(-4deg); }
-    }
-    .manifesto-cols {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 48px;
-      max-width: 960px;
-      font-size: 16px;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    /* 35mm Film-Strip / Morse-Code Divider */
-    .morse-band {
-      background: var(--cream);
-      color: var(--dark);
-      padding: 14px 0;
-      overflow: hidden;
-      border-top: 2px dashed var(--dark);
-      border-bottom: 2px dashed var(--dark);
-    }
-    .morse-track {
-      display: flex;
-      width: max-content;
-      gap: 40px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      animation: ticker 22s linear infinite;
-    }
-    @keyframes ticker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* 4. INTERACTIVE ARCHITECTURAL BLUEPRINT (Orbita Seating Plan) */
-    .blueprint-grid {
-      margin-top: 56px;
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 36px;
-      align-items: center;
-    }
-    .blueprint-svg-wrap {
-      border: 1px solid var(--hair-dark);
-      background: #141414;
-      padding: 28px;
-    }
-    .bp-tabs {
-      display: grid;
-      gap: 12px;
-    }
-    .bp-tab {
-      text-align: left;
-      padding: 18px 20px;
-      border: 1px solid var(--hair-dark);
-      background: #161616;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      transition: border-color 0.2s, background-color 0.2s;
-    }
-    .bp-tab:hover, .bp-tab[aria-selected="true"] {
-      border-color: var(--pink);
-      background: #222222;
-    }
-    .bp-tab strong { display: block; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cream); }
-    .bp-tab span { display: block; font-size: 13px; color: rgba(255, 255, 255, 0.65); margin-top: 4px; }
-    .bp-detail {
-      margin-top: 16px;
-      padding: 20px;
-      border-left: 2px solid var(--pink);
-      background: #141414;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--cream);
-    }
-
-    /* 5. CORNER-BRACKETED METRIC MARQUEE (Orbita Menu Marquee) */
-    .bracket-marquee-wrap {
-      margin: 56px -36px 48px;
-      overflow: hidden;
-    }
-    .bracket-marquee {
-      display: flex;
-      width: max-content;
-      gap: 24px;
-      animation: ticker 32s linear infinite;
-    }
-    .bracket-marquee:hover { animation-play-state: paused; }
-    .b-card {
-      width: 290px;
-      height: 220px;
-      background: #151515;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-    .b-cap { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-cream); }
-    .b-val { font-family: var(--font-display); font-size: 62px; line-height: 0.9; color: var(--cream); }
-    .b-sub { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
-    .dual-ctas { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-
-    /* 6. FANNED CAPABILITY DECK (Orbita Orbitality) */
-    .deck-head {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 40px;
-      align-items: end;
-      margin-bottom: 64px;
-    }
-    .deck-head p { font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, 0.75); max-width: 48ch; margin-bottom: 24px; }
-    .deck-fan {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
-      padding: 20px 0 36px;
-    }
-    .fan-card {
-      border-radius: 10px;
-      padding: 26px 22px;
-      min-height: 260px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--hair-dark);
-      transition: transform 0.3s ease;
-    }
-    .fan-card:nth-child(1) { background: #000000; transform: rotate(-3deg) translateY(10px); }
-    .fan-card:nth-child(2) { background: #2B2B2B; transform: rotate(-1.5deg); }
-    .fan-card:nth-child(3) { background: var(--cream); color: var(--dark); transform: rotate(0deg) translateY(-10px); }
-    .fan-card:nth-child(4) { background: #2B2B2B; transform: rotate(1.5deg); }
-    .fan-card:nth-child(5) { background: var(--pink); color: var(--dark); transform: rotate(3deg) translateY(10px); }
-    .fan-card:hover { transform: rotate(0deg) translateY(-14px); z-index: 4; }
-    .fan-idx { font-family: var(--font-display); font-size: 38px; line-height: 1; opacity: 0.7; }
-    .fan-title { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 8px; }
-    .fan-list { font-size: 13.5px; line-height: 1.5; opacity: 0.85; }
-
-    /* 7. FULL-BLEED CREAM ORBITAL DISC & EXPERIENCE SPLIT + TILTED FILM-STRIP */
-    .cream-sec {
-      position: relative;
-      z-index: 6;
-      background: var(--cream);
-      color: var(--dark);
-      padding: 112px 36px 140px;
-      overflow: hidden;
-    }
-    .disc-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 96px;
-    }
-    .disc-wrap {
-      position: relative;
-      width: min(440px, 82vw);
-      height: min(440px, 82vw);
-      display: grid;
-      place-items: center;
-      margin: 24px 0;
-    }
-    .disc-outer {
-      position: absolute;
-      inset: -26px;
-      border-radius: 50%;
-      border: 1px dashed rgba(29, 29, 29, 0.45);
-      animation: spin-ccw 45s linear infinite;
-    }
-    .disc-black {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background:
-        repeating-radial-gradient(circle at 50% 50%, #0d0d0d 0 3px, #1c1c1c 3px 6px);
-      animation: spin-ccw 24s linear infinite;
-    }
-    .disc-aperture {
-      position: relative;
-      z-index: 3;
-      width: 54%;
-      height: 54%;
-      border-radius: 50%;
-      background: var(--cream);
-      color: var(--dark);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      border: 2px solid var(--pink);
-    }
-    .aperture-num { font-family: var(--font-display); font-size: clamp(36px, 5vw, 56px); line-height: 0.95; color: var(--dark); }
-    .aperture-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pink); margin-top: 6px; }
-
-    .exp-split {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 48px;
-      align-items: start;
-    }
-    .exp-heading {
-      font-family: var(--font-display);
-      font-size: clamp(44px, 5.2vw, 72px);
-      line-height: 0.92;
-      text-transform: uppercase;
-      color: var(--dark);
-      margin-bottom: 20px;
-    }
-    .exp-intro { font-size: 16px; line-height: 1.55; color: rgba(29, 29, 29, 0.78); margin-bottom: 28px; }
-    .exp-rows { list-style: none; border-top: 1px solid var(--hair-light); }
-    .exp-rows li {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--hair-light);
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 20px;
-    }
-    .exp-rows strong { display: block; font-size: 16px; font-weight: 700; text-transform: uppercase; }
-    .exp-rows small { display: block; font-size: 12px; color: rgba(29, 29, 29, 0.6); margin-top: 3px; }
-    .exp-rows p { font-size: 14px; line-height: 1.5; color: rgba(29, 29, 29, 0.82); }
-
-    /* Tilted -5deg 35mm Film-Strip Seam */
-    .film-seam {
-      position: relative;
-      z-index: 8;
-      margin: -38px -40px 0;
-      padding: 16px 0;
-      background: #000000;
-      color: var(--cream);
-      border-top: 3px dashed rgba(247, 239, 220, 0.45);
-      border-bottom: 3px dashed rgba(247, 239, 220, 0.45);
-      transform: rotate(-3.2deg);
-      overflow: hidden;
-    }
-    .film-track {
-      display: flex;
-      width: max-content;
-      gap: 32px;
-      font-family: var(--font-display);
-      font-size: 24px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      animation: ticker 20s linear infinite;
-    }
-    .film-track span b { color: var(--pink); font-weight: 400; margin-right: 12px; }
-
-    /* 8. CONTACT & LUNAR HORIZON FOOTER */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-      gap: 48px;
-      align-items: center;
-    }
-    .contact-info { font-size: 15px; line-height: 1.7; color: rgba(255, 255, 255, 0.78); margin: 24px 0 32px; }
-    .contact-info a { color: var(--cream); border-bottom: 1px solid var(--pink); }
-    .radar-frame {
-      min-height: 300px;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(255, 129, 158, 0.16) 0 12%, transparent 13%),
-        repeating-radial-gradient(circle at 50% 50%, rgba(247, 239, 220, 0.12) 0 1px, transparent 1px 42px),
-        #141414;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .radar-top { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-cream); }
-    .radar-center { text-align: center; padding: 36px 0; }
-    .radar-city { font-family: var(--font-display); font-size: 46px; color: var(--cream); line-height: 1; }
-    .radar-coords { font-size: 12px; letter-spacing: 0.12em; color: var(--pink); margin-top: 8px; }
-
-    .lunar-footer {
-      position: relative;
-      z-index: 6;
-      background: var(--dark);
-      border-top: 1px solid var(--hair-dark);
-      padding: 64px 36px 0;
-      overflow: hidden;
-    }
-    .footer-top {
-      max-width: 1360px;
-      margin: 0 auto 56px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 32px;
-    }
-    .footer-nav { list-style: none; display: grid; gap: 10px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .footer-nav a:hover { color: var(--pink); }
-    .social-pills { display: flex; gap: 12px; margin-bottom: 16px; }
-    .s-pill {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--cream);
-      color: var(--dark);
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      transition: background-color 0.2s, transform 0.2s;
-    }
-    .s-pill:hover { background: var(--pink); color: var(--white); transform: translateY(-2px); }
-    .footer-meta { font-size: 12px; color: var(--muted-cream); }
-
-    .lunar-stage {
-      position: relative;
-      height: clamp(180px, 24vw, 310px);
-      overflow: hidden;
-    }
-    .lunar-wordmark {
-      position: absolute;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      font-family: var(--font-display);
-      font-size: clamp(120px, 24vw, 340px);
-      line-height: 0.82;
-      color: var(--cream);
-      text-transform: uppercase;
-      white-space: nowrap;
-      user-select: none;
-      will-change: transform;
-    }
-    .lunar-horizon {
-      position: absolute;
-      left: 50%;
-      bottom: -360px;
-      width: 1300px;
-      height: 460px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 0%, #3a3a3a 0%, #151515 48%, #000000 100%);
-      border-top: 1px solid rgba(247, 239, 220, 0.25);
-    }
-
-    @media (max-width: 1024px) {
-      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .blueprint-grid, .deck-head, .exp-split, .contact-grid { grid-template-columns: minmax(0, 1fr); }
-      .deck-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fan-card { transform: none !important; min-height: 200px; }
-    }
-    @media (max-width: 720px) {
-      .hero-bar { padding: 18px 20px; }
-      .bar-left, .bar-loc { display: none; }
-      .hero-callout { display: none; }
-      .sec, .manifesto, .cream-sec, .lunar-footer { padding-left: 20px; padding-right: 20px; }
-      .poster-grid, .manifesto-cols, .deck-fan, .exp-rows li { grid-template-columns: minmax(0, 1fr); }
-      .m-line:nth-child(n) { padding-left: 0; }
-    }
   </style>
 </head>
-<body>
-  <div class="stars-wrapper" aria-hidden="true"><div class="stars-layer"></div></div>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
-  <!-- Floating Cream Dropdown Nav Card -->
-  <nav class="nav-popover" id="nav-popover" aria-label="Site navigation" aria-hidden="true">
-    <ul>
-      <li><a href="#projects">featured projects</a></li>
-      <li><a href="#about">about the analyst</a></li>
-      <li><a href="#blueprint">data pipeline</a></li>
-      <li><a href="#stack">core stack</a></li>
-      <li><a href="#experience">experience</a></li>
-      <li><a href="#contact">contacts</a></li>
-    </ul>
-    <div class="nav-popover-foot">move with the data</div>
-  </nav>
+  <!-- Subtle Matte Grain Texture Overlay -->
+  <svg class="pointer-events-none fixed inset-0 w-full h-full opacity-[0.045] z-50" aria-hidden="true">
+    <filter id="cosmic-matte-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#cosmic-matte-grain)"></rect>
+  </svg>
 
-  <!-- 1. HERO (Day/Night Crossfade + Rotating Halftone Planet) -->
-  <section class="hero" id="top">
-    <div class="hero-day-bg" aria-hidden="true"></div>
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface relative">
 
-    <header class="hero-bar">
-      <div class="bar-left">Data Analyst<br>Power BI · SQL · ML</div>
-      <a class="bar-logo" href="#top" aria-label="Akshay Tiwari home">
-        <svg viewBox="0 0 64 36" fill="none" aria-hidden="true">
-          <circle cx="32" cy="18" r="9" stroke="currentColor" stroke-width="2"/>
-          <ellipse cx="32" cy="18" rx="28" ry="8" transform="rotate(-14 32 18)" stroke="currentColor" stroke-width="1.6"/>
-        </svg>
-      </a>
-      <div class="bar-right">
-        <span class="bar-loc">Ghaziabad, India<br>Open to Roles</span>
-        <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-popover">
-          <span></span><span></span>
-        </button>
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="w-full border-b border-outline bg-surface sticky top-0 z-40">
+      <div class="max-w-[1360px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="font-label text-label-mono text-on-surface uppercase tracking-widest hover:text-primary transition-colors duration-state-change">
+          AKSHAY TIWARI — DATA ANALYST
+        </a>
+
+        <div class="flex items-center gap-xl">
+          <span class="hidden lg:inline-block font-label text-label-micro text-on-surface-muted uppercase tracking-widest">
+            POWER BI <span class="text-primary">•</span> SQL <span class="text-primary">•</span> PYTHON <span class="text-primary">•</span> ML
+          </span>
+          <nav aria-label="Primary Navigation" class="flex items-center gap-lg">
+            <a href="#work" class="font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">WORK</a>
+            <a href="#experience" class="font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">EXPERIENCE</a>
+            <a href="#skills" class="font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">SKILLS</a>
+            <a href="#contact" class="font-label text-label-micro text-on-surface-muted uppercase hover:text-primary transition-colors duration-state-change">CONTACT</a>
+          </nav>
+        </div>
       </div>
     </header>
 
-    <h1 class="hero-wordmark">AKSHAY</h1>
+    <main id="top" class="flex-1">
 
-    <div class="orbit-rings" aria-hidden="true">
-      <div class="orbit-ring"></div>
-      <div class="orbit-ring orbit-ring--2"></div>
-      <div class="orbit-ring orbit-ring--3"></div>
-      <div class="orbit-ring orbit-ring--4"></div>
-    </div>
+      <!-- 2. HERO SECTION (Exact Swiss Editorial Dark + Ringed Planet + Viewfinder Brackets) -->
+      <section class="max-w-[1360px] mx-auto px-6 md:px-10 pt-8 pb-10">
+        <div class="relative py-12 md:py-16 px-6 md:px-12 flex flex-col items-center justify-center">
+          <!-- Four Viewfinder Corner Brackets -->
+          <span class="absolute top-0 left-0 w-7 h-7 border-t border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute top-0 right-0 w-7 h-7 border-t border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute bottom-0 left-0 w-7 h-7 border-b border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute bottom-0 right-0 w-7 h-7 border-b border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
 
-    <div class="planet" aria-hidden="true"></div>
+          <!-- Monumental Headline + Overlapping Monochrome Planet -->
+          <div class="relative w-full flex items-center justify-center select-none my-4 md:my-6 hero-enter">
+            <h1 class="font-display hero-monument text-on-surface uppercase text-center">AKSHAY</h1>
 
-    <div class="hero-callout hero-callout--l">
-      <span class="pin-dot" aria-hidden="true"></span>
-      <span>5.2M+ Railway Records</span>
-    </div>
-    <div class="hero-callout hero-callout--r">
-      <span>0.843 ROC-AUC Model</span>
-      <span class="pin-dot" aria-hidden="true"></span>
-    </div>
+            <!-- Minimal Monochrome Textured Planet with Fine Orbital Rings -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+              <svg viewBox="0 0 340 250" class="planet-svg w-52 sm:w-72 md:w-80 lg:w-96 h-auto overflow-visible">
+                <defs>
+                  <radialGradient id="planetShade" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#D4D2CE"></stop>
+                    <stop offset="45%" stop-color="#7D7B78"></stop>
+                    <stop offset="82%" stop-color="#2D2C2B"></stop>
+                    <stop offset="100%" stop-color="#191919"></stop>
+                  </radialGradient>
+                  <filter id="planetTexture" x="-10%" y="-10%" width="120%" height="120%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" result="noise"></feTurbulence>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.22 0" in="noise" result="coloredNoise"></feColorMatrix>
+                    <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="clippedNoise"></feComposite>
+                    <feBlend mode="overlay" in="clippedNoise" in2="SourceGraphic"></feBlend>
+                  </filter>
+                  <clipPath id="frontRingClip">
+                    <rect x="0" y="125" width="340" height="125"></rect>
+                  </clipPath>
+                  <clipPath id="backRingClip">
+                    <rect x="0" y="0" width="340" height="125"></rect>
+                  </clipPath>
+                </defs>
 
-    <div class="hero-center">
-      <div class="hero-phase">
-        <div class="phase-copy phase-copy--day">
-          <span class="phase-kicker">During the day I build</span>
-          <span class="phase-sub">Power BI &amp; SQL dashboards for executive clarity</span>
+                <!-- Back half of orbital rings -->
+                <g transform="rotate(-24 170 125)" clip-path="url(#backRingClip)">
+                  <ellipse cx="170" cy="125" rx="142" ry="32" fill="none" stroke="#ADABAA" stroke-width="0.9" stroke-opacity="0.55"></ellipse>
+                  <ellipse cx="170" cy="125" rx="126" ry="26" fill="none" stroke="#ADABAA" stroke-width="0.6" stroke-opacity="0.35"></ellipse>
+                  <ellipse cx="170" cy="125" rx="154" ry="36" fill="none" stroke="#F7EFDC" stroke-width="0.5" stroke-opacity="0.28"></ellipse>
+                </g>
+
+                <!-- Monochrome Textured Planet Sphere -->
+                <circle cx="170" cy="125" r="68" fill="url(#planetShade)" filter="url(#planetTexture)"></circle>
+                <circle cx="170" cy="125" r="68" fill="none" stroke="#5F5E5E" stroke-width="0.6" stroke-opacity="0.5"></circle>
+
+                <!-- Front half of orbital rings -->
+                <g transform="rotate(-24 170 125)" clip-path="url(#frontRingClip)">
+                  <ellipse cx="170" cy="125" rx="142" ry="32" fill="none" stroke="#F7EFDC" stroke-width="1" stroke-opacity="0.7"></ellipse>
+                  <ellipse cx="170" cy="125" rx="126" ry="26" fill="none" stroke="#ADABAA" stroke-width="0.7" stroke-opacity="0.45"></ellipse>
+                  <ellipse cx="170" cy="125" rx="154" ry="36" fill="none" stroke="#F7EFDC" stroke-width="0.5" stroke-opacity="0.32"></ellipse>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Centered Primary CTA with Viewfinder Brackets -->
+          <div class="relative p-2.5 mt-6 md:mt-8 hero-enter-2">
+            <span class="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
+
+            <a href="./Resume-AkshayTiwari.pdf" download onclick="openResumeToast()" class="relative inline-flex items-center justify-center bg-primary text-on-primary px-xl py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-on-surface active:opacity-90">
+              DOWNLOAD RESUME
+            </a>
+          </div>
         </div>
-        <div class="phase-copy phase-copy--night">
-          <span class="phase-kicker">At scale I predict</span>
-          <span class="phase-sub">5.2M+ railway records · 300K fintech txns · 40.5K rides</span>
+      </section>
+
+      <!-- 3. IMPACT KPI STRIP (4-COLUMN GRID) -->
+      <section aria-label="Impact Metrics" class="max-w-[1360px] mx-auto px-6 md:px-10 pb-2xl hero-enter-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+
+          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
+            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+            <header class="mb-md">
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">5.2M<span class="text-primary">+</span></h2>
+            </header>
+            <div class="pt-md border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-muted">Railway Records · Data Optimization</p>
+            </div>
+          </article>
+
+          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
+            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+            <header class="mb-md">
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">0.<span class="text-primary">843</span></h2>
+            </header>
+            <div class="pt-md border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-muted">ROC-AUC · Random Forest Classifier</p>
+            </div>
+          </article>
+
+          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
+            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+            <header class="mb-md">
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">300K<span class="text-primary">+</span></h2>
+            </header>
+            <div class="pt-md border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-muted">PhonePe · Transaction Analysis</p>
+            </div>
+          </article>
+
+          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
+            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+            <header class="mb-md">
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">40.<span class="text-primary">5K</span></h2>
+            </header>
+            <div class="pt-md border-t border-outline">
+              <p class="font-body text-body-md text-on-surface-muted">OLA · Rideshare Trends</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. FEATURED CASE STUDIES SECTION ("SELECTED WORK") -->
+      <section id="work" class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl border-t border-outline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-2xl reveal">
+          <div>
+            <span class="font-label text-label-mono text-primary uppercase block mb-sm">01 / PORTFOLIO ARCHIVE</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">SELECTED WORK</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
+            End-to-end analytics dashboards, predictive models, and operational data products built across transport, fintech, and BFSI domains.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch">
+
+          <!-- Case Study 01 (Featured Full-Width Asymmetric Row) -->
+          <article class="lg:col-span-2 border border-outline bg-surface p-xl rounded-none grid grid-cols-1 lg:grid-cols-12 gap-xl transition-colors duration-state-change ease-state-change hover:bg-surface-container reveal">
+            <div class="lg:col-span-7 flex flex-col justify-between gap-lg">
+              <header class="flex flex-wrap items-start justify-between gap-md">
+                <div>
+                  <span class="font-label text-label-mono text-primary uppercase block mb-sm">01 // PREDICTIVE ML · 2026</span>
+                  <h3 class="font-title text-headline-md text-on-surface">Indian Railway Delay Pattern Analysis &amp; Punctuality Prediction</h3>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums">5.2M+ RECORDS</span>
+                  <span class="font-label text-label-micro text-primary uppercase border border-primary px-sm py-xs tabular-nums">0.843 ROC-AUC</span>
+                </div>
+              </header>
+
+              <p class="font-body text-body-lg text-on-surface-muted text-pretty">
+                Analysed 5.2M+ real train records across 90 trains and 480 stations to identify India's worst delay hotspots — finding national on-time performance at 50.4% against an 85% global benchmark (est. ₹2,000 crore annual cost). Built a Random Forest classifier (0.843 ROC-AUC, 81% accuracy) for 24h delay alerts plus a 16.3-minute MAE duration regressor.
+              </p>
+
+              <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-outline">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">PYTHON</span>
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">POWER BI</span>
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SCIKIT-LEARN</span>
+                </div>
+                <button type="button" onclick="openCaseModal('01')" class="group inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase hover:text-on-surface transition-colors duration-state-change">
+                  <span>VIEW CASE STUDY</span>
+                  <span class="transition-transform duration-link-shift ease-link-shift group-hover:translate-x-1" aria-hidden="true">→</span>
+                </button>
+              </footer>
+            </div>
+
+            <!-- Minimal Data-Viz Preview: ROC Curve -->
+            <div class="lg:col-span-5 border border-outline bg-surface-container p-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">ROC CURVE · RANDOM FOREST</span>
+                <span class="font-label text-label-micro text-primary uppercase tabular-nums">AUC 0.843</span>
+              </div>
+              <svg viewBox="0 0 360 150" class="w-full h-36" role="img" aria-label="ROC Curve visualization showing 0.843 AUC">
+                <line x1="24" y1="130" x2="344" y2="130" stroke="#333333" stroke-width="1"></line>
+                <line x1="24" y1="20" x2="24" y2="130" stroke="#333333" stroke-width="1"></line>
+                <line x1="24" y1="75" x2="344" y2="75" stroke="#333333" stroke-width="0.5" stroke-dasharray="3 3"></line>
+                <line x1="184" y1="20" x2="184" y2="130" stroke="#333333" stroke-width="0.5" stroke-dasharray="3 3"></line>
+                <line x1="24" y1="130" x2="344" y2="20" stroke="#5F5E5E" stroke-width="1" stroke-dasharray="4 4"></line>
+                <path d="M 24 130 Q 45 48, 120 34 T 344 20" fill="none" stroke="#FF819E" stroke-width="2"></path>
+                <circle cx="96" cy="40" r="3.5" fill="#F7EFDC"></circle>
+                <text x="106" y="44" fill="#F7EFDC" font-family="JetBrains Mono, monospace" font-size="9">81% ACC · 24H LEAD</text>
+              </svg>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">INDIA OTP: 50.4%</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">MAE: 16.3 MIN</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 02 -->
+          <article class="border border-outline bg-surface p-xl rounded-none flex flex-col justify-between gap-lg h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container reveal">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-md">
+                <div>
+                  <span class="font-label text-label-mono text-primary uppercase block mb-sm">02 // FINTECH BI · 2026</span>
+                  <h3 class="font-title text-headline-md text-on-surface">PhonePe Financial Analytics Report</h3>
+                </div>
+                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums shrink-0">300K TXNS</span>
+              </header>
+
+              <div class="border border-outline bg-surface-container p-md">
+                <div class="flex items-center justify-between mb-sm">
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase">INSURANCE · LOANS · TRANSFERS · BILLS</span>
+                  <span class="font-label text-label-micro text-primary uppercase tabular-nums">4 LINES</span>
+                </div>
+                <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="PhonePe transaction volume distribution">
+                  <rect x="8" y="34" width="28" height="26" fill="#333333"></rect>
+                  <rect x="46" y="26" width="28" height="34" fill="#5F5E5E"></rect>
+                  <rect x="84" y="22" width="28" height="38" fill="#5F5E5E"></rect>
+                  <rect x="122" y="14" width="28" height="46" fill="#F7EFDC"></rect>
+                  <rect x="160" y="18" width="28" height="42" fill="#5F5E5E"></rect>
+                  <rect x="198" y="8" width="28" height="52" fill="#FF819E"></rect>
+                  <rect x="236" y="12" width="28" height="48" fill="#F7EFDC"></rect>
+                  <rect x="274" y="4" width="28" height="56" fill="#FF819E"></rect>
+                </svg>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Designed an end-to-end financial analytics solution over 300K digital transactions covering Insurance, Loans, Money Transfers, and Recharge &amp; Bills, uncovering payment failure reasons and monthly revenue patterns.
+              </p>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-outline">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">POWER BI</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">EXCEL</span>
+              </div>
+              <button type="button" onclick="openCaseModal('02')" class="group inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase hover:text-on-surface transition-colors duration-state-change">
+                <span>VIEW CASE STUDY</span>
+                <span class="transition-transform duration-link-shift ease-link-shift group-hover:translate-x-1" aria-hidden="true">→</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Case Study 03 -->
+          <article class="border border-outline bg-surface p-xl rounded-none flex flex-col justify-between gap-lg h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container reveal">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-md">
+                <div>
+                  <span class="font-label text-label-mono text-primary uppercase block mb-sm">03 // MOBILITY BI · 2025</span>
+                  <h3 class="font-title text-headline-md text-on-surface">OLA Ride Analytics Report</h3>
+                </div>
+                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums shrink-0">40.5K BOOKINGS</span>
+              </header>
+
+              <div class="border border-outline bg-surface-container p-md">
+                <div class="flex items-center justify-between mb-sm">
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase">CANCELLATIONS · REVENUE · RATINGS</span>
+                  <span class="font-label text-label-micro text-primary uppercase tabular-nums">DAX KPIs</span>
+                </div>
+                <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="OLA ride demand and cancellation trend sparkline">
+                  <line x1="0" y1="58" x2="320" y2="58" stroke="#333333" stroke-width="1"></line>
+                  <polyline points="8,50 48,44 88,20 128,36 168,42 208,14 248,24 288,38 312,32" fill="none" stroke="#F7EFDC" stroke-width="1.8"></polyline>
+                  <polyline points="8,54 48,52 88,34 128,48 168,50 208,28 248,38 288,48 312,44" fill="none" stroke="#FF819E" stroke-width="1.5" stroke-dasharray="3 3"></polyline>
+                  <circle cx="208" cy="14" r="3" fill="#FF819E"></circle>
+                </svg>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Analysed 40.5K ride bookings across multiple vehicle categories and payment methods using Power BI, DAX, and SQL to diagnose booking cancellations, revenue tracking, and customer satisfaction.
+              </p>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-outline">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">POWER BI</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">DAX</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">EXCEL</span>
+              </div>
+              <button type="button" onclick="openCaseModal('03')" class="group inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase hover:text-on-surface transition-colors duration-state-change">
+                <span>VIEW CASE STUDY</span>
+                <span class="transition-transform duration-link-shift ease-link-shift group-hover:translate-x-1" aria-hidden="true">→</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. EXPERIENCE, EDUCATION & CAPABILITIES SECTION -->
+      <section id="experience" class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl border-t border-outline">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+
+          <!-- Left Column: Internships & Education -->
+          <div class="lg:col-span-5 flex flex-col gap-lg reveal">
+            <div>
+              <span class="font-label text-label-mono text-primary uppercase block mb-sm">02 / BACKGROUND</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">EXPERIENCE &amp; CREDENTIALS</h2>
+            </div>
+
+            <div class="border border-outline bg-surface-container p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md border-b border-outline pb-md">
+                <span class="font-title text-title-md text-on-surface">Ikaai India</span>
+                <span class="font-label text-label-micro text-primary uppercase">OCT 2026 – PRESENT</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Data Analytics Intern — built Kobo Toolbox questionnaires for live research projects (ChildFund India, Pratyana, AKRSP), audited surveyor uploads, and built the Ikaai Library Portal with HTML5, CSS3, JavaScript, Supabase (PostgreSQL), and GitHub Pages.
+              </p>
+            </div>
+
+            <div class="border border-outline bg-surface p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md border-b border-outline pb-md">
+                <span class="font-title text-title-md text-on-surface">Skillfied Mentor</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">AUG – OCT 2025</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Data Analytics Intern — performed Python data cleaning, preprocessing, EDA, and feature engineering on banking and healthcare datasets with Pandas, NumPy, Matplotlib, and Seaborn.
+              </p>
+            </div>
+
+            <div class="border border-outline bg-surface p-xl flex flex-col gap-sm">
+              <span class="font-label text-label-micro text-primary uppercase">EDUCATION &amp; CERTIFICATIONS</span>
+              <p class="font-body text-body-md text-on-surface">MBA – Business Analytics · NMIMS (2026 – Present)</p>
+              <p class="font-body text-body-md text-on-surface-muted">B.Tech CS (Data Science) · ABESIT, Ghaziabad (2022 – 2026)</p>
+              <p class="font-label text-label-micro text-on-surface-muted uppercase pt-sm border-t border-outline mt-xs">
+                GOOGLE CLOUD GENAI · IBM CLOUD · UDEMY EXCEL · SIMPLILEARN GENAI
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Numbered Capabilities List with 1px Horizontal Dividers -->
+          <div class="lg:col-span-7 flex flex-col reveal">
+            <div class="border-t border-outline py-lg flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex items-center gap-md">
+                <span class="font-label text-label-mono text-primary tabular-nums">01</span>
+                <h3 class="font-title text-headline-md text-on-surface">BI &amp; Executive Dashboards</h3>
+              </div>
+              <span class="font-label text-label-micro text-on-surface-muted uppercase">POWER BI · DAX · TABLEAU · MI REPORTING</span>
+            </div>
+
+            <div class="border-t border-outline py-lg flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex items-center gap-md">
+                <span class="font-label text-label-mono text-primary tabular-nums">02</span>
+                <h3 class="font-title text-headline-md text-on-surface">Predictive Machine Learning</h3>
+              </div>
+              <span class="font-label text-label-micro text-on-surface-muted uppercase">RANDOM FOREST · SCIKIT-LEARN · ROC-AUC</span>
+            </div>
+
+            <div class="border-t border-outline py-lg flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex items-center gap-md">
+                <span class="font-label text-label-mono text-primary tabular-nums">03</span>
+                <h3 class="font-title text-headline-md text-on-surface">SQL &amp; Data Preparation</h3>
+              </div>
+              <span class="font-label text-label-micro text-on-surface-muted uppercase">MYSQL · SQL SERVER · POWER QUERY · EXCEL</span>
+            </div>
+
+            <div class="border-t border-outline py-lg flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex items-center gap-md">
+                <span class="font-label text-label-mono text-primary tabular-nums">04</span>
+                <h3 class="font-title text-headline-md text-on-surface">Survey &amp; Field Data Systems</h3>
+              </div>
+              <span class="font-label text-label-micro text-on-surface-muted uppercase">KOBO TOOLBOX · QA AUDITING · SUPABASE</span>
+            </div>
+
+            <div class="border-t border-b border-outline py-lg flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex items-center gap-md">
+                <span class="font-label text-label-mono text-primary tabular-nums">05</span>
+                <h3 class="font-title text-headline-md text-on-surface">AI &amp; Cloud Workflows</h3>
+              </div>
+              <span class="font-label text-label-micro text-on-surface-muted uppercase">CLAUDE · GEMINI · COPILOT · IBM CLOUD</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. TECH STACK STRIP -->
+      <section id="skills" class="max-w-[1360px] mx-auto px-6 md:px-10 py-2xl border-t border-outline reveal">
+        <div class="flex items-center justify-between mb-xl">
+          <span class="font-label text-label-mono text-primary uppercase">03 / CORE TOOLKIT</span>
+          <span class="font-label text-label-micro text-on-surface-muted uppercase">6 PRIMARY SYSTEMS</span>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md items-stretch">
+          <div class="border border-outline bg-surface p-lg rounded-none flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+            <span class="font-label text-label-micro text-primary uppercase">01</span>
+            <div>
+              <h3 class="font-title text-body-md font-semibold text-on-surface">Power BI</h3>
+              <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">DAX &amp; KPIs</p>
+            </div>
+          </div>
+
+          <div class="border border-outline bg-surface p-lg rounded-none flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+            <span class="font-label text-label-micro text-primary uppercase">02</span>
+            <div>
+              <h3 class="font-title text-body-md font-semibold text-on-surface">SQL</h3>
+              <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">MySQL &amp; T-SQL</p>
+            </div>
+          </div>
+
+          <div class="border border-outline bg-surface p-lg rounded-none flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+            <span class="font-label text-label-micro text-primary uppercase">03</span>
+            <div>
+              <h3 class="font-title text-body-md font-semibold text-on-surface">Python</h3>
+              <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">Pandas &amp; EDA</p>
+            </div>
+          </div>
+
+          <div class="border border-outline bg-surface p-lg rounded-none flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+            <span class="font-label text-label-micro text-primary uppercase">04</span>
+            <div>
+              <h3 class="font-title text-body-md font-semibold text-on-surface">Scikit-learn</h3>
+              <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">RF &amp; Regression</p>
+            </div>
+          </div>
+
+          <div class="border border-outline bg-surface p-lg rounded-none flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+            <span class="font-label text-label-micro text-primary uppercase">05</span>
+            <div>
+              <h3 class="font-title text-body-md font-semibold text-on-surface">Excel</h3>
+              <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">Power Query</p>
+            </div>
+          </div>
+
+          <div class="border border-outline bg-surface p-lg rounded-none flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+            <span class="font-label text-label-micro text-primary uppercase">06</span>
+            <div>
+              <h3 class="font-title text-body-md font-semibold text-on-surface">Kobo Toolbox</h3>
+              <p class="font-label text-label-micro text-on-surface-muted uppercase mt-xs">Field Surveys</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="border-t border-outline bg-surface">
+      <div class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl flex flex-col gap-2xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-xl">
+          <div>
+            <span class="font-label text-label-mono text-primary uppercase block mb-sm">04 / INITIATE CONTACT</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase leading-none">LET'S WORK TOGETHER</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <a href="mailto:akshaytiwari55555@gmail.com" class="inline-flex items-center justify-center bg-primary text-on-primary px-xl py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-on-surface">
+              GET IN TOUCH
+            </a>
+            <a href="./Resume-AkshayTiwari.pdf" download onclick="openResumeToast()" class="inline-flex items-center justify-center border border-outline-bright text-on-surface px-xl py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-primary">
+              RESUME PDF
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-xl border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+          <span class="font-label text-label-micro text-on-surface-muted uppercase">AKSHAY TIWARI · DATA ANALYST · GHAZIABAD, INDIA · +91 7836924365</span>
+          <div class="flex flex-wrap items-center gap-xl">
+            <a href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer" class="font-label text-label-micro text-on-surface uppercase hover:text-primary transition-colors duration-state-change">LINKEDIN ↗</a>
+            <a href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer" class="font-label text-label-micro text-on-surface uppercase hover:text-primary transition-colors duration-state-change">GITHUB ↗</a>
+            <a href="mailto:akshaytiwari55555@gmail.com" class="font-label text-label-micro text-on-surface uppercase hover:text-primary transition-colors duration-state-change">EMAIL ↗</a>
+          </div>
         </div>
       </div>
-      <a class="btn-pink hero-cta-full" href="./Resume-AkshayTiwari.pdf" download>Download Resume</a>
-    </div>
-  </section>
+    </footer>
 
-  <!-- 2. FEATURED PROJECTS GRID -->
-  <section class="sec" id="projects">
-    <div class="wrap">
-      <h2 class="display-h2 reveal">Featured <span class="pink">Analytics</span></h2>
+  </div>
 
-      <div class="poster-grid">
-        <article class="poster-card reticle-box reveal">
-          <div class="reticle-inner">
-            <p class="poster-stat">5.2M+</p>
-            <p class="poster-meta">Transport · ML · 2026</p>
-            <h3 class="poster-title">Indian Railway Delay Prediction</h3>
-            <p class="poster-desc">Analysed 90 trains &amp; 480 stations (50.4% OTP vs 85% benchmark). Built Random Forest (0.843 ROC-AUC, 81% acc) and 16.3m MAE regressor.</p>
-          </div>
-          <p class="poster-foot">Python · SQL · Power BI · Scikit-learn</p>
-        </article>
+  <!-- Case Study Detail Modal -->
+  <div id="caseModal" class="hidden fixed inset-0 z-50 bg-surface/90 flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="relative w-full max-w-2xl border border-outline bg-surface p-xl">
+      <span class="absolute top-0 left-0 w-3 h-3 border-t border-l border-primary pointer-events-none" aria-hidden="true"></span>
+      <span class="absolute top-0 right-0 w-3 h-3 border-t border-r border-primary pointer-events-none" aria-hidden="true"></span>
+      <span class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-primary pointer-events-none" aria-hidden="true"></span>
+      <span class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-primary pointer-events-none" aria-hidden="true"></span>
 
-        <article class="poster-card reticle-box reveal">
-          <div class="reticle-inner">
-            <p class="poster-stat">300K</p>
-            <p class="poster-meta">Fintech · BI · 2026</p>
-            <h3 class="poster-title">PhonePe Financial Analytics</h3>
-            <p class="poster-desc">End-to-end financial dashboards covering Insurance, Loans, Money Transfers, and Recharge &amp; Bills to isolate failure reasons and revenue.</p>
-          </div>
-          <p class="poster-foot">Power BI · SQL · Excel</p>
-        </article>
-
-        <article class="poster-card reticle-box reveal">
-          <div class="reticle-inner">
-            <p class="poster-stat">40.5K</p>
-            <p class="poster-meta">Mobility · DAX · 2025</p>
-            <h3 class="poster-title">OLA Ride Analytics Report</h3>
-            <p class="poster-desc">Diagnosed booking cancellations, payment methods, revenue tracking, and customer satisfaction across vehicle categories.</p>
-          </div>
-          <p class="poster-foot">Power BI · DAX · SQL · Excel</p>
-        </article>
-
-        <article class="poster-card reticle-box reveal">
-          <div class="reticle-inner">
-            <p class="poster-stat">LIVE</p>
-            <p class="poster-meta">Research · Web · 2026</p>
-            <h3 class="poster-title">Ikaai Onboarding Portal</h3>
-            <p class="poster-desc">Built role-based training modules, assessment grading workflows, and real-time chat alongside Kobo Toolbox field research audits.</p>
-          </div>
-          <p class="poster-foot">HTML5 · CSS3 · JS · Supabase</p>
-        </article>
+      <div class="flex items-start justify-between gap-md border-b border-outline pb-md mb-lg">
+        <div>
+          <span id="caseModalEyebrow" class="font-label text-label-mono text-primary uppercase block mb-xs">01 // CASE STUDY</span>
+          <h3 id="caseModalTitle" class="font-title text-headline-md text-on-surface">Case Study Title</h3>
+        </div>
+        <button type="button" onclick="closeCaseModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-10 h-10 border border-outline bg-surface text-on-surface rounded-none hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
       </div>
-    </div>
-  </section>
-
-  <!-- 3. MANIFESTO / CREATIVE DATA CLUSTER -->
-  <section class="sec manifesto" id="about">
-    <div class="wrap">
-      <div class="manifesto-lines reveal">
-        <div class="m-line"><span>Turning raw</span><span class="m-tag">[ power bi ]</span></div>
-        <div class="m-line"><span>datasets into</span><span class="m-tag">[ sql + python ]</span></div>
-        <div class="m-line"><span>executive</span><span class="m-tag">[ 0.843 roc-auc ]</span></div>
-        <div class="m-line"><span>decisions</span><span class="m-tag">[ nmims mba ]</span></div>
-      </div>
-
-      <div class="manifesto-cols reveal">
-        <p>B.Tech Computer Science (Data Science Specialization) graduate and MBA Business Analytics candidate at NMIMS with hands-on experience across Power BI, DAX, SQL, Python, and machine learning.</p>
-        <p>From auditing live social-impact surveys at Ikaai India to modelling 5.2M+ railway records and 300K fintech transactions, every project translates messy operational data into clear executive action.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 35mm Film / Morse-Code Divider -->
-  <div class="morse-band" aria-hidden="true">
-    <div class="morse-track">
-      <span>.- -.- ... .... .- -.--</span><span>POWER BI · DAX · SQL · PYTHON</span><span>5.2M+ RECORDS</span><span>0.843 ROC-AUC</span><span>300K TRANSACTIONS</span><span>40.5K BOOKINGS</span>
-      <span>.- -.- ... .... .- -.--</span><span>POWER BI · DAX · SQL · PYTHON</span><span>5.2M+ RECORDS</span><span>0.843 ROC-AUC</span><span>300K TRANSACTIONS</span><span>40.5K BOOKINGS</span>
+      <p id="caseModalBody" class="font-body text-body-lg text-on-surface-muted mb-lg text-pretty"></p>
+      <div id="caseModalMetrics" class="grid grid-cols-1 sm:grid-cols-3 gap-md border-t border-outline pt-lg"></div>
     </div>
   </div>
 
-  <!-- 4. INTERACTIVE ARCHITECTURAL BLUEPRINT (Orbita Seating Plan) -->
-  <section class="sec" id="blueprint">
-    <div class="wrap">
-      <h2 class="display-h2 reveal">Data <span class="pink">Pipeline</span></h2>
-
-      <div class="blueprint-grid reveal">
-        <div class="blueprint-svg-wrap reticle-box">
-          <div class="reticle-inner">
-            <svg viewBox="0 0 640 340" width="100%" role="img" aria-label="Analytical pipeline blueprint diagram">
-              <defs>
-                <pattern id="bpGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(247,239,220,0.08)" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="640" height="340" fill="url(#bpGrid)"/>
-              <circle cx="320" cy="170" r="128" fill="none" stroke="rgba(247,239,220,0.22)" stroke-dasharray="4 6"/>
-              <circle cx="320" cy="170" r="74" fill="none" stroke="rgba(255,129,158,0.45)"/>
-              <line x1="80" y1="170" x2="560" y2="170" stroke="rgba(247,239,220,0.22)"/>
-              <line x1="320" y1="30" x2="320" y2="310" stroke="rgba(247,239,220,0.22)"/>
-              <!-- Nodes -->
-              <rect x="44" y="142" width="112" height="56" fill="#1D1D1D" stroke="#F7EFDC"/>
-              <text x="100" y="166" text-anchor="middle" fill="#FF819E" font-size="11" font-family="Inter Tight">01 INGEST</text>
-              <text x="100" y="184" text-anchor="middle" fill="#F7EFDC" font-size="12" font-family="Inter Tight">SQL / KOBO</text>
-
-              <rect x="264" y="34" width="112" height="56" fill="#1D1D1D" stroke="#F7EFDC"/>
-              <text x="320" y="58" text-anchor="middle" fill="#FF819E" font-size="11" font-family="Inter Tight">02 CLEAN</text>
-              <text x="320" y="76" text-anchor="middle" fill="#F7EFDC" font-size="12" font-family="Inter Tight">PYTHON EDA</text>
-
-              <rect x="264" y="250" width="112" height="56" fill="#1D1D1D" stroke="#FF819E"/>
-              <text x="320" y="274" text-anchor="middle" fill="#FF819E" font-size="11" font-family="Inter Tight">03 MODEL</text>
-              <text x="320" y="292" text-anchor="middle" fill="#F7EFDC" font-size="12" font-family="Inter Tight">SCIKIT-LEARN</text>
-
-              <rect x="484" y="142" width="112" height="56" fill="#FF819E"/>
-              <text x="540" y="166" text-anchor="middle" fill="#1D1D1D" font-size="11" font-weight="700" font-family="Inter Tight">04 DECIDE</text>
-              <text x="540" y="184" text-anchor="middle" fill="#1D1D1D" font-size="12" font-weight="700" font-family="Inter Tight">POWER BI</text>
-
-              <circle cx="320" cy="170" r="10" fill="#FF819E"/>
-            </svg>
-          </div>
-        </div>
-
-        <div>
-          <div class="bp-tabs" role="tablist" aria-label="Pipeline stages">
-            <button class="bp-tab" type="button" role="tab" aria-selected="true" data-bp="SQL extraction &amp; schema auditing across MySQL, SQL Server, and Kobo Toolbox field uploads for ChildFund India, Pratyana, and AKRSP.">
-              <div><strong>01 · Extraction &amp; SQL</strong><span>MySQL · SQL Server · Kobo Toolbox</span></div>
-              <span class="pin-dot" aria-hidden="true"></span>
-            </button>
-            <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="Python preprocessing, outlier handling, and exploratory data analysis using Pandas, NumPy, Matplotlib, and Seaborn across BFSI, healthcare, and transport datasets.">
-              <div><strong>02 · Cleaning &amp; EDA</strong><span>Python · Pandas · NumPy · Power Query</span></div>
-              <span class="pin-dot" aria-hidden="true"></span>
-            </button>
-            <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="Supervised ML with Scikit-learn: Random Forest classifier hitting 0.843 ROC-AUC (81% accuracy) for 24h delay alerts plus a 16.3-minute MAE duration regressor.">
-              <div><strong>03 · Predictive Modelling</strong><span>Scikit-learn · Random Forest · Regression</span></div>
-              <span class="pin-dot" aria-hidden="true"></span>
-            </button>
-            <button class="bp-tab" type="button" role="tab" aria-selected="false" data-bp="Executive Power BI, DAX, and Tableau KPI reporting covering 300K PhonePe transactions, 40.5K OLA rides, and national railway punctuality benchmarks.">
-              <div><strong>04 · Executive BI</strong><span>Power BI · DAX · Tableau · Excel</span></div>
-              <span class="pin-dot" aria-hidden="true"></span>
-            </button>
-          </div>
-          <p class="bp-detail" id="bp-detail">SQL extraction &amp; schema auditing across MySQL, SQL Server, and Kobo Toolbox field uploads for ChildFund India, Pratyana, and AKRSP.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. CORNER-BRACKETED METRICS MARQUEE (Orbita Menu Marquee) -->
-  <section class="sec" style="padding-top:40px">
-    <div class="wrap">
-      <h2 class="display-h2 reveal">Proven impact<br>across <span class="dim">every dataset</span></h2>
-    </div>
-
-    <div class="bracket-marquee-wrap">
-      <div class="bracket-marquee">
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 01 / railways ]</span><p class="b-val">5.2M+</p><p class="b-sub">Train records across 90 trains &amp; 480 stations</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 02 / classifier ]</span><p class="b-val">0.843</p><p class="b-sub">ROC-AUC predicting delays 24 hours ahead</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 03 / fintech ]</span><p class="b-val">300K</p><p class="b-sub">PhonePe transactions across 4 service lines</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 04 / mobility ]</span><p class="b-val">40.5K</p><p class="b-sub">OLA bookings modelled with Power BI &amp; DAX</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 05 / regression ]</span><p class="b-val">16.3m</p><p class="b-sub">Mean absolute error for delay duration</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 06 / benchmark ]</span><p class="b-val">50.4%</p><p class="b-sub">India national OTP vs 85% global benchmark</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 01 / railways ]</span><p class="b-val">5.2M+</p><p class="b-sub">Train records across 90 trains &amp; 480 stations</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 02 / classifier ]</span><p class="b-val">0.843</p><p class="b-sub">ROC-AUC predicting delays 24 hours ahead</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 03 / fintech ]</span><p class="b-val">300K</p><p class="b-sub">PhonePe transactions across 4 service lines</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 04 / mobility ]</span><p class="b-val">40.5K</p><p class="b-sub">OLA bookings modelled with Power BI &amp; DAX</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 05 / regression ]</span><p class="b-val">16.3m</p><p class="b-sub">Mean absolute error for delay duration</p></div></div>
-        <div class="b-card reticle-box"><div class="reticle-inner"><span class="b-cap">[ 06 / benchmark ]</span><p class="b-val">50.4%</p><p class="b-sub">India national OTP vs 85% global benchmark</p></div></div>
-      </div>
-    </div>
-
-    <div class="dual-ctas">
-      <a class="btn-white" href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
-      <a class="btn-pink" href="./Resume-AkshayTiwari.pdf" download>Download Resume</a>
-    </div>
-  </section>
-
-  <!-- 6. FANNED CAPABILITY DECK (Orbita Orbitality) -->
-  <section class="sec" id="stack" style="border-top:1px solid var(--hair-dark)">
-    <div class="wrap">
-      <div class="deck-head reveal">
-        <h2 class="display-h2">Core<br><span class="pink">Stack</span></h2>
-        <div>
-          <p>Five technical layers combining executive BI visualization, relational SQL, statistical Python, field research tooling, and cloud AI.</p>
-          <a class="btn-pink" href="#contact">Discuss a Role</a>
-        </div>
-      </div>
-
-      <div class="deck-fan reveal">
-        <article class="fan-card"><span class="fan-idx">01</span><div><h3 class="fan-title">Visualization</h3><p class="fan-list">Power BI, DAX, KPI Dashboards, MI Reporting, Tableau</p></div></article>
-        <article class="fan-card"><span class="fan-idx">02</span><div><h3 class="fan-title">Programming</h3><p class="fan-list">Python, SQL, MySQL, SQL Server</p></div></article>
-        <article class="fan-card"><span class="fan-idx">03</span><div><h3 class="fan-title">Data &amp; ML</h3><p class="fan-list">EDA, Cleaning, Statistical Analysis, Scikit-learn, Data Storytelling</p></div></article>
-        <article class="fan-card"><span class="fan-idx">04</span><div><h3 class="fan-title">Tools</h3><p class="fan-list">Microsoft Excel, Power Query, Pivot Tables, Kobo Toolbox</p></div></article>
-        <article class="fan-card"><span class="fan-idx">05</span><div><h3 class="fan-title">AI &amp; Cloud</h3><p class="fan-list">Claude AI, Gemini AI, Microsoft Copilot, IBM Cloud, Supabase</p></div></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. FULL-BLEED CREAM ORBITAL DISC & EXPERIENCE SPLIT -->
-  <section class="cream-sec" id="experience">
-    <div class="disc-stage reveal">
-      <div class="disc-wrap">
-        <div class="disc-outer" aria-hidden="true"></div>
-        <div class="disc-black" aria-hidden="true"></div>
-        <div class="disc-aperture">
-          <span class="aperture-num" id="ap-num">5.2M+</span>
-          <span class="aperture-lbl" id="ap-lbl">Railway Records</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="exp-split reveal">
-      <div>
-        <h2 class="exp-heading">Experience &amp;<br>Education</h2>
-        <p class="exp-intro">Hands-on analytics internships in social-impact field research and BFSI datasets alongside graduate business analytics study.</p>
-        <a class="btn-pink" href="./Resume-AkshayTiwari.pdf" download>Full Resume PDF</a>
-      </div>
-
-      <ul class="exp-rows">
-        <li>
-          <div><strong>Ikaai India</strong><small>Data Analytics Intern · Oct 2026–Present</small></div>
-          <p>Developed Kobo Toolbox surveys for ChildFund India, Pratyana, and AKRSP; audited field data; built the Ikaai Library Portal with Supabase and GitHub Pages.</p>
-        </li>
-        <li>
-          <div><strong>Skillfied Mentor</strong><small>Data Analytics Intern · Aug–Oct 2025</small></div>
-          <p>Performed Python cleaning, EDA, and feature engineering on banking and healthcare datasets with Pandas, NumPy, Matplotlib, and Seaborn.</p>
-        </li>
-        <li>
-          <div><strong>NMIMS</strong><small>MBA – Business Analytics · 2026–Present</small></div>
-          <p>Narsee Monjee Institute of Management Studies.</p>
-        </li>
-        <li>
-          <div><strong>ABESIT, Ghaziabad</strong><small>B.Tech CS (Data Science) · 2022–2026</small></div>
-          <p>CGPA 6.3/10 · Certifications: Google Cloud Generative AI, IBM Cloud Computing, Udemy Excel Data Analysis, Simplilearn Data Analytics with GenAI.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Tilted 35mm Film-Strip Seam -->
-  <div class="film-seam" aria-hidden="true">
-    <div class="film-track">
-      <span><b>●</b>AKSHAY TIWARI</span><span><b>●</b>DATA ANALYST</span><span><b>●</b>POWER BI</span><span><b>●</b>SQL</span><span><b>●</b>PYTHON</span><span><b>●</b>MACHINE LEARNING</span><span><b>●</b>NMIMS MBA</span>
-      <span><b>●</b>AKSHAY TIWARI</span><span><b>●</b>DATA ANALYST</span><span><b>●</b>POWER BI</span><span><b>●</b>SQL</span><span><b>●</b>PYTHON</span><span><b>●</b>MACHINE LEARNING</span><span><b>●</b>NMIMS MBA</span>
-    </div>
+  <!-- Resume Download Feedback Banner -->
+  <div id="resumeToast" class="hidden fixed top-20 right-6 z-50 border border-primary bg-surface px-lg py-md flex items-center gap-md" role="status" aria-live="polite">
+    <span class="font-label text-label-micro text-primary uppercase">DOWNLOADING</span>
+    <span class="font-body text-body-md text-on-surface">Resume-AkshayTiwari.pdf</span>
   </div>
-
-  <!-- 8. CONTACT SECTION (FIND ME HERE) -->
-  <section class="sec" id="contact">
-    <div class="wrap contact-grid reveal">
-      <div>
-        <h2 class="display-h2">Find me<br><span class="pink">here</span></h2>
-        <p class="contact-info">
-          Ghaziabad, India · Available for Data Analyst, BI, and Analytics roles.<br>
-          Email: <a href="mailto:akshaytiwari55555@gmail.com">akshaytiwari55555@gmail.com</a><br>
-          Phone: <a href="tel:+917836924365">+91 7836924365</a>
-        </p>
-        <a class="btn-pink" href="mailto:akshaytiwari55555@gmail.com">Email Akshay</a>
-      </div>
-
-      <div class="radar-frame reticle-box">
-        <div class="reticle-inner">
-          <div class="radar-top"><span>[ LOC / IN ]</span><span>28.6692° N, 77.4538° E</span></div>
-          <div class="radar-center">
-            <p class="radar-city">GHAZIABAD, INDIA</p>
-            <p class="radar-coords">OPEN TO REMOTE &amp; ON-SITE ANALYTICS ROLES</p>
-          </div>
-          <div class="radar-top"><span>POWER BI · SQL · PYTHON</span><span>ACTIVE 2026</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. LUNAR HORIZON FOOTER -->
-  <footer class="lunar-footer">
-    <div class="footer-top">
-      <ul class="footer-nav">
-        <li><a href="#projects">Featured Analytics</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#blueprint">Data Pipeline</a></li>
-        <li><a href="#stack">Core Stack</a></li>
-        <li><a href="#experience">Experience</a></li>
-      </ul>
-      <div>
-        <div class="social-pills">
-          <a class="s-pill" href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
-          <a class="s-pill" href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
-          <a class="s-pill" href="mailto:akshaytiwari55555@gmail.com" aria-label="Email">@</a>
-          <a class="s-pill" href="./Resume-AkshayTiwari.pdf" download aria-label="Resume PDF">CV</a>
-        </div>
-        <p class="footer-meta">akshaytiwari55555@gmail.com · +91 7836924365</p>
-      </div>
-    </div>
-
-    <div class="lunar-stage">
-      <p class="lunar-wordmark" id="lunar-wordmark">AKSHAY</p>
-      <div class="lunar-horizon" aria-hidden="true"></div>
-    </div>
-  </footer>
 
   <script>
-    // 1. Cream Dropdown Nav Card
-    const burger = document.getElementById('burger');
-    const popover = document.getElementById('nav-popover');
-    const toggleMenu = (force) => {
-      const open = force !== undefined ? force : !popover.classList.contains('open');
-      popover.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', String(open));
-      popover.setAttribute('aria-hidden', String(!open));
-    };
-    burger.addEventListener('click', () => toggleMenu());
-    popover.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
-    document.addEventListener('pointerdown', (e) => {
-      if (popover.classList.contains('open') && !popover.contains(e.target) && !burger.contains(e.target)) {
-        toggleMenu(false);
+    const CASE_STUDIES = {
+      '01': {
+        eyebrow: '01 // PREDICTIVE ML · 2026',
+        title: 'Indian Railway Delay Pattern Analysis & Punctuality Prediction',
+        body: 'Analysed 5.2M+ real train records across 90 trains and 480 stations to map India\'s worst delay hotspots — finding national on-time performance at 50.4% against an 85% global benchmark (an estimated ₹2,000 crore annual gap). Built a Random Forest classification model (0.843 ROC-AUC, 81% accuracy) predicting delays 24 hours ahead, plus a regression model with 16.3-minute MAE for exact delay duration.',
+        metrics: [
+          { label: 'DATASET', value: '5.2M+ Rows' },
+          { label: 'CLASSIFIER', value: '0.843 AUC' },
+          { label: 'REGRESSION', value: '16.3m MAE' }
+        ]
+      },
+      '02': {
+        eyebrow: '02 // FINTECH BI · 2026',
+        title: 'PhonePe Financial Analytics Report',
+        body: 'Designed an end-to-end financial analytics solution addressing transaction monitoring, payment failures, and service performance across PhonePe\'s ecosystem. Built Power BI, SQL, and Excel dashboards over 300K transactions spanning Insurance, Loans, Money Transfers, and Recharge & Bills.',
+        metrics: [
+          { label: 'TRANSACTIONS', value: '300K+' },
+          { label: 'COVERAGE', value: '4 Services' },
+          { label: 'STACK', value: 'Power BI · SQL' }
+        ]
+      },
+      '03': {
+        eyebrow: '03 // MOBILITY BI · AUG – OCT 2025',
+        title: 'OLA Ride Analytics Report',
+        body: 'Built an end-to-end ride analytics solution addressing booking cancellations, revenue tracking, and customer satisfaction for OLA. Analysed 40.5K bookings across multiple vehicle categories and payment methods using Power BI, DAX, SQL, and Excel.',
+        metrics: [
+          { label: 'BOOKINGS', value: '40.5K' },
+          { label: 'FOCUS', value: 'Cancels & Rev' },
+          { label: 'STACK', value: 'Power BI · DAX' }
+        ]
       }
-    });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+    };
 
-    // 2. Interactive Blueprint Tabs
-    const bpTabs = Array.from(document.querySelectorAll('.bp-tab'));
-    const bpDetail = document.getElementById('bp-detail');
-    bpTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        bpTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-        bpDetail.textContent = tab.dataset.bp || '';
-      });
-    });
+    const modalEl = document.getElementById('caseModal');
 
-    // 3. Rotating Disc Aperture 3-Second Slideshow (Orbita vinyl aperture)
-    const slides = [
-      ['5.2M+', 'Railway Records'],
-      ['0.843', 'ROC-AUC Score'],
-      ['300K', 'PhonePe Txns'],
-      ['40.5K', 'OLA Bookings'],
-    ];
-    const apNum = document.getElementById('ap-num');
-    const apLbl = document.getElementById('ap-lbl');
-    let slideIdx = 0;
-    setInterval(() => {
-      slideIdx = (slideIdx + 1) % slides.length;
-      apNum.textContent = slides[slideIdx][0];
-      apLbl.textContent = slides[slideIdx][1];
-    }, 3000);
+    function openCaseModal(id) {
+      const data = CASE_STUDIES[id];
+      if (!data) return;
+      document.getElementById('caseModalEyebrow').textContent = data.eyebrow;
+      document.getElementById('caseModalTitle').textContent = data.title;
+      document.getElementById('caseModalBody').textContent = data.body;
+      document.getElementById('caseModalMetrics').innerHTML = data.metrics.map(m =>
+        '<div class="border border-outline p-md"><span class="font-label text-label-micro text-on-surface-muted uppercase block mb-xs">' + m.label + '</span><span class="font-title text-title-md text-on-surface tabular-nums">' + m.value + '</span></div>'
+      ).join('');
+      modalEl.classList.remove('hidden');
+    }
 
-    // 4. Scroll-Triggered Reveals
-    const reveals = document.querySelectorAll('.reveal');
+    function closeCaseModal() {
+      modalEl.classList.add('hidden');
+    }
+
+    modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeCaseModal(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) closeCaseModal(); });
+
+    let toastTimer = null;
+    function openResumeToast() {
+      const toast = document.getElementById('resumeToast');
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // Scroll reveals
+    const revEls = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
     }, { threshold: 0.1 });
-    reveals.forEach((el) => io.observe(el));
-
-    // 5. Scroll-Linked Lunar Wordmark Parallax
-    const lunar = document.getElementById('lunar-wordmark');
-    const onScroll = () => {
-      if (!lunar) return;
-      const r = lunar.parentElement.getBoundingClientRect();
-      const prog = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
-      lunar.style.transform = `translate3d(-50%, ${(-prog * 44).toFixed(1)}px, 0)`;
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    revEls.forEach((el) => io.observe(el));
   </script>
 </body>
 </html>
