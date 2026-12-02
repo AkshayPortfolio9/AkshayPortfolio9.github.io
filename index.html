@@ -337,6 +337,27 @@
     .filter-pop {
       animation: filter-pop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    @keyframes status-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    .status-dot {
+      animation: status-pulse 2s ease-in-out infinite;
+    }
+    .contact-input {
+      background: var(--c-surface);
+      border: 1px solid var(--c-outline);
+      color: var(--c-on-surface);
+      transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+    .contact-input::placeholder {
+      color: var(--c-on-surface-muted);
+      opacity: 0.7;
+    }
+    .contact-input:focus {
+      outline: none;
+      border-color: var(--c-primary);
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -892,34 +913,156 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer id="contact" class="border-t border-outline bg-surface">
-      <div class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl flex flex-col gap-2xl">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-xl">
-          <div>
-            <span class="font-label text-label-mono text-primary uppercase block mb-sm">04 / INITIATE CONTACT</span>
-            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase leading-none">LET'S WORK TOGETHER</h2>
+    <!-- 7. INITIATE CONTACT & ARCHIVAL COLOPHON -->
+    <footer id="contact" class="border-t border-outline bg-surface reveal">
+      <div class="max-w-[1360px] mx-auto px-6 md:px-10 pt-3xl pb-xl flex flex-col gap-2xl">
+
+        <!-- Viewfinder Dispatch Frame -->
+        <div class="relative border border-outline bg-surface-container p-xl md:p-2xl">
+          <!-- Viewfinder Corner Brackets -->
+          <span class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary pointer-events-none" aria-hidden="true"></span>
+
+          <!-- Top Telemetry Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-md pb-lg mb-xl border-b border-outline">
+            <div class="flex items-center gap-sm">
+              <span class="font-label text-label-mono text-primary uppercase">04 / INITIATE CONTACT</span>
+              <span class="text-outline-bright" aria-hidden="true">|</span>
+              <span class="inline-flex items-center gap-xs font-label text-label-micro text-on-surface uppercase">
+                <span class="status-dot inline-block w-2 h-2 bg-primary" aria-hidden="true"></span>
+                OPEN FOR ROLES
+              </span>
+            </div>
+            <span class="font-label text-label-micro text-on-surface-muted uppercase tabular-nums">
+              GHAZIABAD, IN · IST <span id="ist-clock" class="text-on-surface">--:--</span>
+            </span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-md">
-            <button type="button" onclick="copyEmail()" class="inline-flex items-center justify-center border border-outline bg-surface text-on-surface px-xl py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
-              COPY EMAIL
-            </button>
+          <!-- 2-Column Editorial Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
 
-            <a href="mailto:akshaytiwari55555@gmail.com" class="inline-flex items-center justify-center bg-primary text-on-primary px-xl py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-on-surface">
-              GET IN TOUCH
-            </a>
+            <!-- Left Column: Statement & Direct Channels -->
+            <div class="lg:col-span-7 flex flex-col gap-xl">
+              <div>
+                <h2 class="font-display text-display-lg-mobile md:text-[56px] md:leading-[0.98] text-on-surface uppercase tracking-tight">
+                  LET'S TURN DATA INTO <span class="text-primary">DECISIONS.</span>
+                </h2>
+                <p class="font-body text-body-lg text-on-surface-muted max-w-xl mt-md text-pretty">
+                  Available for full-time Data Analyst, BI Developer, and Analytics roles across India &amp; remote teams. Reach out directly or dispatch a quick brief.
+                </p>
+              </div>
+
+              <!-- 3 Direct Channel Tiles -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <!-- Email Tile -->
+                <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="font-label text-label-micro text-primary uppercase">01 // DIRECT EMAIL</span>
+                    <button type="button" onclick="copyEmail()" class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs hover:border-primary hover:text-primary transition-colors duration-state-change">
+                      COPY
+                    </button>
+                  </div>
+                  <a href="mailto:akshaytiwari55555@gmail.com" class="font-title text-body-md font-semibold text-on-surface hover:text-primary transition-colors duration-state-change break-all">
+                    akshaytiwari55555@gmail.com
+                  </a>
+                </div>
+
+                <!-- Phone Tile -->
+                <div class="bracket-hover border border-outline bg-surface p-lg flex flex-col justify-between gap-md transition-colors duration-state-change hover:border-primary">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="font-label text-label-micro text-primary uppercase">02 // PHONE / WHATSAPP</span>
+                    <button type="button" onclick="copyPhone()" class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs hover:border-primary hover:text-primary transition-colors duration-state-change">
+                      COPY
+                    </button>
+                  </div>
+                  <a href="tel:+917836924365" class="font-title text-body-md font-semibold text-on-surface hover:text-primary transition-colors duration-state-change tabular-nums">
+                    +91 7836924365
+                  </a>
+                </div>
+
+                <!-- Profiles + Resume Tile (Full Span) -->
+                <div class="sm:col-span-2 bracket-hover border border-outline bg-surface p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md transition-colors duration-state-change hover:border-primary">
+                  <div>
+                    <span class="font-label text-label-micro text-primary uppercase block mb-xs">03 // PROFILES &amp; CREDENTIALS</span>
+                    <p class="font-body text-body-md text-on-surface-muted">Verified work archive, source repositories, and latest PDF resume.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-sm shrink-0">
+                    <a href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-md py-sm font-label text-label-micro uppercase tracking-widest hover:border-primary hover:text-primary transition-colors duration-state-change">
+                      LINKEDIN ↗
+                    </a>
+                    <a href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-md py-sm font-label text-label-micro uppercase tracking-widest hover:border-primary hover:text-primary transition-colors duration-state-change">
+                      GITHUB ↗
+                    </a>
+                    <a href="./Resume-AkshayTiwari.pdf" download onclick="showToast('READY', 'Resume-AkshayTiwari.pdf')" class="inline-flex items-center justify-center bg-primary text-on-primary px-md py-sm font-label text-label-micro uppercase tracking-widest hover:bg-on-surface transition-colors duration-state-change">
+                      RESUME PDF ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Quick Dispatch Composer -->
+            <form id="contactForm" onsubmit="sendContactMail(event)" class="lg:col-span-5 border border-outline bg-surface p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-md">
+                <span class="font-label text-label-mono text-primary uppercase">DIRECT DISPATCH</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">AVG REPLY &lt; 24H</span>
+              </div>
+
+              <!-- Topic Selector -->
+              <div>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase block mb-xs">INQUIRY TYPE</span>
+                <div class="flex flex-wrap gap-xs" role="group" aria-label="Inquiry topic">
+                  <button type="button" onclick="selectTopic(this)" data-topic="Full-Time Data Analyst Role" class="topic-pill bg-primary text-on-primary border border-primary px-sm py-xs font-label text-label-micro uppercase tracking-wider transition-colors duration-state-change">FULL-TIME ROLE</button>
+                  <button type="button" onclick="selectTopic(this)" data-topic="Analytics Internship" class="topic-pill bg-surface-container text-on-surface-muted border border-outline px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-on-surface transition-colors duration-state-change">INTERNSHIP</button>
+                  <button type="button" onclick="selectTopic(this)" data-topic="BI / Data Project" class="topic-pill bg-surface-container text-on-surface-muted border border-outline px-sm py-xs font-label text-label-micro uppercase tracking-wider hover:border-primary hover:text-on-surface transition-colors duration-state-change">PROJECT</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase">YOUR NAME</span>
+                  <input id="contactName" type="text" required placeholder="e.g. Priya Sharma" class="contact-input px-md py-sm rounded-none font-body text-body-md w-full" />
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-micro text-on-surface-muted uppercase">COMPANY / ORG</span>
+                  <input id="contactOrg" type="text" placeholder="e.g. Swiggy / Startup" class="contact-input px-md py-sm rounded-none font-body text-body-md w-full" />
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">BRIEF MESSAGE</span>
+                <textarea id="contactMsg" rows="3" required placeholder="Role details, team, or analytics challenge..." class="contact-input px-md py-sm rounded-none font-body text-body-md w-full resize-none"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-xs bg-primary text-on-primary px-lg py-md rounded-none font-label text-label-mono uppercase tracking-widest transition-colors duration-state-change hover:bg-on-surface">
+                  <span>SEND EMAIL</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" onclick="copyContactDraft()" class="inline-flex items-center justify-center border border-outline bg-surface-container text-on-surface px-md py-md rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-primary">
+                  COPY DRAFT
+                </button>
+              </div>
+            </form>
+
           </div>
         </div>
 
-        <div class="pt-xl border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
-          <span class="font-label text-label-micro text-on-surface-muted uppercase">AKSHAY TIWARI · DATA ANALYST · GHAZIABAD, INDIA · +91 7836924365</span>
-          <div class="flex flex-wrap items-center gap-xl">
-            <a href="https://www.linkedin.com/in/akshay-tiwari-46814b147" target="_blank" rel="noopener noreferrer" class="font-label text-label-micro text-on-surface uppercase hover:text-primary transition-colors duration-state-change">LINKEDIN ↗</a>
-            <a href="https://github.com/AkshayPortfolio9" target="_blank" rel="noopener noreferrer" class="font-label text-label-micro text-on-surface uppercase hover:text-primary transition-colors duration-state-change">GITHUB ↗</a>
-            <a href="mailto:akshaytiwari55555@gmail.com" class="font-label text-label-micro text-on-surface uppercase hover:text-primary transition-colors duration-state-change">EMAIL ↗</a>
+        <!-- Bottom Archival Colophon -->
+        <div class="pt-lg border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="font-label text-label-micro text-on-surface uppercase">© 2026 AKSHAY TIWARI</span>
+            <span class="text-outline-bright" aria-hidden="true">/</span>
+            <span class="font-label text-label-micro text-on-surface-muted uppercase">DATA ANALYST · GHAZIABAD, INDIA</span>
           </div>
+          <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="inline-flex items-center gap-xs font-label text-label-micro text-on-surface uppercase border border-outline px-md py-xs hover:border-primary hover:text-primary transition-colors duration-state-change">
+            <span>BACK TO TOP</span>
+            <span aria-hidden="true">↑</span>
+          </button>
         </div>
+
       </div>
     </footer>
 
@@ -1106,6 +1249,82 @@
         showToast('EMAIL', email);
       }
     }
+
+    function copyPhone() {
+      const phone = '+91 7836924365';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(
+          () => showToast('COPIED', phone),
+          () => showToast('PHONE', phone)
+        );
+      } else {
+        showToast('PHONE', phone);
+      }
+    }
+
+    let selectedTopic = 'Full-Time Data Analyst Role';
+    function selectTopic(btn) {
+      selectedTopic = btn.getAttribute('data-topic') || 'Data Analyst Inquiry';
+      document.querySelectorAll('.topic-pill').forEach(p => {
+        p.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        p.classList.add('bg-surface-container', 'text-on-surface-muted', 'border-outline');
+      });
+      btn.classList.remove('bg-surface-container', 'text-on-surface-muted', 'border-outline');
+      btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+    }
+
+    function buildContactPayload() {
+      const name = (document.getElementById('contactName')?.value || '').trim();
+      const org = (document.getElementById('contactOrg')?.value || '').trim();
+      const msg = (document.getElementById('contactMsg')?.value || '').trim();
+      const subject = '[' + selectedTopic + '] ' + (name || 'Portfolio Inquiry') + (org ? ' — ' + org : '');
+      const body =
+        'Hi Akshay,\n\n' +
+        (msg || 'I saw your Data Analyst portfolio and would love to connect.') +
+        '\n\n— ' + (name || 'Recruiter') + (org ? ' (' + org + ')' : '');
+      return { subject, body };
+    }
+
+    function sendContactMail(e) {
+      e.preventDefault();
+      const { subject, body } = buildContactPayload();
+      const href = 'mailto:akshaytiwari55555@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.location.href = href;
+      showToast('DISPATCH', 'Opening email client...');
+    }
+
+    function copyContactDraft() {
+      const { subject, body } = buildContactPayload();
+      const text = 'To: akshaytiwari55555@gmail.com\nSubject: ' + subject + '\n\n' + body;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('COPIED', 'Message draft copied'),
+          () => showToast('READY', 'akshaytiwari55555@gmail.com')
+        );
+      } else {
+        showToast('READY', 'akshaytiwari55555@gmail.com');
+      }
+    }
+
+    // Live IST clock in Contact telemetry strip
+    (function initIstClock() {
+      const el = document.getElementById('ist-clock');
+      if (!el) return;
+      function tick() {
+        try {
+          el.textContent = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date());
+        } catch (e) {
+          el.textContent = 'UTC+5:30';
+        }
+      }
+      tick();
+      setInterval(tick, 30000);
+    })();
 
     function syncThemeUI() {
       const isLight = document.documentElement.classList.contains('light');
