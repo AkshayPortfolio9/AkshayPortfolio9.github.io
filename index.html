@@ -98,27 +98,104 @@
       font-size: clamp(84px, 19.5vw, 250px);
       line-height: 0.88;
       letter-spacing: -0.02em;
+      display: inline-flex;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 0.04em;
     }
+    .hero-char {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+      transition-delay: var(--cd, 0ms);
+    }
+    html.loaded .hero-char {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Top bar drop-in */
+    .site-nav {
+      opacity: 0;
+      transform: translateY(-16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+    }
+    html.loaded .site-nav { opacity: 1; transform: translateY(0); }
+
+    /* Viewfinder brackets lock-in */
+    .vf-bracket {
+      opacity: 0;
+      transition: opacity 0.7s ease 0.14s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+    }
+    .vf-tl { transform: translate(-14px, -14px); }
+    .vf-tr { transform: translate(14px, -14px); }
+    .vf-bl { transform: translate(-14px, 14px); }
+    .vf-br { transform: translate(14px, 14px); }
+    html.loaded .vf-bracket { opacity: 1; transform: translate(0, 0); }
+
+    /* Planet entrance + continuous float */
+    .planet-wrap {
+      opacity: 0;
+      transform: scale(0.84) rotate(-8deg);
+      transition: opacity 0.95s ease 0.48s, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+    }
+    html.loaded .planet-wrap { opacity: 1; transform: scale(1) rotate(0deg); }
+
     @keyframes planet-float {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.8deg); }
     }
     .planet-svg {
       animation: planet-float 7s ease-in-out infinite;
     }
-    @keyframes fade-up {
-      0% { opacity: 0; transform: translateY(18px); }
-      100% { opacity: 1; transform: translateY(0); }
+
+    /* CTA lock-in */
+    .hero-cta-wrap {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease 0.72s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.72s;
     }
-    .hero-enter { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .hero-enter-2 { animation: fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
-    .hero-enter-3 { animation: fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
+    html.loaded .hero-cta-wrap { opacity: 1; transform: translateY(0); }
+
+    /* KPI cards stagger + coral accent tick draw */
+    .kpi-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--kd, 0.82s),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--kd, 0.82s),
+        background-color 120ms ease-out;
+    }
+    html.loaded .kpi-card { opacity: 1; transform: translateY(0); }
+    .kpi-tick {
+      transform-origin: right center;
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--kd, 0.82s) + 0.25s);
+    }
+    html.loaded .kpi-tick { transform: scaleX(1); }
+
+    /* Scroll reveals + SVG chart draw */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.in { opacity: 1; transform: none; }
+
+    .draw-line {
+      stroke-dasharray: 500;
+      stroke-dashoffset: 500;
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+    }
+    .reveal.in .draw-line { stroke-dashoffset: 0; }
+    .grow-bar {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      transform: scaleY(0);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--bd, 0.15s);
+    }
+    .reveal.in .grow-bar { transform: scaleY(1); }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -135,7 +212,7 @@
   <div class="min-h-screen flex flex-col bg-surface text-on-surface relative">
 
     <!-- 1. TOP NAVIGATION BAR -->
-    <header class="w-full border-b border-outline bg-surface sticky top-0 z-40">
+    <header class="site-nav w-full border-b border-outline bg-surface sticky top-0 z-40">
       <div class="max-w-[1360px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-lg">
         <a href="#top" class="font-label text-label-mono text-on-surface uppercase tracking-widest hover:text-primary transition-colors duration-state-change">
           AKSHAY TIWARI — DATA ANALYST
@@ -161,17 +238,19 @@
       <section class="max-w-[1360px] mx-auto px-6 md:px-10 pt-8 pb-10">
         <div class="relative py-12 md:py-16 px-6 md:px-12 flex flex-col items-center justify-center">
           <!-- Four Viewfinder Corner Brackets -->
-          <span class="absolute top-0 left-0 w-7 h-7 border-t border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
-          <span class="absolute top-0 right-0 w-7 h-7 border-t border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
-          <span class="absolute bottom-0 left-0 w-7 h-7 border-b border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
-          <span class="absolute bottom-0 right-0 w-7 h-7 border-b border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-bracket vf-tl absolute top-0 left-0 w-7 h-7 border-t border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-bracket vf-tr absolute top-0 right-0 w-7 h-7 border-t border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-bracket vf-bl absolute bottom-0 left-0 w-7 h-7 border-b border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-bracket vf-br absolute bottom-0 right-0 w-7 h-7 border-b border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
 
           <!-- Monumental Headline + Overlapping Monochrome Planet -->
-          <div class="relative w-full flex items-center justify-center select-none my-4 md:my-6 hero-enter">
-            <h1 class="font-display hero-monument text-on-surface uppercase text-center">AKSHAY</h1>
+          <div class="relative w-full flex items-center justify-center select-none my-4 md:my-6">
+            <h1 class="font-display hero-monument text-on-surface uppercase text-center" aria-label="AKSHAY">
+              <span class="hero-char" style="--cd:180ms" aria-hidden="true">A</span><span class="hero-char" style="--cd:245ms" aria-hidden="true">K</span><span class="hero-char" style="--cd:310ms" aria-hidden="true">S</span><span class="hero-char" style="--cd:375ms" aria-hidden="true">H</span><span class="hero-char" style="--cd:440ms" aria-hidden="true">A</span><span class="hero-char" style="--cd:505ms" aria-hidden="true">Y</span>
+            </h1>
 
             <!-- Minimal Monochrome Textured Planet with Fine Orbital Rings -->
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <div class="planet-wrap absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
               <svg viewBox="0 0 340 250" class="planet-svg w-52 sm:w-72 md:w-80 lg:w-96 h-auto overflow-visible">
                 <defs>
                   <radialGradient id="planetShade" cx="38%" cy="32%" r="68%">
@@ -216,7 +295,7 @@
           </div>
 
           <!-- Centered Primary CTA with Viewfinder Brackets -->
-          <div class="relative p-2.5 mt-6 md:mt-8 hero-enter-2">
+          <div class="hero-cta-wrap relative p-2.5 mt-6 md:mt-8">
             <span class="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
             <span class="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
             <span class="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-on-surface-muted pointer-events-none" aria-hidden="true"></span>
@@ -230,43 +309,43 @@
       </section>
 
       <!-- 3. IMPACT KPI STRIP (4-COLUMN GRID) -->
-      <section aria-label="Impact Metrics" class="max-w-[1360px] mx-auto px-6 md:px-10 pb-2xl hero-enter-3">
+      <section aria-label="Impact Metrics" class="max-w-[1360px] mx-auto px-6 md:px-10 pb-2xl">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
 
-          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
-            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+          <article class="kpi-card relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full hover:bg-surface-container" style="--kd:0.84s">
+            <div class="kpi-tick absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
-              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">5.2M<span class="text-primary">+</span></h2>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none"><span data-count="5.2" data-dec="1">5.2</span>M<span class="text-primary">+</span></h2>
             </header>
             <div class="pt-md border-t border-outline">
               <p class="font-body text-body-md text-on-surface-muted">Railway Records · Data Optimization</p>
             </div>
           </article>
 
-          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
-            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+          <article class="kpi-card relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full hover:bg-surface-container" style="--kd:0.94s">
+            <div class="kpi-tick absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
-              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">0.<span class="text-primary">843</span></h2>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">0.<span class="text-primary" data-count="843" data-dec="0">843</span></h2>
             </header>
             <div class="pt-md border-t border-outline">
               <p class="font-body text-body-md text-on-surface-muted">ROC-AUC · Random Forest Classifier</p>
             </div>
           </article>
 
-          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
-            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+          <article class="kpi-card relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full hover:bg-surface-container" style="--kd:1.04s">
+            <div class="kpi-tick absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
-              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">300K<span class="text-primary">+</span></h2>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none"><span data-count="300" data-dec="0">300</span>K<span class="text-primary">+</span></h2>
             </header>
             <div class="pt-md border-t border-outline">
               <p class="font-body text-body-md text-on-surface-muted">PhonePe · Transaction Analysis</p>
             </div>
           </article>
 
-          <article class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full transition-colors duration-state-change hover:bg-surface-container">
-            <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
+          <article class="kpi-card relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full hover:bg-surface-container" style="--kd:1.14s">
+            <div class="kpi-tick absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
-              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">40.<span class="text-primary">5K</span></h2>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none"><span data-count="40" data-dec="0">40</span>.<span class="text-primary" data-count="5" data-dec="0">5</span><span class="text-primary">K</span></h2>
             </header>
             <div class="pt-md border-t border-outline">
               <p class="font-body text-body-md text-on-surface-muted">OLA · Rideshare Trends</p>
@@ -334,7 +413,7 @@
                 <line x1="24" y1="75" x2="344" y2="75" stroke="#333333" stroke-width="0.5" stroke-dasharray="3 3"></line>
                 <line x1="184" y1="20" x2="184" y2="130" stroke="#333333" stroke-width="0.5" stroke-dasharray="3 3"></line>
                 <line x1="24" y1="130" x2="344" y2="20" stroke="#5F5E5E" stroke-width="1" stroke-dasharray="4 4"></line>
-                <path d="M 24 130 Q 45 48, 120 34 T 344 20" fill="none" stroke="#FF819E" stroke-width="2"></path>
+                <path class="draw-line" d="M 24 130 Q 45 48, 120 34 T 344 20" fill="none" stroke="#FF819E" stroke-width="2"></path>
                 <circle cx="96" cy="40" r="3.5" fill="#F7EFDC"></circle>
                 <text x="106" y="44" fill="#F7EFDC" font-family="JetBrains Mono, monospace" font-size="9">81% ACC · 24H LEAD</text>
               </svg>
@@ -362,14 +441,14 @@
                   <span class="font-label text-label-micro text-primary uppercase tabular-nums">4 LINES</span>
                 </div>
                 <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="PhonePe transaction volume distribution">
-                  <rect x="8" y="34" width="28" height="26" fill="#333333"></rect>
-                  <rect x="46" y="26" width="28" height="34" fill="#5F5E5E"></rect>
-                  <rect x="84" y="22" width="28" height="38" fill="#5F5E5E"></rect>
-                  <rect x="122" y="14" width="28" height="46" fill="#F7EFDC"></rect>
-                  <rect x="160" y="18" width="28" height="42" fill="#5F5E5E"></rect>
-                  <rect x="198" y="8" width="28" height="52" fill="#FF819E"></rect>
-                  <rect x="236" y="12" width="28" height="48" fill="#F7EFDC"></rect>
-                  <rect x="274" y="4" width="28" height="56" fill="#FF819E"></rect>
+                  <rect class="grow-bar" style="--bd:0.08s" x="8" y="34" width="28" height="26" fill="#333333"></rect>
+                  <rect class="grow-bar" style="--bd:0.14s" x="46" y="26" width="28" height="34" fill="#5F5E5E"></rect>
+                  <rect class="grow-bar" style="--bd:0.20s" x="84" y="22" width="28" height="38" fill="#5F5E5E"></rect>
+                  <rect class="grow-bar" style="--bd:0.26s" x="122" y="14" width="28" height="46" fill="#F7EFDC"></rect>
+                  <rect class="grow-bar" style="--bd:0.32s" x="160" y="18" width="28" height="42" fill="#5F5E5E"></rect>
+                  <rect class="grow-bar" style="--bd:0.38s" x="198" y="8" width="28" height="52" fill="#FF819E"></rect>
+                  <rect class="grow-bar" style="--bd:0.44s" x="236" y="12" width="28" height="48" fill="#F7EFDC"></rect>
+                  <rect class="grow-bar" style="--bd:0.50s" x="274" y="4" width="28" height="56" fill="#FF819E"></rect>
                 </svg>
               </div>
 
@@ -409,8 +488,8 @@
                 </div>
                 <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="OLA ride demand and cancellation trend sparkline">
                   <line x1="0" y1="58" x2="320" y2="58" stroke="#333333" stroke-width="1"></line>
-                  <polyline points="8,50 48,44 88,20 128,36 168,42 208,14 248,24 288,38 312,32" fill="none" stroke="#F7EFDC" stroke-width="1.8"></polyline>
-                  <polyline points="8,54 48,52 88,34 128,48 168,50 208,28 248,38 288,48 312,44" fill="none" stroke="#FF819E" stroke-width="1.5" stroke-dasharray="3 3"></polyline>
+                  <polyline class="draw-line" points="8,50 48,44 88,20 128,36 168,42 208,14 248,24 288,38 312,32" fill="none" stroke="#F7EFDC" stroke-width="1.8"></polyline>
+                  <polyline class="draw-line" points="8,54 48,52 88,34 128,48 168,50 208,28 248,38 288,48 312,44" fill="none" stroke="#FF819E" stroke-width="1.5" stroke-dasharray="3 3"></polyline>
                   <circle cx="208" cy="14" r="3" fill="#FF819E"></circle>
                 </svg>
               </div>
@@ -706,6 +785,35 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
     }
+
+    // Landing choreography (double rAF after first paint + KPI count-up)
+    const startLanding = () => {
+      if (document.documentElement.classList.contains('loaded')) return;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.add('loaded');
+          setTimeout(() => {
+            document.querySelectorAll('[data-count]').forEach((el) => {
+              const target = parseFloat(el.dataset.count);
+              const dec = parseInt(el.dataset.dec || '0', 10);
+              const dur = 950;
+              const t0 = performance.now();
+              const step = (now) => {
+                const p = Math.min(1, (now - t0) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = (target * eased).toFixed(dec);
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = target.toFixed(dec);
+              };
+              requestAnimationFrame(step);
+            });
+          }, 820);
+        });
+      });
+    };
+    if (document.readyState === 'complete') startLanding();
+    else addEventListener('load', startLanding, { once: true });
+    setTimeout(startLanding, 500);
 
     // Scroll reveals
     const revEls = document.querySelectorAll('.reveal');
