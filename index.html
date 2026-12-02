@@ -141,19 +141,83 @@
       vertical-align: middle;
     }
 
-    /* Subtle Swiss mechanical motion */
-    @keyframes swiss-enter {
-      0% { opacity: 0; transform: translateY(16px); }
-      100% { opacity: 1; transform: translateY(0); }
+    /* Swiss Landing Curtain & Orchestrated Hero Choreography */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--c-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.4s ease 0.45s, visibility 0.72s;
     }
+    #intro-curtain.is-done {
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .curtain-bar {
+      width: min(260px, 68vw);
+      height: 2px;
+      background: var(--c-outline);
+      overflow: hidden;
+    }
+    .curtain-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--c-primary);
+      transition: width 0.08s linear;
+    }
+
+    /* Pre-launch states (cleared when html.site-ready is added) */
+    html:not(.site-ready) .site-header-anim { opacity: 0; transform: translateY(-18px); }
+    html:not(.site-ready) .hero-anim-1 { opacity: 0; transform: translateY(14px); }
+    html:not(.site-ready) .hero-char { transform: translateY(115%); opacity: 0; }
+    html:not(.site-ready) .planet-wrap { opacity: 0; transform: scale(0.84) rotate(-8deg); }
+    html:not(.site-ready) .hero-anim-3 { opacity: 0; filter: blur(6px); transform: translateY(18px); }
+    html:not(.site-ready) .kpi-card-anim { opacity: 0; transform: translateY(24px); }
+    html:not(.site-ready) .vf-tl { transform: translate(-14px, -14px); opacity: 0; }
+    html:not(.site-ready) .vf-tr { transform: translate(14px, -14px); opacity: 0; }
+    html:not(.site-ready) .vf-bl { transform: translate(-14px, 14px); opacity: 0; }
+    html:not(.site-ready) .vf-br { transform: translate(14px, 14px); opacity: 0; }
+
+    .site-header-anim {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+    }
+    .vf-corner {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, opacity 0.55s ease 0.12s;
+    }
+    .hero-anim-1 {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.18s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+    }
+    .hero-char-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.04em;
+    }
+    .hero-char {
+      display: inline-block;
+      transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--cd, 0.18s), opacity 0.5s ease var(--cd, 0.18s);
+    }
+    .planet-wrap {
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.38s;
+    }
+    .hero-anim-3 {
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.52s, filter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.52s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.52s;
+    }
+    .kpi-card-anim {
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--kd, 0.62s), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--kd, 0.62s), border-color 120ms ease-out, background-color 120ms ease-out;
+    }
+
     @keyframes planet-drift {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(1.8deg); }
     }
-    .hero-anim-1 { animation: swiss-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
-    .hero-anim-2 { animation: swiss-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
-    .hero-anim-3 { animation: swiss-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
-    .hero-anim-4 { animation: swiss-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
     .planet-svg { animation: planet-drift 8s ease-in-out infinite; }
 
     .reveal {
@@ -172,6 +236,19 @@
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
+  <!-- Swiss Archival Landing Curtain -->
+  <div id="intro-curtain" aria-hidden="true">
+    <div class="relative px-10 py-8 flex flex-col items-center gap-4">
+      <span class="absolute top-0 left-0 w-4 h-4 border-t border-l border-primary"></span>
+      <span class="absolute top-0 right-0 w-4 h-4 border-t border-r border-primary"></span>
+      <span class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-primary"></span>
+      <span class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-primary"></span>
+      <span class="font-label text-label-micro text-on-surface-muted uppercase tracking-widest">AKSHAY TIWARI · DATA ANALYST</span>
+      <span id="curtain-num" class="font-display text-display-lg text-on-surface tabular-nums leading-none">000</span>
+      <div class="curtain-bar"><div id="curtain-fill" class="curtain-fill"></div></div>
+    </div>
+  </div>
+
   <!-- Subtle Matte Grain Texture Overlay -->
   <svg class="pointer-events-none fixed inset-0 w-full h-full opacity-[0.045] z-50" aria-hidden="true">
     <filter id="cosmic-matte-grain">
@@ -184,7 +261,7 @@
   <div class="min-h-screen flex flex-col bg-surface text-on-surface relative">
 
     <!-- 1. TOP NAVIGATION BAR -->
-    <header class="w-full border-b border-outline bg-surface sticky top-0 z-40">
+    <header class="site-header-anim w-full border-b border-outline bg-surface sticky top-0 z-40">
       <div class="max-w-[1360px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-lg">
         <a href="#top" class="font-label text-label-mono text-on-surface uppercase tracking-widest hover:text-primary transition-colors duration-state-change">
           AKSHAY TIWARI — DATA ANALYST
@@ -225,10 +302,10 @@
       <section class="max-w-[1360px] mx-auto px-6 md:px-10 pt-10 pb-12">
         <div class="relative py-16 md:py-24 px-6 md:px-12 flex flex-col items-center justify-center">
           <!-- Four Viewfinder Corner Brackets -->
-          <span class="absolute top-0 left-0 w-6 h-6 border-t border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
-          <span class="absolute top-0 right-0 w-6 h-6 border-t border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
-          <span class="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
-          <span class="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-corner vf-tl absolute top-0 left-0 w-6 h-6 border-t border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-corner vf-tr absolute top-0 right-0 w-6 h-6 border-t border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-corner vf-bl absolute bottom-0 left-0 w-6 h-6 border-b border-l border-outline-bright pointer-events-none" aria-hidden="true"></span>
+          <span class="vf-corner vf-br absolute bottom-0 right-0 w-6 h-6 border-b border-r border-outline-bright pointer-events-none" aria-hidden="true"></span>
 
           <!-- Hero Viewfinder Micro-Labels -->
           <div class="w-full flex flex-wrap items-center justify-between gap-sm mb-8 md:mb-10 hero-anim-1">
@@ -241,11 +318,13 @@
           </div>
 
           <!-- Monumental Headline + Overlapping Monochrome Planet -->
-          <div class="relative w-full flex items-center justify-center select-none my-2 md:my-4 hero-anim-2">
-            <h1 class="relative z-10 font-display text-display-hero-mobile sm:text-display-lg md:text-display-hero text-on-surface uppercase tracking-wider md:tracking-tight leading-none text-center">AKSHAY</h1>
+          <div class="relative w-full flex items-center justify-center select-none my-2 md:my-4">
+            <h1 aria-label="AKSHAY" class="relative z-10 font-display text-display-hero-mobile sm:text-display-lg md:text-display-hero text-on-surface uppercase tracking-wider md:tracking-tight leading-none text-center">
+              <span class="hero-char-mask"><span class="hero-char" style="--cd:0.16s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.22s">K</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.28s">S</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.34s">H</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.40s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.46s">Y</span></span>
+            </h1>
 
             <!-- Minimal Monochrome Textured Planet with Theme-Aware Orbital Rings -->
-            <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-85 md:opacity-100" aria-hidden="true">
+            <div class="planet-wrap absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-85 md:opacity-100" aria-hidden="true">
               <svg viewBox="0 0 320 240" class="planet-svg w-32 sm:w-44 md:w-64 h-auto overflow-visible">
                 <defs>
                   <radialGradient id="planetShade" cx="38%" cy="32%" r="68%">
@@ -309,10 +388,10 @@
       </section>
 
       <!-- 3. IMPACT KPI STRIP (4-COLUMN CLICKABLE GRID) -->
-      <section aria-label="Impact Metrics" class="max-w-[1360px] mx-auto px-6 md:px-10 pb-2xl hero-anim-4">
+      <section aria-label="Impact Metrics" class="max-w-[1360px] mx-auto px-6 md:px-10 pb-2xl">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
 
-          <article role="button" tabindex="0" onclick="openCaseModal('01')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('01');}" class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <article style="--kd:0.58s" role="button" tabindex="0" onclick="openCaseModal('01')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('01');}" class="kpi-card-anim relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
             <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
               <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">5.2M<span class="text-primary">+</span></h2>
@@ -322,7 +401,7 @@
             </div>
           </article>
 
-          <article role="button" tabindex="0" onclick="openCaseModal('01')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('01');}" class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <article style="--kd:0.66s" role="button" tabindex="0" onclick="openCaseModal('01')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('01');}" class="kpi-card-anim relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
             <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
               <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">0.<span class="text-primary">843</span></h2>
@@ -332,7 +411,7 @@
             </div>
           </article>
 
-          <article role="button" tabindex="0" onclick="openCaseModal('02')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('02');}" class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <article style="--kd:0.74s" role="button" tabindex="0" onclick="openCaseModal('02')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('02');}" class="kpi-card-anim relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
             <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
               <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">300K<span class="text-primary">+</span></h2>
@@ -342,7 +421,7 @@
             </div>
           </article>
 
-          <article role="button" tabindex="0" onclick="openCaseModal('03')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('03');}" class="relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <article style="--kd:0.82s" role="button" tabindex="0" onclick="openCaseModal('03')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('03');}" class="kpi-card-anim relative border border-outline bg-surface p-xl rounded-none flex flex-col justify-between h-full cursor-pointer hover:border-primary hover:bg-surface-container focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
             <div class="absolute top-0 right-0 w-10 border-t-2 border-primary" aria-hidden="true"></div>
             <header class="mb-md">
               <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums leading-none">40.<span class="text-primary">5K</span></h2>
@@ -971,6 +1050,40 @@
       });
     }, { threshold: 0.08 });
     revealEls.forEach(el => revObserver.observe(el));
+
+    // Swiss landing curtain (000 -> 100) + orchestrated hero reveal
+    (function runLandingIntro() {
+      const curtain = document.getElementById('intro-curtain');
+      const numEl = document.getElementById('curtain-num');
+      const fillEl = document.getElementById('curtain-fill');
+      const start = performance.now();
+      const dur = 780;
+      let finished = false;
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+        if (numEl) numEl.textContent = '100';
+        if (fillEl) fillEl.style.width = '100%';
+        setTimeout(() => {
+          if (curtain) curtain.classList.add('is-done');
+          document.documentElement.classList.add('site-ready');
+        }, 120);
+      }
+
+      function tick(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const pct = Math.round(eased * 100);
+        if (numEl) numEl.textContent = String(pct).padStart(3, '0');
+        if (fillEl) fillEl.style.width = pct + '%';
+        if (t < 1) requestAnimationFrame(tick);
+        else finish();
+      }
+
+      requestAnimationFrame(tick);
+      setTimeout(finish, 1800);
+    })();
   </script>
 </body>
 </html>
