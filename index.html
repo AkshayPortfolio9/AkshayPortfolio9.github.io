@@ -435,12 +435,12 @@
       }
     }
 
-    /* Swiss Viewfinder Crosshair + Trailing Brackets Cursor (Desktop fine-pointer only) */
+    /* Swiss Viewfinder Crosshair + Trailing Brackets Cursor (Desktop / Trackpad) */
     #cursor-dot,
     #cursor-vf {
       display: none;
     }
-    @media (pointer: fine) and (hover: hover) {
+    @media (any-pointer: fine) {
       html.has-custom-cursor,
       html.has-custom-cursor * {
         cursor: none !important;
@@ -1305,6 +1305,15 @@
     <span id="toastText" class="font-body text-body-md text-on-surface">Resume-AkshayTiwari.pdf</span>
   </div>
 
+  <!-- Swiss Viewfinder Custom Cursor Elements (must appear before script) -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-vf" aria-hidden="true">
+    <span class="cv-tl"></span>
+    <span class="cv-tr"></span>
+    <span class="cv-bl"></span>
+    <span class="cv-br"></span>
+  </div>
+
   <script>
     const CASE_STUDIES = {
       '01': {
@@ -1635,9 +1644,8 @@
       setTimeout(finish, 1800);
     })();
 
-    // Swiss Viewfinder Crosshair + Trailing Brackets Cursor (Desktop fine-pointer only)
+    // Swiss Viewfinder Crosshair + Trailing Brackets Cursor (Desktop / Trackpad)
     (function initSwissCursor() {
-      if (!window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
       const dot = document.getElementById('cursor-dot');
       const vf = document.getElementById('cursor-vf');
       if (!dot || !vf) return;
@@ -1647,10 +1655,9 @@
       let active = false;
       const interactiveSel = 'a, button, [role="button"], .project-card, .kpi-card-anim, .hero-char';
 
-      document.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        mx = e.clientX;
-        my = e.clientY;
+      function handleMove(x, y, target) {
+        mx = x;
+        my = y;
         if (!active) {
           active = true;
           vx = mx;
@@ -1660,13 +1667,21 @@
           vf.classList.add('is-visible');
         }
         dot.style.transform = 'translate3d(' + mx + 'px, ' + my + 'px, 0)';
-        const isOverInteractive = !!(e.target && e.target.closest && e.target.closest(interactiveSel));
+        const isOverInteractive = !!(target && target.closest && target.closest(interactiveSel));
         dot.classList.toggle('is-hover', isOverInteractive);
         vf.classList.toggle('is-hover', isOverInteractive);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        handleMove(e.clientX, e.clientY, e.target);
       }, { passive: true });
 
-      document.addEventListener('pointerdown', () => vf.classList.add('is-down'), { passive: true });
-      document.addEventListener('pointerup', () => vf.classList.remove('is-down'), { passive: true });
+      window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') return;
+        vf.classList.add('is-down');
+      }, { passive: true });
+      window.addEventListener('pointerup', () => vf.classList.remove('is-down'), { passive: true });
       document.addEventListener('mouseleave', () => {
         dot.classList.remove('is-visible');
         vf.classList.remove('is-visible');
@@ -1679,22 +1694,15 @@
       });
 
       function loop() {
-        vx += (mx - vx) * 0.18;
-        vy += (my - vy) * 0.18;
-        vf.style.transform = 'translate3d(' + vx.toFixed(2) + 'px, ' + vy.toFixed(2) + 'px, 0)';
+        if (active) {
+          vx += (mx - vx) * 0.18;
+          vy += (my - vy) * 0.18;
+          vf.style.transform = 'translate3d(' + vx.toFixed(2) + 'px, ' + vy.toFixed(2) + 'px, 0)';
+        }
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
     })();
   </script>
-
-  <!-- Swiss Viewfinder Custom Cursor Elements -->
-  <div id="cursor-dot" aria-hidden="true"></div>
-  <div id="cursor-vf" aria-hidden="true">
-    <span class="cv-tl"></span>
-    <span class="cv-tr"></span>
-    <span class="cv-bl"></span>
-    <span class="cv-br"></span>
-  </div>
 </body>
 </html>
