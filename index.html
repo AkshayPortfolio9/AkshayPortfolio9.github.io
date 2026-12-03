@@ -521,6 +521,37 @@
         display: none;
       }
     }
+
+    /* Live Cursor-Following BI Dashboard Preview Card */
+    #work-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 368px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity;
+      transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 180ms ease;
+    }
+    #work-preview.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .work-preview-inner {
+      background: var(--c-surface);
+      border: 1px solid var(--c-primary);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+      transform: scale(0.95);
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #work-preview.is-visible .work-preview-inner {
+      transform: scale(1);
+    }
+    @media (hover: none), (max-width: 1023px) {
+      #work-preview { display: none !important; }
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -835,7 +866,7 @@
         </div>
       </section>
 
-      <!-- 4. FEATURED CASE STUDIES SECTION ("SELECTED WORK" WITH FILTER BAR + 2x2 GRID) -->
+      <!-- 4. FEATURED CASE STUDIES SECTION ("SELECTED WORK" — EXECUTIVE REPORT ROWS + LIVE HOVER BI PREVIEW) -->
       <section id="work" class="max-w-[1360px] mx-auto px-6 md:px-10 py-3xl border-t border-outline reveal">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
           <div>
@@ -843,196 +874,159 @@
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">SELECTED WORK</h2>
           </div>
           <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
-            Production analytics, predictive modeling, and executive BI systems built on multi-million-row datasets.
+            End-to-end Data Analytics case studies — SQL pipelines, Python EDA, and executive Power BI dashboards built on real operational datasets.
           </p>
         </div>
 
-        <!-- Sharp 0px-Radius Filter Bar -->
-        <div class="flex flex-wrap items-center gap-sm mb-2xl pb-lg border-b border-outline" role="tablist" aria-label="Filter case studies by skill">
-          <button type="button" onclick="filterProjects('ALL', this)" data-filter="ALL" class="filter-btn bg-primary text-on-primary border border-primary px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change">ALL</button>
-          <button type="button" onclick="filterProjects('POWER BI', this)" data-filter="POWER BI" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">POWER BI</button>
-          <button type="button" onclick="filterProjects('SQL', this)" data-filter="SQL" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">SQL</button>
-          <button type="button" onclick="filterProjects('PYTHON', this)" data-filter="PYTHON" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">PYTHON</button>
-          <button type="button" onclick="filterProjects('ML', this)" data-filter="ML" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">ML</button>
+        <!-- Sharp 0px-Radius Data Analyst Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-md mb-xl pb-lg border-b border-outline">
+          <div class="flex flex-wrap items-center gap-sm" role="tablist" aria-label="Filter case studies by skill">
+            <button type="button" onclick="filterProjects('ALL', this)" data-filter="ALL" class="filter-btn bg-primary text-on-primary border border-primary px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change">ALL</button>
+            <button type="button" onclick="filterProjects('POWER BI', this)" data-filter="POWER BI" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">POWER BI</button>
+            <button type="button" onclick="filterProjects('SQL', this)" data-filter="SQL" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">SQL</button>
+            <button type="button" onclick="filterProjects('PYTHON', this)" data-filter="PYTHON" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">PYTHON</button>
+            <button type="button" onclick="filterProjects('EXCEL', this)" data-filter="EXCEL" class="filter-btn bg-surface text-on-surface-muted border border-outline px-md py-sm rounded-none font-label text-label-micro uppercase tracking-widest transition-colors duration-state-change hover:border-primary hover:text-on-surface">EXCEL / KOBO</button>
+          </div>
+          <span class="hidden lg:inline-flex items-center gap-xs font-label text-label-micro text-on-surface-muted uppercase tracking-widest">
+            <span class="status-dot inline-block w-2 h-2 bg-primary" aria-hidden="true"></span>
+            HOVER ANY ROW FOR LIVE DASHBOARD PREVIEW
+          </span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch">
+        <!-- Executive Report Rows -->
+        <div class="flex flex-col border-b border-outline">
 
-          <!-- Case Study 01 -->
-          <article data-tags="ALL,PYTHON,ML,SQL,POWER BI" class="project-card bracket-hover border border-outline bg-surface p-xl rounded-none flex flex-col justify-between gap-lg h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container">
-            <div class="flex flex-col gap-md">
-              <header class="flex items-start justify-between gap-md">
-                <div>
-                  <span class="font-label text-label-mono text-primary uppercase block mb-sm">01 // PREDICTIVE ML</span>
-                  <h3 class="font-title text-headline-md text-on-surface">Indian Railway Delay Prediction</h3>
-                </div>
-                <span class="font-label text-label-micro text-primary uppercase border border-primary px-sm py-xs tabular-nums shrink-0">0.843 ROC-AUC</span>
-              </header>
-
-              <div class="border border-outline bg-surface-container p-md">
-                <div class="flex items-center justify-between mb-sm">
-                  <span class="font-label text-label-micro text-on-surface-muted uppercase">ROC CURVE · 5.2M+ RECORDS</span>
-                  <span class="font-label text-label-micro text-primary uppercase tabular-nums">81% ACC · 16.3M MAE</span>
-                </div>
-                <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="ROC Curve visualization showing 0.843 AUC">
-                  <line x1="12" y1="60" x2="308" y2="60" stroke="var(--c-outline)" stroke-width="1"></line>
-                  <line x1="12" y1="8" x2="12" y2="60" stroke="var(--c-outline)" stroke-width="1"></line>
-                  <line x1="12" y1="60" x2="308" y2="8" stroke="var(--c-outline-bright)" stroke-width="1" stroke-dasharray="3 3"></line>
-                  <path class="draw-line" d="M 12 60 Q 34 18, 110 12 T 308 8" fill="none" stroke="var(--c-primary)" stroke-width="2"></path>
-                  <circle cx="88" cy="15" r="3" fill="var(--c-on-surface)"></circle>
-                </svg>
+          <!-- Report Row 01 -->
+          <article data-tags="ALL,PYTHON,SQL,POWER BI,ML" data-preview="01" role="button" tabindex="0" onclick="openCaseModal('01')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('01');}" class="project-card work-row bracket-hover group border-t border-outline bg-surface px-md md:px-xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-center cursor-pointer transition-colors duration-state-change hover:bg-surface-container">
+            <div class="lg:col-span-5 flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-label text-label-mono text-primary uppercase">01 // TRANSPORT ANALYTICS</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">· 5.2M+ ROWS</span>
               </div>
-
+              <h3 class="font-title text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change">Indian Railway Delay Pattern &amp; Punctuality Analysis</h3>
               <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                Analysed 5.2M+ real train records across 90 trains and 480 stations (50.4% OTP vs 85% benchmark) and built a Random Forest classifier (0.843 ROC-AUC) plus a 16.3-min MAE duration regressor.
+                Analysed 5.2M+ train logs across 90 trains &amp; 480 stations (50.4% OTP vs 85% target) to isolate delay hotspots in SQL, Python &amp; Power BI.
               </p>
             </div>
 
-            <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-outline">
-              <div class="flex flex-wrap items-center gap-sm">
-                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">PYTHON</span>
-                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SCIKIT-LEARN</span>
-                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
-                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">POWER BI</span>
+            <div class="lg:col-span-4 flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-micro text-primary uppercase border border-primary px-sm py-xs tabular-nums">50.4% OTP</span>
+                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums">480 STATIONS</span>
+                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums">₹2,000 Cr GAP</span>
               </div>
-              <button type="button" onclick="openCaseModal('01')" class="group inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase hover:text-on-surface transition-colors duration-state-change">
-                <span>VIEW CASE STUDY</span>
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">POWER BI</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">PYTHON</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 flex items-center lg:justify-end gap-md">
+              <span class="inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase group-hover:text-on-surface transition-colors duration-state-change">
+                <span>OPEN REPORT</span>
                 <span class="transition-transform duration-link-shift ease-link-shift group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-            </footer>
+              </span>
+            </div>
           </article>
 
-          <!-- Case Study 02 -->
-          <article data-tags="ALL,POWER BI,SQL" class="project-card bracket-hover border border-outline bg-surface p-xl rounded-none flex flex-col justify-between gap-lg h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container">
-            <div class="flex flex-col gap-md">
-              <header class="flex items-start justify-between gap-md">
-                <div>
-                  <span class="font-label text-label-mono text-primary uppercase block mb-sm">02 // FINTECH BI</span>
-                  <h3 class="font-title text-headline-md text-on-surface">PhonePe Financial Analytics Report</h3>
-                </div>
-                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums shrink-0">300K+ TXNS</span>
-              </header>
-
-              <div class="border border-outline bg-surface-container p-md">
-                <div class="flex items-center justify-between mb-sm">
-                  <span class="font-label text-label-micro text-on-surface-muted uppercase">INSURANCE · LOANS · TRANSFERS · BILLS</span>
-                  <span class="font-label text-label-micro text-primary uppercase tabular-nums">4 SERVICE LINES</span>
-                </div>
-                <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="Transaction volume bar chart">
-                  <rect class="grow-bar" style="--bd:0.08s" x="8" y="34" width="28" height="26" fill="var(--c-outline)"></rect>
-                  <rect class="grow-bar" style="--bd:0.14s" x="46" y="26" width="28" height="34" fill="var(--c-outline-bright)"></rect>
-                  <rect class="grow-bar" style="--bd:0.20s" x="84" y="22" width="28" height="38" fill="var(--c-outline-bright)"></rect>
-                  <rect class="grow-bar" style="--bd:0.26s" x="122" y="14" width="28" height="46" fill="var(--c-on-surface)"></rect>
-                  <rect class="grow-bar" style="--bd:0.32s" x="160" y="18" width="28" height="42" fill="var(--c-outline-bright)"></rect>
-                  <rect class="grow-bar" style="--bd:0.38s" x="198" y="8" width="28" height="52" fill="var(--c-primary)"></rect>
-                  <rect class="grow-bar" style="--bd:0.44s" x="236" y="12" width="28" height="48" fill="var(--c-on-surface)"></rect>
-                  <rect class="grow-bar" style="--bd:0.50s" x="274" y="4" width="28" height="56" fill="var(--c-primary)"></rect>
-                </svg>
+          <!-- Report Row 02 -->
+          <article data-tags="ALL,POWER BI,SQL,EXCEL" data-preview="02" role="button" tabindex="0" onclick="openCaseModal('02')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('02');}" class="project-card work-row bracket-hover group border-t border-outline bg-surface px-md md:px-xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-center cursor-pointer transition-colors duration-state-change hover:bg-surface-container">
+            <div class="lg:col-span-5 flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-label text-label-mono text-primary uppercase">02 // FINTECH BI</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">· 300K+ TXNS</span>
               </div>
-
+              <h3 class="font-title text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change">PhonePe Financial Analytics Dashboard</h3>
               <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                Designed an end-to-end financial analytics suite over 300K PhonePe transactions across Insurance, Loans, Money Transfers, and Recharge &amp; Bills, uncovering failure drivers and monthly revenue trends.
+                End-to-end BI suite across Insurance, Loans, Money Transfers &amp; Bills uncovering payment failure drivers and monthly revenue trends.
               </p>
             </div>
 
-            <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-outline">
-              <div class="flex flex-wrap items-center gap-sm">
+            <div class="lg:col-span-4 flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-micro text-primary uppercase border border-primary px-sm py-xs tabular-nums">300K+ TXNS</span>
+                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums">4 SERVICE LINES</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-xs">
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">POWER BI</span>
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">EXCEL</span>
               </div>
-              <button type="button" onclick="openCaseModal('02')" class="group inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase hover:text-on-surface transition-colors duration-state-change">
-                <span>VIEW CASE STUDY</span>
+            </div>
+
+            <div class="lg:col-span-3 flex items-center lg:justify-end gap-md">
+              <span class="inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase group-hover:text-on-surface transition-colors duration-state-change">
+                <span>OPEN REPORT</span>
                 <span class="transition-transform duration-link-shift ease-link-shift group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-            </footer>
+              </span>
+            </div>
           </article>
 
-          <!-- Case Study 03 -->
-          <article data-tags="ALL,POWER BI,SQL" class="project-card bracket-hover border border-outline bg-surface p-xl rounded-none flex flex-col justify-between gap-lg h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container">
-            <div class="flex flex-col gap-md">
-              <header class="flex items-start justify-between gap-md">
-                <div>
-                  <span class="font-label text-label-mono text-primary uppercase block mb-sm">03 // MOBILITY BI</span>
-                  <h3 class="font-title text-headline-md text-on-surface">OLA Ride Analytics Report</h3>
-                </div>
-                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums shrink-0">40.5K BOOKINGS</span>
-              </header>
-
-              <div class="border border-outline bg-surface-container p-md">
-                <div class="flex items-center justify-between mb-sm">
-                  <span class="font-label text-label-micro text-on-surface-muted uppercase">CANCELLATIONS · REVENUE · SATISFACTION</span>
-                  <span class="font-label text-label-micro text-primary uppercase tabular-nums">DAX KPIs</span>
-                </div>
-                <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="Hourly demand and cancellation trend sparkline">
-                  <line x1="0" y1="58" x2="320" y2="58" stroke="var(--c-outline)" stroke-width="1"></line>
-                  <polyline class="draw-line" points="8,50 48,44 88,20 128,36 168,42 208,14 248,24 288,38 312,32" fill="none" stroke="var(--c-on-surface)" stroke-width="1.8"></polyline>
-                  <polyline class="draw-line" style="transition-delay:0.32s" points="8,54 48,52 88,34 128,48 168,50 208,28 248,38 288,48 312,44" fill="none" stroke="var(--c-primary)" stroke-width="1.5"></polyline>
-                  <circle cx="208" cy="14" r="3" fill="var(--c-primary)"></circle>
-                </svg>
+          <!-- Report Row 03 -->
+          <article data-tags="ALL,POWER BI,SQL,EXCEL" data-preview="03" role="button" tabindex="0" onclick="openCaseModal('03')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('03');}" class="project-card work-row bracket-hover group border-t border-outline bg-surface px-md md:px-xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-center cursor-pointer transition-colors duration-state-change hover:bg-surface-container">
+            <div class="lg:col-span-5 flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-label text-label-mono text-primary uppercase">03 // MOBILITY BI</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">· 40.5K BOOKINGS</span>
               </div>
-
+              <h3 class="font-title text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change">OLA Ride Bookings &amp; Cancellation Analytics</h3>
               <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                Analysed 40.5K OLA ride bookings across vehicle categories and payment methods using Power BI, DAX, and SQL to diagnose booking cancellations, revenue tracking, and rider satisfaction.
+                Diagnosed ride cancellations, payment-method revenue splits, and rider satisfaction across vehicle tiers using Power BI, DAX &amp; SQL.
               </p>
             </div>
 
-            <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-outline">
-              <div class="flex flex-wrap items-center gap-sm">
+            <div class="lg:col-span-4 flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-micro text-primary uppercase border border-primary px-sm py-xs tabular-nums">40.5K RIDES</span>
+                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums">CUSTOM DAX KPIs</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-xs">
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">POWER BI</span>
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">DAX</span>
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
               </div>
-              <button type="button" onclick="openCaseModal('03')" class="group inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase hover:text-on-surface transition-colors duration-state-change">
-                <span>VIEW CASE STUDY</span>
+            </div>
+
+            <div class="lg:col-span-3 flex items-center lg:justify-end gap-md">
+              <span class="inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase group-hover:text-on-surface transition-colors duration-state-change">
+                <span>OPEN REPORT</span>
                 <span class="transition-transform duration-link-shift ease-link-shift group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-            </footer>
+              </span>
+            </div>
           </article>
 
-          <!-- Case Study 04 -->
-          <article data-tags="ALL,SQL,PYTHON" class="project-card bracket-hover border border-outline bg-surface p-xl rounded-none flex flex-col justify-between gap-lg h-full transition-colors duration-state-change ease-state-change hover:bg-surface-container">
-            <div class="flex flex-col gap-md">
-              <header class="flex items-start justify-between gap-md">
-                <div>
-                  <span class="font-label text-label-mono text-primary uppercase block mb-sm">04 // FIELD DATA SYSTEMS</span>
-                  <h3 class="font-title text-headline-md text-on-surface">Field Survey QA &amp; Onboarding Portal</h3>
-                </div>
-                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums shrink-0">IKAAI INDIA</span>
-              </header>
-
-              <div class="border border-outline bg-surface-container p-md">
-                <div class="flex items-center justify-between mb-sm">
-                  <span class="font-label text-label-micro text-on-surface-muted uppercase">CHILDFUND · PRATYANA · AKRSP</span>
-                  <span class="font-label text-label-micro text-primary uppercase tabular-nums">LIVE PORTAL</span>
-                </div>
-                <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="Survey QA pipeline visualization">
-                  <rect class="slide-bar" style="--bd:0.08s" x="10" y="20" width="54" height="10" fill="var(--c-outline-bright)"></rect>
-                  <rect class="slide-bar" style="--bd:0.14s" x="70" y="20" width="54" height="10" fill="var(--c-on-surface)"></rect>
-                  <rect class="slide-bar" style="--bd:0.20s" x="130" y="20" width="54" height="10" fill="var(--c-on-surface)"></rect>
-                  <rect class="slide-bar" style="--bd:0.26s" x="190" y="20" width="54" height="10" fill="var(--c-primary)"></rect>
-                  <rect class="slide-bar" style="--bd:0.32s" x="250" y="20" width="58" height="10" fill="var(--c-primary)"></rect>
-                  <rect class="slide-bar" style="--bd:0.38s" x="10" y="42" width="114" height="10" fill="var(--c-outline)"></rect>
-                  <rect class="slide-bar" style="--bd:0.44s" x="130" y="42" width="178" height="10" fill="var(--c-on-surface)"></rect>
-                </svg>
+          <!-- Report Row 04 -->
+          <article data-tags="ALL,SQL,EXCEL,PYTHON" data-preview="04" role="button" tabindex="0" onclick="openCaseModal('04')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('04');}" class="project-card work-row bracket-hover group border-t border-outline bg-surface px-md md:px-xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-center cursor-pointer transition-colors duration-state-change hover:bg-surface-container">
+            <div class="lg:col-span-5 flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-label text-label-mono text-primary uppercase">04 // FIELD DATA SYSTEMS</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase">· IKAAI INDIA</span>
               </div>
-
+              <h3 class="font-title text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change">Field Survey QA &amp; Ikaai Library Portal</h3>
               <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                Built Kobo Toolbox survey instruments for ChildFund India, Pratyana, and AKRSP, audited field uploads, and built the Ikaai Library Portal with role-based modules, grading, and chat on Supabase.
+                Built Kobo Toolbox survey instruments for ChildFund India, Pratyana &amp; AKRSP, audited field uploads, and shipped a Supabase SQL portal.
               </p>
             </div>
 
-            <footer class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-outline">
-              <div class="flex flex-wrap items-center gap-sm">
+            <div class="lg:col-span-4 flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-micro text-primary uppercase border border-primary px-sm py-xs tabular-nums">3 LIVE ORGS</span>
+                <span class="font-label text-label-micro text-on-surface uppercase border border-outline px-sm py-xs tabular-nums">LIVE PORTAL</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-xs">
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">KOBO TOOLBOX</span>
                 <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SUPABASE</span>
-                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">JS / SQL</span>
+                <span class="font-label text-label-micro text-on-surface-muted uppercase border border-outline px-sm py-xs">SQL</span>
               </div>
-              <button type="button" onclick="openCaseModal('04')" class="group inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase hover:text-on-surface transition-colors duration-state-change">
-                <span>VIEW CASE STUDY</span>
+            </div>
+
+            <div class="lg:col-span-3 flex items-center lg:justify-end gap-md">
+              <span class="inline-flex items-center gap-xs font-label text-label-mono text-primary uppercase group-hover:text-on-surface transition-colors duration-state-change">
+                <span>OPEN REPORT</span>
                 <span class="transition-transform duration-link-shift ease-link-shift group-hover:translate-x-1" aria-hidden="true">→</span>
-              </button>
-            </footer>
+              </span>
+            </div>
           </article>
 
         </div>
@@ -1356,6 +1350,11 @@
   <div id="resumeToast" class="hidden fixed top-20 right-6 z-50 border border-primary bg-surface px-lg py-md flex items-center gap-md" role="status" aria-live="polite">
     <span id="toastBadge" class="font-label text-label-micro text-primary uppercase">READY</span>
     <span id="toastText" class="font-body text-body-md text-on-surface">Resume-AkshayTiwari.pdf</span>
+  </div>
+
+  <!-- Floating Live BI Dashboard Hover Preview (Desktop) -->
+  <div id="work-preview" aria-hidden="true">
+    <div id="work-preview-content" class="work-preview-inner p-md"></div>
   </div>
 
   <!-- Swiss Viewfinder Custom Cursor Elements (must appear before script) -->
@@ -1762,6 +1761,186 @@
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
+    })();
+
+    // Live Cursor-Following BI Dashboard Preview for Selected Work rows
+    (function initWorkPreview() {
+      const box = document.getElementById('work-preview');
+      const content = document.getElementById('work-preview-content');
+      if (!box || !content) return;
+
+      const PREVIEWS = {
+        '01': {
+          header: 'POWER BI // INDIAN RAILWAYS',
+          badge: '5.2M+ ROWS',
+          kpis: [
+            { l: 'ON-TIME', v: '50.4%' },
+            { l: 'TARGET', v: '85.0%' },
+            { l: 'STATIONS', v: '480' }
+          ],
+          chart:
+            '<svg viewBox="0 0 320 110" class="w-full h-28">' +
+            '<line x1="12" y1="92" x2="308" y2="92" stroke="var(--c-outline)" stroke-width="1"/>' +
+            '<line x1="12" y1="24" x2="308" y2="24" stroke="var(--c-outline-bright)" stroke-width="1" stroke-dasharray="3 3"/>' +
+            '<text x="262" y="19" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">85% TARGET</text>' +
+            '<rect x="18" y="56" width="22" height="36" fill="var(--c-outline-bright)"/>' +
+            '<rect x="48" y="48" width="22" height="44" fill="var(--c-on-surface)" opacity="0.65"/>' +
+            '<rect x="78" y="40" width="22" height="52" fill="var(--c-primary)" opacity="0.85"/>' +
+            '<rect x="108" y="34" width="22" height="58" fill="var(--c-primary)"/>' +
+            '<rect x="138" y="52" width="22" height="40" fill="var(--c-outline-bright)"/>' +
+            '<rect x="168" y="60" width="22" height="32" fill="var(--c-outline)"/>' +
+            '<rect x="198" y="44" width="22" height="48" fill="var(--c-on-surface)" opacity="0.7"/>' +
+            '<rect x="228" y="30" width="22" height="62" fill="var(--c-primary)"/>' +
+            '<rect x="258" y="50" width="22" height="42" fill="var(--c-outline-bright)"/>' +
+            '<path d="M 28 74 Q 90 36, 150 48 T 296 28" fill="none" stroke="var(--c-on-surface)" stroke-width="2"/>' +
+            '<circle cx="296" cy="28" r="3.5" fill="var(--c-primary)"/>' +
+            '</svg>',
+          footer: 'DELAY HOTSPOTS · 90 TRAINS · CLICK FOR FULL REPORT'
+        },
+        '02': {
+          header: 'POWER BI // PHONEPE FINTECH',
+          badge: '300K+ TXNS',
+          kpis: [
+            { l: 'VOLUME', v: '300K+' },
+            { l: 'SERVICES', v: '4 LINES' },
+            { l: 'STACK', v: 'BI + SQL' }
+          ],
+          chart:
+            '<svg viewBox="0 0 320 110" class="w-full h-28">' +
+            '<line x1="12" y1="92" x2="308" y2="92" stroke="var(--c-outline)" stroke-width="1"/>' +
+            '<rect x="16" y="54" width="28" height="38" fill="var(--c-outline)"/>' +
+            '<rect x="52" y="42" width="28" height="50" fill="var(--c-outline-bright)"/>' +
+            '<rect x="88" y="36" width="28" height="56" fill="var(--c-on-surface)" opacity="0.75"/>' +
+            '<rect x="124" y="24" width="28" height="68" fill="var(--c-on-surface)"/>' +
+            '<rect x="160" y="32" width="28" height="60" fill="var(--c-outline-bright)"/>' +
+            '<rect x="196" y="16" width="28" height="76" fill="var(--c-primary)"/>' +
+            '<rect x="232" y="22" width="28" height="70" fill="var(--c-on-surface)"/>' +
+            '<rect x="268" y="10" width="28" height="82" fill="var(--c-primary)"/>' +
+            '<text x="16" y="104" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">INSURANCE</text>' +
+            '<text x="104" y="104" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">LOANS</text>' +
+            '<text x="176" y="104" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">TRANSFERS</text>' +
+            '<text x="264" y="104" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">BILLS</text>' +
+            '</svg>',
+          footer: 'FAILURE DRIVERS & REVENUE · CLICK FOR FULL REPORT'
+        },
+        '03': {
+          header: 'POWER BI // OLA MOBILITY',
+          badge: '40.5K RIDES',
+          kpis: [
+            { l: 'BOOKINGS', v: '40.5K' },
+            { l: 'METRICS', v: 'DAX KPI' },
+            { l: 'FOCUS', v: 'CANCELS' }
+          ],
+          chart:
+            '<svg viewBox="0 0 320 110" class="w-full h-28">' +
+            '<line x1="12" y1="92" x2="308" y2="92" stroke="var(--c-outline)" stroke-width="1"/>' +
+            '<line x1="12" y1="54" x2="308" y2="54" stroke="var(--c-outline)" stroke-width="0.7" stroke-dasharray="2 4"/>' +
+            '<polygon points="16,74 58,64 100,28 142,50 184,58 226,18 268,34 304,44 304,92 16,92" fill="var(--c-primary)" opacity="0.12"/>' +
+            '<polyline points="16,74 58,64 100,28 142,50 184,58 226,18 268,34 304,44" fill="none" stroke="var(--c-on-surface)" stroke-width="2"/>' +
+            '<polyline points="16,84 58,80 100,56 142,72 184,76 226,42 268,60 304,68" fill="none" stroke="var(--c-primary)" stroke-width="2" stroke-dasharray="4 3"/>' +
+            '<circle cx="226" cy="18" r="4" fill="var(--c-primary)"/>' +
+            '<text x="234" y="18" fill="var(--c-primary)" font-size="8" font-family="JetBrains Mono">PEAK DEMAND</text>' +
+            '</svg>',
+          footer: 'BOOKINGS VS CANCELLATIONS · CLICK FOR FULL REPORT'
+        },
+        '04': {
+          header: 'DATA QA // IKAAI INDIA',
+          badge: 'LIVE PORTAL',
+          kpis: [
+            { l: 'ORGS', v: '3 LIVE' },
+            { l: 'SURVEY', v: 'KOBO' },
+            { l: 'DB', v: 'PGSQL' }
+          ],
+          chart:
+            '<svg viewBox="0 0 320 110" class="w-full h-28">' +
+            '<text x="12" y="22" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">CHILDFUND INDIA · QA AUDIT</text>' +
+            '<rect x="12" y="28" width="296" height="10" fill="var(--c-surface-container)"/>' +
+            '<rect x="12" y="28" width="278" height="10" fill="var(--c-primary)"/>' +
+            '<text x="12" y="56" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">PRATYANA · FIELD UPLOADS</text>' +
+            '<rect x="12" y="62" width="296" height="10" fill="var(--c-surface-container)"/>' +
+            '<rect x="12" y="62" width="256" height="10" fill="var(--c-on-surface)"/>' +
+            '<text x="12" y="90" fill="var(--c-on-surface-muted)" font-size="8" font-family="JetBrains Mono">AKRSP &amp; LIBRARY PORTAL</text>' +
+            '<rect x="12" y="96" width="296" height="10" fill="var(--c-surface-container)"/>' +
+            '<rect x="12" y="96" width="286" height="10" fill="var(--c-primary)"/>' +
+            '</svg>',
+          footer: 'KOBO TOOLBOX & SUPABASE · CLICK FOR FULL REPORT'
+        }
+      };
+
+      function renderPreview(id) {
+        const p = PREVIEWS[id];
+        if (!p) return;
+        content.innerHTML =
+          '<div class="flex items-center justify-between pb-sm mb-sm border-b border-outline">' +
+            '<span class="inline-flex items-center gap-xs font-label text-label-micro text-primary uppercase">' +
+              '<span class="status-dot inline-block w-1.5 h-1.5 bg-primary"></span>' + p.header +
+            '</span>' +
+            '<span class="font-label text-label-micro text-on-surface uppercase border border-outline px-xs py-0.5 tabular-nums">' + p.badge + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-xs mb-sm">' +
+            p.kpis.map(k =>
+              '<div class="border border-outline bg-surface-container px-sm py-xs">' +
+                '<span class="font-label text-[9px] text-on-surface-muted uppercase block">' + k.l + '</span>' +
+                '<span class="font-title text-body-md font-semibold text-on-surface tabular-nums">' + k.v + '</span>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+          '<div class="border border-outline bg-surface-container p-xs mb-sm">' + p.chart + '</div>' +
+          '<div class="font-label text-[9px] text-on-surface-muted uppercase tracking-wider flex items-center justify-between">' +
+            '<span>' + p.footer + '</span>' +
+            '<span class="text-primary">↗</span>' +
+          '</div>';
+      }
+
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      let showing = false;
+      let currentId = null;
+
+      function positionFromMouse(x, y) {
+        const w = 368;
+        const h = 260;
+        const pad = 22;
+        const left = (x + pad + w > window.innerWidth - 12) ? Math.max(12, x - w - pad) : x + pad;
+        const top = Math.min(Math.max(12, y - h * 0.45), window.innerHeight - h - 12);
+        tx = left;
+        ty = top;
+      }
+
+      document.querySelectorAll('.work-row[data-preview]').forEach(row => {
+        row.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch') return;
+          const id = row.getAttribute('data-preview');
+          if (id !== currentId) {
+            currentId = id;
+            renderPreview(id);
+          }
+          positionFromMouse(e.clientX, e.clientY);
+          if (!showing) {
+            cx = tx;
+            cy = ty;
+            showing = true;
+            box.classList.add('is-visible');
+          }
+        });
+        row.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          positionFromMouse(e.clientX, e.clientY);
+        }, { passive: true });
+        row.addEventListener('pointerleave', () => {
+          showing = false;
+          box.classList.remove('is-visible');
+        });
+      });
+
+      function animate() {
+        if (showing) {
+          cx += (tx - cx) * 0.16;
+          cy += (ty - cy) * 0.16;
+          box.style.transform = 'translate3d(' + cx.toFixed(1) + 'px, ' + cy.toFixed(1) + 'px, 0)';
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
     })();
   </script>
 </body>
