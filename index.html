@@ -494,11 +494,12 @@
         margin-left: -15px;
         margin-top: -15px;
         border-radius: 9999px;
+        border: 1.5px solid var(--c-outline-bright);
         pointer-events: none;
         z-index: 9998;
         opacity: 0;
         will-change: transform, opacity;
-        transition: opacity 180ms ease, width 200ms cubic-bezier(0.16, 1, 0.3, 1), height 200ms cubic-bezier(0.16, 1, 0.3, 1), margin 200ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 180ms ease, border-color 150ms ease, width 200ms cubic-bezier(0.16, 1, 0.3, 1), height 200ms cubic-bezier(0.16, 1, 0.3, 1), margin 200ms cubic-bezier(0.16, 1, 0.3, 1);
       }
       #cursor-vf.is-visible {
         opacity: 1;
@@ -508,6 +509,7 @@
         height: 46px;
         margin-left: -23px;
         margin-top: -23px;
+        border-color: var(--c-primary);
       }
       #cursor-vf.is-down {
         width: 22px;
@@ -516,21 +518,8 @@
         margin-top: -11px;
       }
       #cursor-vf span {
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        border-color: var(--c-outline-bright);
-        transition: border-color 150ms ease, width 180ms ease, height 180ms ease;
+        display: none;
       }
-      #cursor-vf.is-hover span {
-        width: 16px;
-        height: 16px;
-        border-color: var(--c-primary);
-      }
-      #cursor-vf .cv-tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 100%; }
-      #cursor-vf .cv-tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 100%; }
-      #cursor-vf .cv-bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 100%; }
-      #cursor-vf .cv-br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 100%; }
     }
   </style>
 </head>
