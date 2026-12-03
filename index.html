@@ -453,7 +453,6 @@
     #cursor-vf {
       display: none;
     }
-    @media (pointer: fine) and (hover: hover) {
     @media (any-pointer: fine) {
       html.has-custom-cursor,
       html.has-custom-cursor * {
@@ -468,6 +467,7 @@
         height: 6px;
         margin-left: -3px;
         margin-top: -3px;
+        border-radius: 9999px;
         background: var(--c-primary);
         pointer-events: none;
         z-index: 9999;
@@ -489,10 +489,11 @@
         position: fixed;
         top: 0;
         left: 0;
-        width: 28px;
-        height: 28px;
-        margin-left: -14px;
-        margin-top: -14px;
+        width: 30px;
+        height: 30px;
+        margin-left: -15px;
+        margin-top: -15px;
+        border-radius: 9999px;
         pointer-events: none;
         z-index: 9998;
         opacity: 0;
@@ -503,10 +504,10 @@
         opacity: 1;
       }
       #cursor-vf.is-hover {
-        width: 44px;
-        height: 44px;
-        margin-left: -22px;
-        margin-top: -22px;
+        width: 46px;
+        height: 46px;
+        margin-left: -23px;
+        margin-top: -23px;
       }
       #cursor-vf.is-down {
         width: 22px;
@@ -516,20 +517,20 @@
       }
       #cursor-vf span {
         position: absolute;
-        width: 7px;
-        height: 7px;
+        width: 10px;
+        height: 10px;
         border-color: var(--c-outline-bright);
         transition: border-color 150ms ease, width 180ms ease, height 180ms ease;
       }
       #cursor-vf.is-hover span {
-        width: 10px;
-        height: 10px;
+        width: 16px;
+        height: 16px;
         border-color: var(--c-primary);
       }
-      #cursor-vf .cv-tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; }
-      #cursor-vf .cv-tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; }
-      #cursor-vf .cv-bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; }
-      #cursor-vf .cv-br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+      #cursor-vf .cv-tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 100%; }
+      #cursor-vf .cv-tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 100%; }
+      #cursor-vf .cv-bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 100%; }
+      #cursor-vf .cv-br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 100%; }
     }
   </style>
 </head>
