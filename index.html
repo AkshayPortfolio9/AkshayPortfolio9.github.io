@@ -114,6 +114,7 @@
       --c-modal-backdrop: rgba(29, 29, 29, 0.90);
       --c-grid-line: rgba(247, 239, 220, 0.045);
       --c-hero-glow: rgba(255, 129, 158, 0.11);
+      --c-hero-shadow: rgba(0, 0, 0, 0.68);
     }
     html.light {
       color-scheme: light;
@@ -129,6 +130,7 @@
       --c-modal-backdrop: rgba(247, 239, 220, 0.92);
       --c-grid-line: rgba(29, 29, 29, 0.06);
       --c-hero-glow: rgba(201, 59, 43, 0.09);
+      --c-hero-shadow: rgba(29, 29, 29, 0.22);
     }
     body {
       transition: background-color 180ms ease-out, color 180ms ease-out;
@@ -422,16 +424,22 @@
       transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1) 0s, color 180ms ease 0s;
       transform: translateY(-8px);
     }
+    .hero-title-3d {
+      filter: drop-shadow(0 16px 24px var(--c-hero-shadow));
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
     .hero-stroke-name {
-      color: transparent;
-      -webkit-text-stroke: 2.5px var(--c-primary);
+      color: var(--c-surface);
+      -webkit-text-stroke: 3.5px var(--c-primary);
+      paint-order: stroke fill;
     }
     html.site-ready .hero-stroke-name .hero-char:hover {
       color: var(--c-primary);
     }
     @media (max-width: 640px) {
       .hero-stroke-name {
-        -webkit-text-stroke: 1.6px var(--c-primary);
+        -webkit-text-stroke: 2.2px var(--c-primary);
       }
     }
 
@@ -620,74 +628,73 @@
               DATA ANALYST · BI &amp; PREDICTIVE ML
             </span>
 
-            <!-- Dedicated Non-Intersecting Title + Planet Stage (AKSHAY · [Planet] · TIWARI) -->
-            <div class="relative w-full py-4 sm:py-6 md:py-8">
-              <h1 aria-label="AKSHAY TIWARI" class="relative z-10 w-full flex flex-col lg:flex-row items-center justify-center gap-4 sm:gap-5 lg:gap-4 xl:gap-6 select-none">
-                <!-- Left: AKSHAY -->
-                <span class="font-display uppercase tracking-normal lg:tracking-tight leading-[0.88] text-on-surface shrink-0 text-[clamp(64px,9.2vw,134px)]"><span class="hero-char-mask"><span class="hero-char" style="--cd:0.12s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.17s">K</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.22s">S</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.27s">H</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.32s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.37s">Y</span></span></span>
+            <!-- Dedicated 3D Layered Title + Oversized Planet Stage -->
+            <div class="relative w-full flex items-center justify-center py-14 sm:py-20 md:py-28">
+              <!-- Back Layer (z-0): Oversized Architectural Ringed Planet -->
+              <div class="planet-wrap absolute inset-0 z-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                <div id="planet-parallax" class="planet-parallax">
+                  <svg viewBox="0 0 460 360" class="planet-svg w-[320px] sm:w-[440px] md:w-[560px] h-auto overflow-visible">
+                    <defs>
+                      <radialGradient id="planetShade" cx="36%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#DDDAD4"></stop>
+                        <stop offset="44%" stop-color="#83807B"></stop>
+                        <stop offset="82%" stop-color="#2E2D2C"></stop>
+                        <stop offset="100%" stop-color="#181818"></stop>
+                      </radialGradient>
+                      <filter id="planetTexture" x="-10%" y="-10%" width="120%" height="120%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" result="noise"></feTurbulence>
+                        <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.22 0" in="noise" result="coloredNoise"></feColorMatrix>
+                        <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="clippedNoise"></feComposite>
+                        <feBlend mode="overlay" in="clippedNoise" in2="SourceGraphic"></feBlend>
+                      </filter>
+                      <clipPath id="frontRingClip">
+                        <rect x="0" y="180" width="460" height="180"></rect>
+                      </clipPath>
+                      <clipPath id="backRingClip">
+                        <rect x="0" y="0" width="460" height="180"></rect>
+                      </clipPath>
+                    </defs>
 
-                <!-- Center: Unobstructed Architectural Ringed Planet (Zero Letter Overlap) -->
-                <span class="planet-wrap relative flex items-center justify-center shrink-0 pointer-events-none" aria-hidden="true">
-                  <span id="planet-parallax" class="planet-parallax block">
-                    <svg viewBox="0 0 460 360" class="planet-svg w-[230px] sm:w-[290px] lg:w-[310px] xl:w-[360px] h-auto block">
-                      <defs>
-                        <radialGradient id="planetShade" cx="36%" cy="30%" r="70%">
-                          <stop offset="0%" stop-color="#DDDAD4"></stop>
-                          <stop offset="44%" stop-color="#83807B"></stop>
-                          <stop offset="82%" stop-color="#2E2D2C"></stop>
-                          <stop offset="100%" stop-color="#181818"></stop>
-                        </radialGradient>
-                        <filter id="planetTexture" x="-10%" y="-10%" width="120%" height="120%">
-                          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" result="noise"></feTurbulence>
-                          <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.22 0" in="noise" result="coloredNoise"></feColorMatrix>
-                          <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="clippedNoise"></feComposite>
-                          <feBlend mode="overlay" in="clippedNoise" in2="SourceGraphic"></feBlend>
-                        </filter>
-                        <clipPath id="frontRingClip">
-                          <rect x="0" y="180" width="460" height="180"></rect>
-                        </clipPath>
-                        <clipPath id="backRingClip">
-                          <rect x="0" y="0" width="460" height="180"></rect>
-                        </clipPath>
-                      </defs>
+                    <!-- Slowly Rotating Outer Precision Coordinate Ring & Cardinal Ticks -->
+                    <g class="orbit-ring-spin">
+                      <circle cx="230" cy="180" r="154" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.9" stroke-dasharray="2 7" stroke-opacity="0.6"></circle>
+                      <line x1="230" y1="16" x2="230" y2="28" stroke="var(--c-primary)" stroke-width="1.4"></line>
+                      <line x1="230" y1="332" x2="230" y2="344" stroke="var(--c-primary)" stroke-width="1.2"></line>
+                      <line x1="66" y1="180" x2="78" y2="180" stroke="var(--c-outline-bright)" stroke-width="1.1"></line>
+                      <line x1="382" y1="180" x2="394" y2="180" stroke="var(--c-outline-bright)" stroke-width="1.1"></line>
+                    </g>
 
-                      <!-- Slowly Rotating Outer Precision Coordinate Ring & Cardinal Ticks -->
-                      <g class="orbit-ring-spin">
-                        <circle cx="230" cy="180" r="154" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.9" stroke-dasharray="2 7" stroke-opacity="0.6"></circle>
-                        <line x1="230" y1="16" x2="230" y2="28" stroke="var(--c-primary)" stroke-width="1.4"></line>
-                        <line x1="230" y1="332" x2="230" y2="344" stroke="var(--c-primary)" stroke-width="1.2"></line>
-                        <line x1="66" y1="180" x2="78" y2="180" stroke="var(--c-outline-bright)" stroke-width="1.1"></line>
-                        <line x1="382" y1="180" x2="394" y2="180" stroke="var(--c-outline-bright)" stroke-width="1.1"></line>
-                      </g>
+                    <!-- Back half of orbital rings -->
+                    <g transform="rotate(-17 230 180)" clip-path="url(#backRingClip)">
+                      <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="var(--c-outline-bright)" stroke-width="1.1" stroke-opacity="0.72"></ellipse>
+                      <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.8" stroke-opacity="0.48"></ellipse>
+                      <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="var(--c-primary)" stroke-width="0.8" stroke-opacity="0.48"></ellipse>
+                    </g>
 
-                      <!-- Back half of orbital rings -->
-                      <g transform="rotate(-17 230 180)" clip-path="url(#backRingClip)">
-                        <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="var(--c-outline-bright)" stroke-width="1.1" stroke-opacity="0.72"></ellipse>
-                        <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.8" stroke-opacity="0.48"></ellipse>
-                        <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="var(--c-primary)" stroke-width="0.8" stroke-opacity="0.48"></ellipse>
-                      </g>
+                    <!-- Monochrome Textured Planet Sphere -->
+                    <circle cx="230" cy="180" r="88" fill="url(#planetShade)" filter="url(#planetTexture)" opacity="0.92"></circle>
+                    <circle cx="230" cy="180" r="88" fill="none" stroke="var(--c-outline-bright)" stroke-width="1" stroke-opacity="0.65"></circle>
 
-                      <!-- Monochrome Textured Planet Sphere -->
-                      <circle cx="230" cy="180" r="88" fill="url(#planetShade)" filter="url(#planetTexture)" opacity="0.92"></circle>
-                      <circle cx="230" cy="180" r="88" fill="none" stroke="var(--c-outline-bright)" stroke-width="1" stroke-opacity="0.65"></circle>
+                    <!-- Front half of orbital rings -->
+                    <g transform="rotate(-17 230 180)" clip-path="url(#frontRingClip)">
+                      <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="var(--c-on-surface)" stroke-width="1.25" stroke-opacity="0.78"></ellipse>
+                      <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.9" stroke-opacity="0.55"></ellipse>
+                      <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="var(--c-primary)" stroke-width="0.9" stroke-opacity="0.62"></ellipse>
+                    </g>
 
-                      <!-- Front half of orbital rings -->
-                      <g transform="rotate(-17 230 180)" clip-path="url(#frontRingClip)">
-                        <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="var(--c-on-surface)" stroke-width="1.25" stroke-opacity="0.78"></ellipse>
-                        <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.9" stroke-opacity="0.55"></ellipse>
-                        <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="var(--c-primary)" stroke-width="0.9" stroke-opacity="0.62"></ellipse>
-                      </g>
+                    <!-- Pulsing Coral Orbital Telemetry Node -->
+                    <circle cx="386" cy="142" r="4" fill="var(--c-primary)"></circle>
+                    <circle class="orbit-node-ring" cx="386" cy="142" r="9" fill="none" stroke="var(--c-primary)" stroke-width="1" stroke-opacity="0.7"></circle>
+                    <circle cx="76" cy="222" r="2.5" fill="var(--c-on-surface)" opacity="0.75"></circle>
+                  </svg>
+                </div>
+              </div>
 
-                      <!-- Pulsing Coral Orbital Telemetry Node -->
-                      <circle cx="386" cy="142" r="4" fill="var(--c-primary)"></circle>
-                      <circle class="orbit-node-ring" cx="386" cy="142" r="9" fill="none" stroke="var(--c-primary)" stroke-width="1" stroke-opacity="0.7"></circle>
-                      <circle cx="76" cy="222" r="2.5" fill="var(--c-on-surface)" opacity="0.75"></circle>
-                    </svg>
-                  </span>
-                </span>
-
-                <!-- Right: TIWARI -->
-                <span class="font-display uppercase tracking-normal lg:tracking-tight leading-[0.88] hero-stroke-name shrink-0 text-[clamp(64px,9.2vw,134px)]"><span class="hero-char-mask"><span class="hero-char" style="--cd:0.42s">T</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.46s">I</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.50s">W</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.54s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.58s">R</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.62s">I</span></span></span>
+              <!-- Front Layer (z-20): Monumental 3D AKSHAY TIWARI Floating Above Planet & Ring -->
+              <h1 id="hero-title-3d" aria-label="AKSHAY TIWARI" class="hero-title-3d relative z-20 font-display uppercase tracking-normal md:tracking-tight leading-[0.88] text-center select-none text-[clamp(58px,13.4vw,190px)]">
+                <span class="inline-block text-on-surface"><span class="hero-char-mask"><span class="hero-char" style="--cd:0.12s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.17s">K</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.22s">S</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.27s">H</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.32s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.37s">Y</span></span></span>
+                <span class="inline-block w-[0.12em]" aria-hidden="true"></span>
+                <span class="inline-block hero-stroke-name"><span class="hero-char-mask"><span class="hero-char" style="--cd:0.42s">T</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.46s">I</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.50s">W</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.54s">A</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.58s">R</span></span><span class="hero-char-mask"><span class="hero-char" style="--cd:0.62s">I</span></span></span>
               </h1>
             </div>
 
@@ -1581,20 +1588,26 @@
       requestAnimationFrame(step);
     }
 
-    // 2. Subtle cursor-reactive planet parallax inside hero viewfinder
+    // 2. Subtle 3D dual-layer cursor-reactive parallax (planet in back, AKSHAY TIWARI in front)
     (function initPlanetParallax() {
       const frame = document.getElementById('hero-frame');
       const planet = document.getElementById('planet-parallax');
+      const title3d = document.getElementById('hero-title-3d');
       if (!frame || !planet) return;
       frame.addEventListener('pointermove', (e) => {
         const rect = frame.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
         planet.style.transform =
-          'translate3d(' + (nx * 11).toFixed(2) + 'px, ' + (ny * 9).toFixed(2) + 'px, 0) rotate(' + (nx * 2.4).toFixed(2) + 'deg)';
+          'translate3d(' + (nx * -12).toFixed(2) + 'px, ' + (ny * -9).toFixed(2) + 'px, 0) rotate(' + (nx * 2.4).toFixed(2) + 'deg)';
+        if (title3d) {
+          title3d.style.transform =
+            'translate3d(' + (nx * 6).toFixed(2) + 'px, ' + (ny * 4).toFixed(2) + 'px, 0)';
+        }
       });
       frame.addEventListener('pointerleave', () => {
         planet.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+        if (title3d) title3d.style.transform = 'translate3d(0, 0, 0)';
       });
     })();
 
