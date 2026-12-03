@@ -639,18 +639,53 @@
                 <div id="planet-parallax" class="planet-parallax">
                   <svg viewBox="0 0 460 360" class="planet-svg w-[240px] sm:w-[300px] md:w-[350px] lg:w-[380px] h-auto overflow-visible">
                     <defs>
-                      <radialGradient id="planetShade" cx="36%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#DDDAD4"></stop>
-                        <stop offset="44%" stop-color="#83807B"></stop>
-                        <stop offset="82%" stop-color="#2E2D2C"></stop>
-                        <stop offset="100%" stop-color="#181818"></stop>
+                      <!-- Atmospheric Outer Halo -->
+                      <radialGradient id="planetHalo" cx="50%" cy="50%" r="50%">
+                        <stop offset="55%" stop-color="#FF819E" stop-opacity="0.22"></stop>
+                        <stop offset="78%" stop-color="#6C5CE7" stop-opacity="0.12"></stop>
+                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"></stop>
                       </radialGradient>
+
+                      <!-- Rich Multi-Tone Cosmic Planet Body -->
+                      <radialGradient id="planetShade" cx="32%" cy="26%" r="74%">
+                        <stop offset="0%" stop-color="#FFF0C9"></stop>
+                        <stop offset="22%" stop-color="#FF9B71"></stop>
+                        <stop offset="46%" stop-color="#FF6B9D"></stop>
+                        <stop offset="72%" stop-color="#6C5CE7"></stop>
+                        <stop offset="90%" stop-color="#1E3A8A"></stop>
+                        <stop offset="100%" stop-color="#12102B"></stop>
+                      </radialGradient>
+
+                      <!-- Subtle Shadow Overlay for 3D Sphericity -->
+                      <radialGradient id="planetShadow" cx="74%" cy="74%" r="65%">
+                        <stop offset="0%" stop-color="#09071A" stop-opacity="0.72"></stop>
+                        <stop offset="55%" stop-color="#1B1442" stop-opacity="0.24"></stop>
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
+                      </radialGradient>
+
+                      <!-- Iridescent Multi-Color Ring Gradients -->
+                      <linearGradient id="ringGradMain" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="#FFD166"></stop>
+                        <stop offset="32%" stop-color="#FF819E"></stop>
+                        <stop offset="68%" stop-color="#A78BFA"></stop>
+                        <stop offset="100%" stop-color="#38BDF8"></stop>
+                      </linearGradient>
+                      <linearGradient id="ringGradInner" x1="100%" y1="50%" x2="0%" y2="50%">
+                        <stop offset="0%" stop-color="#38BDF8"></stop>
+                        <stop offset="50%" stop-color="#FDE68A"></stop>
+                        <stop offset="100%" stop-color="#FF819E"></stop>
+                      </linearGradient>
+
                       <filter id="planetTexture" x="-10%" y="-10%" width="120%" height="120%">
                         <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" result="noise"></feTurbulence>
-                        <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.22 0" in="noise" result="coloredNoise"></feColorMatrix>
+                        <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.16 0" in="noise" result="coloredNoise"></feColorMatrix>
                         <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="clippedNoise"></feComposite>
                         <feBlend mode="overlay" in="clippedNoise" in2="SourceGraphic"></feBlend>
                       </filter>
+
+                      <clipPath id="planetSphereClip">
+                        <circle cx="230" cy="180" r="88"></circle>
+                      </clipPath>
                       <clipPath id="frontRingClip">
                         <rect x="0" y="180" width="460" height="180"></rect>
                       </clipPath>
@@ -659,37 +694,48 @@
                       </clipPath>
                     </defs>
 
+                    <!-- Soft Cosmic Halo -->
+                    <circle cx="230" cy="180" r="126" fill="url(#planetHalo)"></circle>
+
                     <!-- Slowly Rotating Outer Precision Coordinate Ring & Cardinal Ticks -->
                     <g class="orbit-ring-spin">
-                      <circle cx="230" cy="180" r="154" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.9" stroke-dasharray="2 7" stroke-opacity="0.6"></circle>
-                      <line x1="230" y1="16" x2="230" y2="28" stroke="var(--c-primary)" stroke-width="1.4"></line>
-                      <line x1="230" y1="332" x2="230" y2="344" stroke="var(--c-primary)" stroke-width="1.2"></line>
-                      <line x1="66" y1="180" x2="78" y2="180" stroke="var(--c-outline-bright)" stroke-width="1.1"></line>
-                      <line x1="382" y1="180" x2="394" y2="180" stroke="var(--c-outline-bright)" stroke-width="1.1"></line>
+                      <circle cx="230" cy="180" r="154" fill="none" stroke="url(#ringGradMain)" stroke-width="0.95" stroke-dasharray="2 7" stroke-opacity="0.65"></circle>
+                      <line x1="230" y1="16" x2="230" y2="28" stroke="#FF819E" stroke-width="1.5"></line>
+                      <line x1="230" y1="332" x2="230" y2="344" stroke="#38BDF8" stroke-width="1.4"></line>
+                      <line x1="66" y1="180" x2="78" y2="180" stroke="#FFD166" stroke-width="1.2"></line>
+                      <line x1="382" y1="180" x2="394" y2="180" stroke="#A78BFA" stroke-width="1.2"></line>
                     </g>
 
-                    <!-- Back half of orbital rings -->
+                    <!-- Back half of iridescent orbital rings -->
                     <g transform="rotate(-17 230 180)" clip-path="url(#backRingClip)">
-                      <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="var(--c-outline-bright)" stroke-width="1.1" stroke-opacity="0.72"></ellipse>
-                      <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.8" stroke-opacity="0.48"></ellipse>
-                      <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="var(--c-primary)" stroke-width="0.8" stroke-opacity="0.48"></ellipse>
+                      <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="url(#ringGradMain)" stroke-width="1.8" stroke-opacity="0.65"></ellipse>
+                      <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="url(#ringGradInner)" stroke-width="1" stroke-opacity="0.48"></ellipse>
+                      <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="url(#ringGradMain)" stroke-width="1.1" stroke-opacity="0.45"></ellipse>
                     </g>
 
-                    <!-- Monochrome Textured Planet Sphere -->
-                    <circle cx="230" cy="180" r="88" fill="url(#planetShade)" filter="url(#planetTexture)" opacity="0.92"></circle>
-                    <circle cx="230" cy="180" r="88" fill="none" stroke="var(--c-outline-bright)" stroke-width="1" stroke-opacity="0.65"></circle>
+                    <!-- Colourful Cosmic Planet Sphere + Tilted Atmospheric Bands -->
+                    <circle cx="230" cy="180" r="88" fill="url(#planetShade)" filter="url(#planetTexture)"></circle>
+                    <g clip-path="url(#planetSphereClip)" transform="rotate(-17 230 180)">
+                      <ellipse cx="230" cy="134" rx="108" ry="18" fill="#FFE6B3" opacity="0.22"></ellipse>
+                      <ellipse cx="230" cy="164" rx="112" ry="14" fill="#FF819E" opacity="0.24"></ellipse>
+                      <ellipse cx="230" cy="196" rx="110" ry="16" fill="#38BDF8" opacity="0.26"></ellipse>
+                      <ellipse cx="230" cy="226" rx="106" ry="15" fill="#A78BFA" opacity="0.22"></ellipse>
+                    </g>
+                    <circle cx="230" cy="180" r="88" fill="url(#planetShadow)"></circle>
+                    <circle cx="230" cy="180" r="88" fill="none" stroke="url(#ringGradMain)" stroke-width="1.2" stroke-opacity="0.72"></circle>
 
-                    <!-- Front half of orbital rings -->
+                    <!-- Front half of iridescent orbital rings -->
                     <g transform="rotate(-17 230 180)" clip-path="url(#frontRingClip)">
-                      <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="var(--c-on-surface)" stroke-width="1.25" stroke-opacity="0.78"></ellipse>
-                      <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="var(--c-outline-bright)" stroke-width="0.9" stroke-opacity="0.55"></ellipse>
-                      <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="var(--c-primary)" stroke-width="0.9" stroke-opacity="0.62"></ellipse>
+                      <ellipse cx="230" cy="180" rx="196" ry="44" fill="none" stroke="url(#ringGradMain)" stroke-width="2.1" stroke-opacity="0.92"></ellipse>
+                      <ellipse cx="230" cy="180" rx="176" ry="37" fill="none" stroke="url(#ringGradInner)" stroke-width="1.15" stroke-opacity="0.72"></ellipse>
+                      <ellipse cx="230" cy="180" rx="212" ry="50" fill="none" stroke="url(#ringGradMain)" stroke-width="1.2" stroke-opacity="0.68"></ellipse>
                     </g>
 
-                    <!-- Pulsing Coral Orbital Telemetry Node -->
-                    <circle cx="386" cy="142" r="4" fill="var(--c-primary)"></circle>
-                    <circle class="orbit-node-ring" cx="386" cy="142" r="9" fill="none" stroke="var(--c-primary)" stroke-width="1" stroke-opacity="0.7"></circle>
-                    <circle cx="76" cy="222" r="2.5" fill="var(--c-on-surface)" opacity="0.75"></circle>
+                    <!-- Glowing Coral & Cyan Orbital Satellite Nodes -->
+                    <circle cx="386" cy="142" r="4.5" fill="#FF819E"></circle>
+                    <circle class="orbit-node-ring" cx="386" cy="142" r="9.5" fill="none" stroke="#FF819E" stroke-width="1.2" stroke-opacity="0.8"></circle>
+                    <circle cx="76" cy="222" r="3.5" fill="#38BDF8"></circle>
+                    <circle cx="76" cy="222" r="7" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"></circle>
                   </svg>
                 </div>
               </div>
